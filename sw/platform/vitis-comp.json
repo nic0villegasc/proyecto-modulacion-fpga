@@ -3,7 +3,7 @@
   "type": "PLATFORM",
   "configuration": {
     "description": "",
-    "xsa": "C:/Users/nicol/usb_uart_test/design_1_wrapper.xsa",
+    "xsa": "C:/Users/nicol/AppData/Roaming/Xilinx/Vivado/hw/design_1_wrapper.xsa",
     "xsaPathInPlatform": "platform/hw/design_1_wrapper.xsa",
     "emulationXsa": "",
     "emulationXsaPathInPlatform": "",
@@ -12,15 +12,20 @@
     "pmufwElf": "",
     "flow": "EMBEDDED",
     "processorsMap": {
-      "ps7_cortexa9_0": "ps7_cortexa9",
-      "ps7_cortexa9_1": "ps7_cortexa9"
+      "psu_cortexa53_0": "psu_cortexa53",
+      "psu_cortexa53_1": "psu_cortexa53",
+      "psu_cortexa53_2": "psu_cortexa53",
+      "psu_cortexa53_3": "psu_cortexa53",
+      "psu_cortexr5_0": "psu_cortexr5",
+      "psu_cortexr5_1": "psu_cortexr5",
+      "psu_pmu_0": "psu_pmu"
     },
     "supportedOS": [
       "standalone",
       "freertos",
       "linux"
     ],
-    "supportedFamily": "zynq",
+    "supportedFamily": "zynquplus",
     "stdGenHookList": [
       {
         "key": "VITIS_SDT_REPO",
@@ -46,31 +51,31 @@
     "componentType": "PLATFORM",
     "domains": [
       {
-        "name": "zynq_fsbl",
-        "displayName": "zynq_fsbl",
-        "processor": "ps7_cortexa9_0",
-        "cpuType": "cortex-a9",
-        "cpuInstance": "ps7_cortexa9_0",
+        "name": "zynqmp_fsbl",
+        "displayName": "zynqmp_fsbl",
+        "processor": "psu_cortexa53_0",
+        "cpuType": "cortex-a53",
+        "cpuInstance": "psu_cortexa53_0",
         "os": "standalone",
-        "appTemplate": "zynq_fsbl",
+        "appTemplate": "zynqmp_fsbl",
         "isBootDomain": true,
-        "qemuData": "resources/zynq_fsbl/qemu",
-        "qemuArgsFile": "resources/zynq_fsbl/qemu/qemu_args.txt",
-        "pmcQemuArgsFile": "",
+        "qemuData": "resources/zynqmp_fsbl/qemu",
+        "qemuArgsFile": "resources/zynqmp_fsbl/qemu/qemu_args.txt",
+        "pmcQemuArgsFile": "resources/zynqmp_fsbl/qemu/pmu_args.txt",
         "isBSPGenReq": false
       },
       {
-        "name": "standalone_ps7_cortexa9_0",
-        "displayName": "standalone_ps7_cortexa9_0",
-        "processor": "ps7_cortexa9_0",
-        "cpuType": "cortex-a9",
-        "cpuInstance": "ps7_cortexa9_0",
+        "name": "standalone_psu_cortexa53_0",
+        "displayName": "standalone_psu_cortexa53_0",
+        "processor": "psu_cortexa53_0",
+        "cpuType": "cortex-a53",
+        "cpuInstance": "psu_cortexa53_0",
         "os": "standalone",
         "appTemplate": "empty_application",
         "isBootDomain": false,
-        "qemuData": "resources/standalone_ps7_cortexa9_0/qemu",
-        "qemuArgsFile": "resources/standalone_ps7_cortexa9_0/qemu/qemu_args.txt",
-        "pmcQemuArgsFile": "",
+        "qemuData": "resources/standalone_psu_cortexa53_0/qemu",
+        "qemuArgsFile": "resources/standalone_psu_cortexa53_0/qemu/qemu_args.txt",
+        "pmcQemuArgsFile": "resources/standalone_psu_cortexa53_0/qemu/pmu_args.txt",
         "isBSPGenReq": false
       }
     ],
