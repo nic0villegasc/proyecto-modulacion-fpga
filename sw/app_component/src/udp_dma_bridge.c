@@ -2,6 +2,7 @@
 #include "lwip/udp.h"
 #include "lwip/pbuf.h"
 #include "lwip/inet.h"
+#include "lwip/ip_addr.h"
 #include "lwip/sys.h"
 #include "xil_printf.h"
 #include "xil_cache.h"
@@ -14,6 +15,7 @@
 
 #include "xaxidma.h"
 #include "xparameters.h"
+#include "board_io.h"
 
 #define UDP_LISTEN_PORT BRIDGE_LISTEN_PORT
 #define MAX_PKT_LEN     BRIDGE_MAX_PAYLOAD
@@ -29,17 +31,37 @@ static XAxiDma AxiDma;
 static u8 TxBdSpace[NUM_TX_BDS * sizeof(XAxiDma_Bd)] __attribute__((aligned(XAXIDMA_BD_MINIMUM_ALIGNMENT)));
 static u8 RxBdSpace[NUM_RX_BDS * sizeof(XAxiDma_Bd)] __attribute__((aligned(XAXIDMA_BD_MINIMUM_ALIGNMENT)));
 
+/* TX frames are copied out of the lwIP pbuf into one of these buffers (one
+ * per TX descriptor, same index), with the CRC appended. This frees the pbuf
+ * at once and gives the DMA a cache-line aligned, contiguous source, so the
+ * MM2S channel never sees an unaligned or chained buffer. */
+#define TX_SLOT_SIZE 1536   /* >= LINK_MAX_FRAME, multiple of the cache line */
+static u8 TxSlots[NUM_TX_BDS][TX_SLOT_SIZE] __attribute__((aligned(64)));
+
 static struct udp_pcb *global_udp_pcb = NULL;
+static struct udp_pcb *register_udp_pcb = NULL;
 
 static pq_queue_t *dma_rx_queue = NULL;
 static ip_addr_t   bridge_dest_ip;
 
-bridge_counters_t bridge_counters = {0, 0, 0, 0};
+bridge_counters_t bridge_counters = {0, 0, 0, 0, 0};
 
 void print_bridge_counters(void) {
-    xil_printf("[bridge] tx=%u (dropped %u)  rx=%u (dropped %u)\r\n",
+    xil_printf("[bridge] tx=%u (dropped %u)  rx=%u (dropped %u, crc errors %u)  -> %s:%d\r\n",
                (unsigned)bridge_counters.tx_frames, (unsigned)bridge_counters.tx_dropped,
-               (unsigned)bridge_counters.rx_frames, (unsigned)bridge_counters.rx_dropped);
+               (unsigned)bridge_counters.rx_frames, (unsigned)bridge_counters.rx_dropped,
+               (unsigned)bridge_counters.rx_crc_errors,
+               ipaddr_ntoa(&bridge_dest_ip), BRIDGE_DEST_PORT);
+}
+
+/* Demodulated frames go to whichever PC last talked to this board. */
+static void bridge_learn_dest(const ip_addr_t *addr)
+{
+    if (addr != NULL && !ip_addr_cmp(&bridge_dest_ip, addr)) {
+        ip_addr_copy(bridge_dest_ip, *addr);
+        xil_printf("[bridge] RX frames now go to %s:%d\r\n",
+                   ipaddr_ntoa(&bridge_dest_ip), BRIDGE_DEST_PORT);
+    }
 }
 
 volatile int pbuf_starvation_flag = 0;
@@ -192,11 +214,8 @@ static int init_axi_dma_s2mm(void) {
 void mm2s_interrupt_handler(void *CallbackRef) {
     XAxiDma_BdRing *TxRingPtr = (XAxiDma_BdRing *)CallbackRef;
     XAxiDma_Bd *BdSetPtr;
-    XAxiDma_Bd *CurBd;
-    struct pbuf *p;
     u32 IrqStatus;
     int NumBd;
-    int i;
 
     IrqStatus = XAxiDma_BdRingGetIrq(TxRingPtr);
     XAxiDma_BdRingAckIrq(TxRingPtr, IrqStatus);
@@ -206,19 +225,8 @@ void mm2s_interrupt_handler(void *CallbackRef) {
         NumBd = XAxiDma_BdRingFromHw(TxRingPtr, XAXIDMA_ALL_BDS, &BdSetPtr);
         
         if (NumBd > 0) {
-            CurBd = BdSetPtr;
-            
-            for (i = 0; i < NumBd; i++) {
-                
-                p = (struct pbuf *)(UINTPTR)XAxiDma_BdGetId(CurBd);
-                
-                if (p != NULL) {
-                    pbuf_free(p);
-                }
-                
-                CurBd = (XAxiDma_Bd *)XAxiDma_BdRingNext(TxRingPtr, CurBd);
-            }
-
+            /* Frames were copied into TxSlots, so there is nothing to free
+             * but the descriptors (and with them their slots). */
             XAxiDma_BdRingFree(TxRingPtr, NumBd, BdSetPtr);
         }else {
             dma_tx_ioc_zero_bds++;
@@ -356,75 +364,69 @@ static int setup_dma_interrupts(void) {
 
 static void udp_receive_callback(void *arg, struct udp_pcb *pcb, struct pbuf *p, const ip_addr_t *addr, u16_t port)
 {
-    XAxiDma_BdRing *TxRingPtr = XAxiDma_GetTxRing(&AxiDma); // Get our TX ring
-    XAxiDma_Bd *BdSetPtr;
-    XAxiDma_Bd *CurBdPtr;
-    struct pbuf *q;
-    int NumBd = 0;
+    XAxiDma_BdRing *TxRingPtr = XAxiDma_GetTxRing(&AxiDma);
+    XAxiDma_Bd *Bd;
+    u8 *slot;
+    u32 len;
     int Status;
-    u32 CrBits;
+    SYS_ARCH_DECL_PROTECT(lev);
 
     if (p == NULL) return;
 
-    /* The modulator carries at most BRIDGE_MAX_PAYLOAD bytes per frame and
-     * would silently truncate a longer one; drop it here and count it. */
-    if (p->tot_len == 0 || p->tot_len > BRIDGE_MAX_PAYLOAD) {
+    bridge_learn_dest(addr);
+
+    /* A frame carries at most BRIDGE_MAX_UDP_PAYLOAD bytes plus the CRC; the
+     * modulator would silently truncate a longer one. Drop it and count it. */
+    if (p->tot_len == 0 || p->tot_len > BRIDGE_MAX_UDP_PAYLOAD) {
         bridge_counters.tx_dropped++;
         pbuf_free(p);
         return;
     }
 
-    for (q = p; q != NULL; q = q->next) {
-        NumBd++;
-    }
-
-    Status = XAxiDma_BdRingAlloc(TxRingPtr, NumBd, &BdSetPtr);
+    /* The MM2S ISR frees descriptors on the same ring: keep it out while the
+     * ring bookkeeping changes. */
+    SYS_ARCH_PROTECT(lev);
+    Status = XAxiDma_BdRingAlloc(TxRingPtr, 1, &Bd);
+    SYS_ARCH_UNPROTECT(lev);
     if (Status != XST_SUCCESS) {
-        bridge_counters.tx_dropped++;   /* link busy: no free descriptor */
+        bridge_counters.tx_dropped++;   /* link busy: all 256 frames queued */
         pbuf_free(p);
         return;
     }
 
-    CurBdPtr = BdSetPtr;
+    slot = TxSlots[((UINTPTR)Bd - TxRingPtr->FirstBdAddr) / TxRingPtr->Separation];
+    pbuf_copy_partial(p, slot, p->tot_len, 0);
+    len = (u32)link_frame_seal(slot, p->tot_len);
+    pbuf_free(p);
+    Xil_DCacheFlushRange((UINTPTR)slot, len);
 
-    for (q = p; q != NULL; q = q->next) {
-
-        Xil_DCacheFlushRange((UINTPTR)q->payload, q->len);
-
-        XAxiDma_BdSetBufAddr(CurBdPtr, (UINTPTR)q->payload);
-        XAxiDma_BdSetLength(CurBdPtr, q->len, 0x03FFFFFF);
-
-        // Set Control Bits (SOF / EOF)
-        CrBits = 0;
-        if (q == p) {
-            CrBits |= XAXIDMA_BD_CTRL_TXSOF_MASK;
-        }
-        if (q->next == NULL) {
-            CrBits |= XAXIDMA_BD_CTRL_TXEOF_MASK;
-        }
-        XAxiDma_BdSetCtrl(CurBdPtr, CrBits);
-
-        if (q == p) {
-            XAxiDma_BdSetId(CurBdPtr, (UINTPTR)p);
-        } else {
-            XAxiDma_BdSetId(CurBdPtr, (UINTPTR)NULL);
-        }
-
-        CurBdPtr = (XAxiDma_Bd *)XAxiDma_BdRingNext(TxRingPtr, CurBdPtr);
-    }
+    XAxiDma_BdSetBufAddr(Bd, (UINTPTR)slot);
+    XAxiDma_BdSetLength(Bd, len, 0x03FFFFFF);
+    XAxiDma_BdSetCtrl(Bd, XAXIDMA_BD_CTRL_TXSOF_MASK | XAXIDMA_BD_CTRL_TXEOF_MASK);
+    XAxiDma_BdSetId(Bd, (UINTPTR)NULL);
 
     /* Ensure all BD memory writes are complete before notifying HW */
     dsb();
 
-    Status = XAxiDma_BdRingToHw(TxRingPtr, NumBd, BdSetPtr);
+    SYS_ARCH_PROTECT(lev);
+    Status = XAxiDma_BdRingToHw(TxRingPtr, 1, Bd);
     if (Status != XST_SUCCESS) {
-        xil_printf("Failed to commit BDs to HW. Dropping packet.\r\n");
-        XAxiDma_BdRingUnAlloc(TxRingPtr, NumBd, BdSetPtr); 
+        XAxiDma_BdRingUnAlloc(TxRingPtr, 1, Bd);
+    }
+    SYS_ARCH_UNPROTECT(lev);
+    if (Status != XST_SUCCESS) {
+        xil_printf("Failed to commit BD to HW. Dropping packet.\r\n");
         bridge_counters.tx_dropped++;
-        pbuf_free(p);
         return;
     }
     bridge_counters.tx_frames++;
+}
+
+/* Datagrams on BRIDGE_REGISTER_PORT only say "send RX frames to me". */
+static void register_receive_callback(void *arg, struct udp_pcb *pcb, struct pbuf *p, const ip_addr_t *addr, u16_t port)
+{
+    bridge_learn_dest(addr);
+    if (p != NULL) pbuf_free(p);
 }
 
 void process_dma_s2mm_queue(void) {
@@ -454,7 +456,18 @@ void process_dma_s2mm_queue(void) {
             break; 
         }
 
-        /* Now we safely own 'p', and interrupts are running normally */
+        /* Now we safely own 'p', and interrupts are running normally.
+         * Drop frames the link corrupted; strip the CRC from good ones. */
+        {
+            int n = link_frame_check((const u8 *)p->payload, p->len);
+            if (n < 0) {
+                bridge_counters.rx_crc_errors++;
+                pbuf_free(p);
+                continue;
+            }
+            pbuf_realloc(p, (u16_t)n);
+        }
+
         if (global_udp_pcb != NULL) {
             /* udp_sendto() never takes ownership of p: we free it below
              * whether or not the send worked. */
@@ -474,10 +487,8 @@ int setup_udp_dma_bridge(void)
 
     xil_printf("Initializing UDP to DMA Bridge...\r\n");
 
-    if (!inet_aton(BRIDGE_DEST_IP, &bridge_dest_ip)) {
-        xil_printf("Invalid BRIDGE_DEST_IP %s\r\n", BRIDGE_DEST_IP);
-        return -1;
-    }
+    IP4_ADDR(ip_2_ip4(&bridge_dest_ip), 192, 168, 1,
+             BRIDGE_DEFAULT_PC_LAST_OCTET + board_id());
 
     dma_rx_queue = pq_create_queue();
     if (!dma_rx_queue) {
@@ -502,8 +513,17 @@ int setup_udp_dma_bridge(void)
     }
 
     udp_recv(global_udp_pcb, udp_receive_callback, NULL);
-    
-    xil_printf("Bridge Initialized! UDP listening on port %d, sending RX frames to %s:%d\r\n",
-               UDP_LISTEN_PORT, BRIDGE_DEST_IP, BRIDGE_DEST_PORT);
+
+    register_udp_pcb = udp_new();
+    if (!register_udp_pcb || udp_bind(register_udp_pcb, IP_ANY_TYPE, BRIDGE_REGISTER_PORT) != ERR_OK) {
+        xil_printf("Unable to bind register port %d\r\n", BRIDGE_REGISTER_PORT);
+        return -2;
+    }
+    udp_recv(register_udp_pcb, register_receive_callback, NULL);
+
+    xil_printf("Bridge Initialized! UDP in on port %d (max %d B), RX frames to %s:%d "
+               "(until a PC sends to port %d or %d)\r\n",
+               UDP_LISTEN_PORT, BRIDGE_MAX_UDP_PAYLOAD, ipaddr_ntoa(&bridge_dest_ip),
+               BRIDGE_DEST_PORT, UDP_LISTEN_PORT, BRIDGE_REGISTER_PORT);
     return 0;
 }

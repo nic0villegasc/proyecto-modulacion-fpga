@@ -4,8 +4,11 @@ PC-side test for the RFSoC 4x2 Manchester link (standard library only).
 
 Each test packet goes:  PC --UDP:9000--> TX board --DAC--cable--ADC--> RX board
                         --UDP:9001--> PC
-The PC must have IP 192.168.1.125 (the boards' BRIDGE_DEST_IP) and allow
-inbound UDP 9001 through its firewall.
+Each board sends what it receives to the PC that last sent to it on UDP 9000
+or 9002, so before testing this script registers itself with every receiving
+board on UDP 9002 (nothing is transmitted for those). Allow inbound UDP 9001
+through the PC firewall. Frames carry a CRC-32, so the largest test payload is
+1456 bytes (1460 on air).
 
 Board IPs come from the DIP switches (SW0..SW1 = id): 192.168.1.(10 + id).
 
@@ -21,7 +24,7 @@ Examples
   python link_test.py --tx 192.168.1.10 --rx 192.168.1.11 --both
 
   # size sweep
-  python link_test.py --tx 192.168.1.10 --rx 192.168.1.11 --sizes 1,16,64,256,1024,1460
+  python link_test.py --tx 192.168.1.10 --rx 192.168.1.11 --sizes 13,16,64,256,1024,1456
 """
 import argparse
 import random
@@ -33,11 +36,12 @@ import time
 
 MAGIC = b"MLNK"
 HDR = struct.Struct(">4sBII")          # magic, direction id, seq, payload length
-MAX_PAYLOAD = 1460                     # must match BRIDGE_MAX_PAYLOAD / MAX_PAYLOAD
+MAX_PAYLOAD = 1456                     # BRIDGE_MAX_UDP_PAYLOAD (1460 on air - CRC)
 BOARD_PORT = 9000
 PC_PORT = 9001
+REGISTER_PORT = 9002
 BIT_RATE = 4.8e6                       # Fs / (2*OSR) = 153.6 MHz / 32
-FRAME_OVERHEAD = 12                    # preamble 8 + sync 2 + length 2 bytes
+FRAME_OVERHEAD = 16                    # preamble 8 + sync 2 + length 2 + CRC 4 bytes
 
 
 def payload_for(direction, seq, size):
@@ -127,7 +131,7 @@ def main():
     ap.add_argument("--rx", required=True, help="IP of the board whose ADC receives")
     ap.add_argument("--both", action="store_true", help="also run rx->tx at the same time")
     ap.add_argument("--count", type=int, default=500, help="packets per direction")
-    ap.add_argument("--sizes", default="random", help="comma list, or 'random' (16..1460)")
+    ap.add_argument("--sizes", default="random", help="comma list, or 'random' (13..1456)")
     ap.add_argument("--margin", type=float, default=1.5, help="pacing = airtime * margin")
     ap.add_argument("--gap-ms", type=float, default=0.2, help="extra gap per packet (ms)")
     ap.add_argument("--bind", default="0.0.0.0", help="local address to listen on")
@@ -149,6 +153,12 @@ def main():
     results_by_src = {}
     for tx, rx, d in runs:
         results_by_src[rx] = Result(f"{tx} DAC -> {rx} ADC")
+
+    # Tell each receiving board to deliver to this PC (its 9001 port).
+    for _tx, rx, _d in runs:
+        for _ in range(3):
+            rs.sendto(b"register", (rx, REGISTER_PORT))
+    time.sleep(0.1)
 
     stop = threading.Event()
     rt = threading.Thread(target=receiver, args=(rs, results_by_src, stop), daemon=True)

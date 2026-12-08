@@ -11,12 +11,13 @@ update_ip_catalog -rebuild
 set mips [get_ips -quiet -filter {IPDEF =~ "*manchester*"}]
 puts "Manchester IPs: $mips"
 report_ip_status -name ip_status
-upgrade_ip -quiet $mips
+upgrade_ip $mips
+report_ip_status
 # Force a regenerate even if Vivado thinks the IP revision did not change.
-foreach ip $mips {
-    reset_target all $ip
-}
-generate_target all [get_files design_1.bd]
+# (IPs inside a block design can only be reset through the .bd itself.)
+set bd [get_files design_1.bd]
+reset_target all $bd
+generate_target all $bd
 
 foreach r [get_runs -quiet -filter {NAME =~ "*manchester*"}] { reset_run $r }
 reset_run synth_1
