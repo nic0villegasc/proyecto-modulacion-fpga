@@ -30,6 +30,8 @@
 #ifndef __PLATFORM_H_
 #define __PLATFORM_H_
 
+#include "xil_types.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -38,7 +40,7 @@ void init_platform();
 void cleanup_platform();
 #ifdef SDT
 void init_timer();
-void TimerCounterHandler(void *CallBackRef, long unsigned int TmrCtrNumber);
+void TimerCounterHandler(void *CallBackRef, u32 TmrCtrNumber);
 #endif
 #ifdef __MICROBLAZE__
 void timer_callback();

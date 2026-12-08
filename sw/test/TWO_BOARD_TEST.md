@@ -17,6 +17,19 @@
 3. PC, both boards on one switch. PC static IP **192.168.1.125/24**;
    allow inbound UDP 9001 in the firewall.
 4. Program both boards with the same bitstream + ELF, UART at 115200.
+   - Bitstream/XSA: `hw/design_1_wrapper.xsa` (bitstream included)
+   - ELF: `sw/app_component/build/app_component.elf`
+
+## Rebuilding (Vivado/Vitis 2026.1)
+1. HLS IPs: `vitis-run --mode hls --package --config hls_config.cfg` in
+   `sw/modulator` and `sw/demodulator`.
+2. Bitstream + XSA: `vivado -mode batch -source hw/rebuild_bitstream.tcl`.
+3. Platform + app: move `sw/platform` out of the way, then from `sw/`:
+   `vitis -s regen_platform.py`. It works around two Vitis 2026.1 lwip220
+   packaging bugs (UTF-8 BOM breaks loading on a Spanish-locale Windows;
+   dependency list wrongly needs axiethernet + emaclite) by building a
+   patched copy in `sw/esw_repo` (git-ignored), then restores the BSP
+   settings and builds the platform and `app_component`.
 
 ## Boot log to check on each UART
 - `[board] DIP switches = 0x.. -> board id N`
