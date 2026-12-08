@@ -3,12 +3,17 @@ cmake_minimum_required(VERSION 3.16)
 
 if("${CONFIG}" STREQUAL "" OR "${CONFIG}" STREQUAL "")
   file(REMOVE_RECURSE
-  "C:\\Users\\nicol\\Documents\\GitHub\\rfsoc4x2_loopback\\sw\\platform\\psu_cortexa53_0\\standalone_psu_cortexa53_0\\bsp\\include\\metal"
-  "C:\\Users\\nicol\\Documents\\GitHub\\rfsoc4x2_loopback\\sw\\platform\\psu_cortexa53_0\\standalone_psu_cortexa53_0\\bsp\\include\\sleep.h"
-  "C:\\Users\\nicol\\Documents\\GitHub\\rfsoc4x2_loopback\\sw\\platform\\psu_cortexa53_0\\standalone_psu_cortexa53_0\\bsp\\include\\xiltimer.h"
-  "C:\\Users\\nicol\\Documents\\GitHub\\rfsoc4x2_loopback\\sw\\platform\\psu_cortexa53_0\\standalone_psu_cortexa53_0\\bsp\\include\\xtimer_config.h"
-  "C:\\Users\\nicol\\Documents\\GitHub\\rfsoc4x2_loopback\\sw\\platform\\psu_cortexa53_0\\standalone_psu_cortexa53_0\\bsp\\lib\\libmetal.a"
-  "C:\\Users\\nicol\\Documents\\GitHub\\rfsoc4x2_loopback\\sw\\platform\\psu_cortexa53_0\\standalone_psu_cortexa53_0\\bsp\\lib\\libxiltimer.a"
-  "C:\\Users\\nicol\\Documents\\GitHub\\rfsoc4x2_loopback\\sw\\platform\\psu_cortexa53_0\\standalone_psu_cortexa53_0\\bsp\\lib\\metal.a"
+  "C:\\Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\platform\\psu_cortexa53_0\\standalone_psu_cortexa53_0\\bsp\\include\\lwipopts.h"
+  "C:\\Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\platform\\psu_cortexa53_0\\standalone_psu_cortexa53_0\\bsp\\include\\metal"
+  "C:\\Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\platform\\psu_cortexa53_0\\standalone_psu_cortexa53_0\\bsp\\include\\sleep.h"
+  "C:\\Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\platform\\psu_cortexa53_0\\standalone_psu_cortexa53_0\\bsp\\include\\xemac_ieee_reg.h"
+  "C:\\Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\platform\\psu_cortexa53_0\\standalone_psu_cortexa53_0\\bsp\\include\\xemacpsif_hw.h"
+  "C:\\Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\platform\\psu_cortexa53_0\\standalone_psu_cortexa53_0\\bsp\\include\\xiltimer.h"
+  "C:\\Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\platform\\psu_cortexa53_0\\standalone_psu_cortexa53_0\\bsp\\include\\xlwipconfig.h"
+  "C:\\Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\platform\\psu_cortexa53_0\\standalone_psu_cortexa53_0\\bsp\\include\\xtimer_config.h"
+  "C:\\Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\platform\\psu_cortexa53_0\\standalone_psu_cortexa53_0\\bsp\\lib\\liblwip220.a"
+  "C:\\Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\platform\\psu_cortexa53_0\\standalone_psu_cortexa53_0\\bsp\\lib\\libmetal.a"
+  "C:\\Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\platform\\psu_cortexa53_0\\standalone_psu_cortexa53_0\\bsp\\lib\\libxiltimer.a"
+  "C:\\Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\platform\\psu_cortexa53_0\\standalone_psu_cortexa53_0\\bsp\\lib\\metal.a"
   )
 endif()

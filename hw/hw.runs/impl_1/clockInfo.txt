@@ -1,6 +1,6 @@
 -------------------------------------
 | Tool Version : Vivado v.2026.1
-| Date         : Thu Jul 16 22:19:28 2026
+| Date         : Sat Jul 18 16:48:42 2026
 | Host         : NicoLaptop
 | Design       : design_1
 | Device       : xczu48dr-ffvg1517-2-E-
@@ -11,8 +11,8 @@ For more information on clockInfo.txt clock routing debug file see https://suppo
 ***********************
 Running Pre-CRP Checker
 ***********************
-Number of global clocks: 3
-	Number of BUFGCE: 1
+Number of global clocks: 2
+	Number of BUFGCE: 0
 	Number of BUFGCE_HDIO: 0
 	Number of BUFG_CTRL: 0
 	Number of BUFGCE_DIV: 0
@@ -37,12 +37,7 @@ Clock 2: design_1_i/usp_rf_data_converter_0/inst/i_design_1_usp_rf_data_converte
 	Clock source type: BUFG_GT
 	Clock source region: X5Y4
 	Clock regions with locked loads: X5Y2 X5Y4 
-	initial rect X4Y2:X5Y5
-
-Clock 3: dbg_hub/inst/BSCANID.u_xsdbm_id/itck_i
-	Clock source type: BUFGCE
-	Clock source region: X4Y7
-	initial rect X4Y2:X4Y7
+	initial rect X3Y0:X5Y4
 
 
 

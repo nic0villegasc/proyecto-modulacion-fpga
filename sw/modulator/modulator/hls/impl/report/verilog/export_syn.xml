@@ -1,0 +1,151 @@
+<profile>
+  <RunData>
+    <RUN_TYPE>synth</RUN_TYPE>
+    <VIVADO_VERSION>v.2026.1</VIVADO_VERSION>
+    <ROOT_MODULE_CELL>bd_0_i/hls_inst</ROOT_MODULE_CELL>
+  </RunData>
+  <TimingReport>
+    <TargetClockPeriod>10.000</TargetClockPeriod>
+    <AchievedClockPeriod>2.390</AchievedClockPeriod>
+    <CLOCK_NAME>ap_clk</CLOCK_NAME>
+    <CP_FINAL>2.390</CP_FINAL>
+    <CP_ROUTE>NA</CP_ROUTE>
+    <CP_SYNTH>2.390</CP_SYNTH>
+    <CP_TARGET>10.000</CP_TARGET>
+    <SLACK_FINAL>7.610</SLACK_FINAL>
+    <SLACK_ROUTE/>
+    <SLACK_SYNTH>7.610</SLACK_SYNTH>
+    <TIMING_MET>TRUE</TIMING_MET>
+    <TNS_FINAL>0.000</TNS_FINAL>
+    <TNS_ROUTE>NA</TNS_ROUTE>
+    <TNS_SYNTH>0.000</TNS_SYNTH>
+    <WNS_FINAL>7.610</WNS_FINAL>
+    <WNS_ROUTE>NA</WNS_ROUTE>
+    <WNS_SYNTH>7.610</WNS_SYNTH>
+  </TimingReport>
+  <AreaReport>
+    <Resources>
+      <BRAM>1</BRAM>
+      <CLB>0</CLB>
+      <DSP>0</DSP>
+      <FF>154</FF>
+      <LATCH>0</LATCH>
+      <LUT>136</LUT>
+      <SRL>0</SRL>
+      <URAM>0</URAM>
+    </Resources>
+    <AvailableResources>
+      <BRAM>2160</BRAM>
+      <CLB>0</CLB>
+      <DSP>4272</DSP>
+      <FF>850560</FF>
+      <LUT>425280</LUT>
+      <URAM>80</URAM>
+    </AvailableResources>
+  </AreaReport>
+  <RtlModules>
+    <RtlModule CELL="inst" DEPTH="0" IS_TOP="1" TYPE="function" MODULENAME="manchester_mod_0" DISPNAME="inst" RTLNAME="manchester_mod_0">
+      <SubModules count="5">pkt_buf_U regslice_both_M_AXIS_V_data_V_U regslice_both_M_AXIS_V_keep_V_U regslice_both_S_AXIS_V_data_V_U regslice_both_S_AXIS_V_last_V_U</SubModules>
+      <Resources LogicLUT="136" RAMB18="1"/>
+      <LocalResources LogicLUT="25"/>
+    </RtlModule>
+    <RtlModule CELL="inst/pkt_buf_U" DEPTH="1" TYPE="resource" MODULENAME="pkt_buf_RAM_2P_BRAM_1R1W" DISPNAME="pkt_buf_U" RTLNAME="manchester_mod_0_pkt_buf_RAM_2P_BRAM_1R1W"/>
+    <RtlModule CELL="inst/regslice_both_M_AXIS_V_data_V_U" DEPTH="1" TYPE="rtl" MODULENAME="regslice_both" DISPNAME="regslice_both_M_AXIS_V_data_V_U" RTLNAME="manchester_mod_0_regslice_both">
+      <Resources LogicLUT="79"/>
+    </RtlModule>
+    <RtlModule CELL="inst/regslice_both_M_AXIS_V_keep_V_U" DEPTH="1" TYPE="rtl" MODULENAME="regslice_both" DISPNAME="regslice_both_M_AXIS_V_keep_V_U" RTLNAME="manchester_mod_0_regslice_both"/>
+    <RtlModule CELL="inst/regslice_both_S_AXIS_V_data_V_U" DEPTH="1" TYPE="rtl" MODULENAME="regslice_both" DISPNAME="regslice_both_S_AXIS_V_data_V_U" RTLNAME="manchester_mod_0_regslice_both"/>
+    <RtlModule CELL="inst/regslice_both_S_AXIS_V_last_V_U" DEPTH="1" TYPE="rtl" MODULENAME="regslice_both" DISPNAME="regslice_both_S_AXIS_V_last_V_U" RTLNAME="manchester_mod_0_regslice_both"/>
+  </RtlModules>
+  <TimingPaths>
+    <TPATH DATAPATH_DELAY="2.273" DATAPATH_LOGIC_DELAY="0.673" DATAPATH_NET_DELAY="1.600" ENDPOINT_PIN="sect_idx_fu_140_reg[0]/R" LOGIC_LEVELS="7" MAX_FANOUT="21" SLACK="7.610" STARTPOINT_PIN="osr_idx_fu_160_reg[4]/C">
+      <CELL NAME="osr_idx_fu_160_reg[4]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" FILE_NAME="manchester_mod_0.v" LINE_NUMBER="455"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144[2]_i_6" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_4" PRIMITIVE_TYPE="CLB.LUT.LUT5" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/phase_fu_136[0]_i_2" PRIMITIVE_TYPE="CLB.LUT.LUT3" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/phase_fu_136[2]_i_13" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[2]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_2" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="sect_idx_fu_140_reg[0]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" FILE_NAME="manchester_mod_0.v" LINE_NUMBER="489"/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="2.273" DATAPATH_LOGIC_DELAY="0.673" DATAPATH_NET_DELAY="1.600" ENDPOINT_PIN="sect_idx_fu_140_reg[10]/R" LOGIC_LEVELS="7" MAX_FANOUT="21" SLACK="7.610" STARTPOINT_PIN="osr_idx_fu_160_reg[4]/C">
+      <CELL NAME="osr_idx_fu_160_reg[4]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" FILE_NAME="manchester_mod_0.v" LINE_NUMBER="455"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144[2]_i_6" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_4" PRIMITIVE_TYPE="CLB.LUT.LUT5" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/phase_fu_136[0]_i_2" PRIMITIVE_TYPE="CLB.LUT.LUT3" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/phase_fu_136[2]_i_13" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[2]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_2" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="sect_idx_fu_140_reg[10]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" FILE_NAME="manchester_mod_0.v" LINE_NUMBER="489"/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="2.273" DATAPATH_LOGIC_DELAY="0.673" DATAPATH_NET_DELAY="1.600" ENDPOINT_PIN="sect_idx_fu_140_reg[11]/R" LOGIC_LEVELS="7" MAX_FANOUT="21" SLACK="7.610" STARTPOINT_PIN="osr_idx_fu_160_reg[4]/C">
+      <CELL NAME="osr_idx_fu_160_reg[4]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" FILE_NAME="manchester_mod_0.v" LINE_NUMBER="455"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144[2]_i_6" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_4" PRIMITIVE_TYPE="CLB.LUT.LUT5" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/phase_fu_136[0]_i_2" PRIMITIVE_TYPE="CLB.LUT.LUT3" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/phase_fu_136[2]_i_13" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[2]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_2" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="sect_idx_fu_140_reg[11]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" FILE_NAME="manchester_mod_0.v" LINE_NUMBER="489"/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="2.273" DATAPATH_LOGIC_DELAY="0.673" DATAPATH_NET_DELAY="1.600" ENDPOINT_PIN="sect_idx_fu_140_reg[12]/R" LOGIC_LEVELS="7" MAX_FANOUT="21" SLACK="7.610" STARTPOINT_PIN="osr_idx_fu_160_reg[4]/C">
+      <CELL NAME="osr_idx_fu_160_reg[4]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" FILE_NAME="manchester_mod_0.v" LINE_NUMBER="455"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144[2]_i_6" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_4" PRIMITIVE_TYPE="CLB.LUT.LUT5" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/phase_fu_136[0]_i_2" PRIMITIVE_TYPE="CLB.LUT.LUT3" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/phase_fu_136[2]_i_13" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[2]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_2" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="sect_idx_fu_140_reg[12]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" FILE_NAME="manchester_mod_0.v" LINE_NUMBER="489"/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="2.273" DATAPATH_LOGIC_DELAY="0.673" DATAPATH_NET_DELAY="1.600" ENDPOINT_PIN="sect_idx_fu_140_reg[13]/R" LOGIC_LEVELS="7" MAX_FANOUT="21" SLACK="7.610" STARTPOINT_PIN="osr_idx_fu_160_reg[4]/C">
+      <CELL NAME="osr_idx_fu_160_reg[4]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" FILE_NAME="manchester_mod_0.v" LINE_NUMBER="455"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144[2]_i_6" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_4" PRIMITIVE_TYPE="CLB.LUT.LUT5" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/phase_fu_136[0]_i_2" PRIMITIVE_TYPE="CLB.LUT.LUT3" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/phase_fu_136[2]_i_13" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[2]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_2" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="manchester_mod_0_regslice_both.v" LINE_NUMBER="41"/>
+      <CELL NAME="sect_idx_fu_140_reg[13]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" FILE_NAME="manchester_mod_0.v" LINE_NUMBER="489"/>
+    </TPATH>
+  </TimingPaths>
+  <VivadoReportFiles>
+    <ReportFile TYPE="design_analysis" PATH="verilog/report/manchester_mod_0_design_analysis_synth.rpt"/>
+    <ReportFile TYPE="failfast" PATH="verilog/report/manchester_mod_0_failfast_synth.rpt"/>
+    <ReportFile TYPE="power" PATH="verilog/report/manchester_mod_0_power_synth.rpt"/>
+    <ReportFile TYPE="timing" PATH="verilog/report/manchester_mod_0_timing_synth.rpt"/>
+    <ReportFile TYPE="timing_paths" PATH="verilog/report/manchester_mod_0_timing_paths_synth.rpt"/>
+    <ReportFile TYPE="utilization" PATH="verilog/report/manchester_mod_0_utilization_synth.rpt"/>
+    <ReportFile TYPE="utilization_hierarchical" PATH="verilog/report/manchester_mod_0_utilization_hierarchical_synth.rpt"/>
+  </VivadoReportFiles>
+  <GeneralInfo NAME="General Information">
+    <item NAME="Date" VALUE="Fri Jul 17 19:28:17 -0400 2026"/>
+    <item NAME="Version" VALUE="2026.1 (Build 6493734 on Jun 16 2026)"/>
+    <item NAME="Project" VALUE="modulator"/>
+    <item NAME="Solution" VALUE="hls (Vivado IP Flow Target)"/>
+    <item NAME="Product family" VALUE="zynquplusRFSOC"/>
+    <item NAME="Target device" VALUE="xczu48dr-ffvg1517-2-e"/>
+  </GeneralInfo>
+  <RunOptions NAME="Run Constraints &amp; Options">
+    <General NAME="Design Constraints &amp; Options">
+      <item NAME="RTL Synthesis target clock" VALUE="10 ns"/>
+      <item NAME="C-Synthesis target clock" VALUE=""/>
+      <item NAME="C-Synthesis uncertainty" VALUE="27%"/>
+      <item NAME="config_export -ip_xdc_file" VALUE=""/>
+      <item NAME="config_export -ip_xdc_ooc_file" VALUE=""/>
+    </General>
+    <Syn NAME="RTL Synthesis Options">
+      <item NAME="config_export -vivado_synth_strategy" VALUE="default"/>
+      <item NAME="config_export -vivado_synth_design_args" VALUE="-directive sdx_optimization_effort_high"/>
+    </Syn>
+    <Reporting NAME="Reporting Options">
+      <item NAME="config_export -vivado_report_level" VALUE="2"/>
+      <item NAME="config_export -vivado_max_timing_paths" VALUE="10"/>
+    </Reporting>
+  </RunOptions>
+</profile>

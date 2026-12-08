@@ -1,0 +1,23 @@
+{
+    "0": {
+        "name": "manchester_mod_0",
+        "file": "modulator.cpp",
+        "fileloc": "20",
+        "instructions": "176",
+        "total_instructions": "176",
+        "calls": "",
+        "basicblocks": "31",
+        "memory_accesses": "72",
+        "control_depth": "2",
+        "def_use_depth": "1",
+        "loads": {
+            "L": "17"
+        },
+        "stores": {
+            "L": "61"
+        },
+        "loops": {
+            "L": "1"
+        }
+    }
+}

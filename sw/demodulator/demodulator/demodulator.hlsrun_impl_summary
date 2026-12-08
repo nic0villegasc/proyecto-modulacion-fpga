@@ -1,0 +1,269 @@
+<ENTRY>
+{
+ "thisFile": "C:/Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\demodulator\\demodulator\\demodulator.hlsrun_impl_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "07/17/26 23:00:43",
+ "timestampMillis": "1784343643773",
+ "buildStep": {
+  "cmdId": "88206e2c-fd6c-4fac-8317-182b651e01c8",
+  "name": "vitis-run",
+  "logFile": "C:/Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\demodulator\\demodulator\\logs\\demodulator.steps.log",
+  "commandLine": "C:/AMDDesignTools/2026.1/Vitis/bin/unwrapped/win64.o/vitis-run.exe  --mode hls --impl --config C:\\Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\demodulator\\hls_config.cfg --work_dir demodulator ",
+  "args": [
+   "--mode",
+   "hls",
+   "--impl",
+   "--config",
+   "C:\\Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\demodulator\\hls_config.cfg",
+   "--work_dir",
+   "demodulator"
+  ],
+  "iniFiles": [],
+  "cwd": "C:\\Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\demodulator"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "07/17/26 23:00:43",
+ "timestampMillis": "1784343643775",
+ "status": {
+  "cmdId": "88206e2c-fd6c-4fac-8317-182b651e01c8",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "07/17/26 23:00:49",
+ "timestampMillis": "1784343649384",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_RUN",
+  "target": "TT_HLS_IMPL",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "manchester_demod_0",
+     "file": "",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "C:/Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\demodulator\\demodulator.cpp",
+     "C:/Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\demodulator\\manchester_hls.h"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2026.1"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "07/17/26 23:00:49",
+ "timestampMillis": "1784343649385",
+ "buildStep": {
+  "cmdId": "1801e4e3-1867-4cee-b341-73f7e91101f0",
+  "name": "",
+  "logFile": "C:/Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\demodulator\\demodulator\\hls\\hls.log",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "C:\\Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\demodulator"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "07/17/26 23:00:49",
+ "timestampMillis": "1784343649386",
+ "status": {
+  "cmdId": "1801e4e3-1867-4cee-b341-73f7e91101f0",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "07/17/26 23:00:49",
+ "timestampMillis": "1784343649390",
+ "report": {
+  "path": "C:/Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\demodulator\\demodulator\\hls\\impl\\verilog",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "HLS_RTL_SYNTHESIS",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "07/17/26 23:00:49",
+ "timestampMillis": "1784343649390",
+ "report": {
+  "path": "C:/Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\demodulator\\demodulator\\hls\\impl\\report\\verilog\\export_syn.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "HLS_RTL_SYNTHESIS",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "07/17/26 23:00:49",
+ "timestampMillis": "1784343649391",
+ "report": {
+  "path": "C:/Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\demodulator\\demodulator\\hls\\impl\\report\\verilog\\export_syn.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "HLS_RTL_SYNTHESIS",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "07/17/26 23:00:49",
+ "timestampMillis": "1784343649392",
+ "report": {
+  "path": "C:/Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\demodulator\\demodulator\\hls\\impl\\verilog",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "HLS_PLACE_AND_ROUTE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "07/17/26 23:00:49",
+ "timestampMillis": "1784343649393",
+ "report": {
+  "path": "C:/Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\demodulator\\demodulator\\hls\\impl\\report\\verilog\\export_impl.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "HLS_PLACE_AND_ROUTE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "07/17/26 23:00:49",
+ "timestampMillis": "1784343649393",
+ "report": {
+  "path": "C:/Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\demodulator\\demodulator\\hls\\impl\\report\\verilog\\export_impl.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "HLS_PLACE_AND_ROUTE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "07/17/26 23:10:11",
+ "timestampMillis": "1784344211371",
+ "report": {
+  "path": "C:/Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\demodulator\\demodulator\\hls",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "HLS_RTL_SYNTHESIS",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "07/17/26 23:10:11",
+ "timestampMillis": "1784344211372",
+ "report": {
+  "path": "C:/Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\demodulator\\demodulator\\hls",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "HLS_PLACE_AND_ROUTE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "07/17/26 23:10:11",
+ "timestampMillis": "1784344211373",
+ "status": {
+  "cmdId": "1801e4e3-1867-4cee-b341-73f7e91101f0",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "07/17/26 23:10:11",
+ "timestampMillis": "1784344211556",
+ "status": {
+  "cmdId": "88206e2c-fd6c-4fac-8317-182b651e01c8",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "07/17/26 23:10:11",
+ "timestampMillis": "1784344211560",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "07/17/26 23:10:11",
+ "timestampMillis": "1784344211561",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

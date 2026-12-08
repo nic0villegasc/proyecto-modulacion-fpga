@@ -1,0 +1,15 @@
+[
+  {
+    "directory": "C:\\Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\demodulator",
+    "arguments": [
+      "C:\\AMDDesignTools\\2025.2\\Vitis\\win64\\tools\\vcxx\\libexec\\clang++.exe",
+      "--sysroot=C:\\AMDDesignTools\\2025.2\\Vitis\\tps\\mingw\\10.0.0\\win64.o\\nt",
+      "-fhls",
+      "-hls-syn-headers-dir=C:\\AMDDesignTools\\2025.2\\Vitis\\common\\technology\\autopilot",
+      "-fhlstoplevel=manchester_demod_0",
+      "-c",
+      "C:\\Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\demodulator\\demodulator.cpp"
+    ],
+    "file": "C:\\Users\\nicol\\Documents\\GitHub\\proyecto-modulacion-fpga\\sw\\demodulator\\demodulator.cpp"
+  }
+]

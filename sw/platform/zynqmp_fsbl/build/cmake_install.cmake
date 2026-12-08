@@ -1,4 +1,4 @@
-# Install script for directory: C:/Users/nicol/Documents/GitHub/rfsoc4x2_loopback/sw/platform/zynqmp_fsbl
+# Install script for directory: C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/platform/zynqmp_fsbl
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -45,5 +45,5 @@ endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
-file(WRITE "C:/Users/nicol/Documents/GitHub/rfsoc4x2_loopback/sw/platform/zynqmp_fsbl/build/${CMAKE_INSTALL_MANIFEST}"
+file(WRITE "C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/platform/zynqmp_fsbl/build/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")

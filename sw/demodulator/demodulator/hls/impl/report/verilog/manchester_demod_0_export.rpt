@@ -1,0 +1,24 @@
+
+
+Implementation tool: Xilinx Vivado v.2026.1
+Project:             demodulator
+Solution:            hls
+Device target:       xczu48dr-ffvg1517-2-e
+Report date:         Fri Jul 17 23:10:09 -0400 2026
+
+#=== Post-Implementation Resource usage ===
+SLICE:            0
+LUT:            277
+FF:             247
+DSP:              0
+BRAM:             0
+URAM:             0
+LATCH:            0
+SRL:              0
+CLB:             56
+
+#=== Final timing ===
+CP required:                     10.000
+CP achieved post-synthesis:      2.927
+CP achieved post-implementation: 3.999
+Timing met

@@ -1,0 +1,333 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite ENTERPRISE license has been detected. Your current license is active and will expire on 15-sep-2026.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Fri Jul 17 23:01:33 2026
+# Process ID         : 10524
+# Current directory  : C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/impl/verilog/project.runs/bd_0_hls_inst_0_synth_1
+# Command line       : vivado.exe -log bd_0_hls_inst_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source bd_0_hls_inst_0.tcl
+# Log file           : C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/impl/verilog/project.runs/bd_0_hls_inst_0_synth_1/bd_0_hls_inst_0.vds
+# Journal file       : C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/impl/verilog/project.runs/bd_0_hls_inst_0_synth_1\vivado.jou
+# Running On         : NicoLaptop
+# Platform           : Windows 11
+# Operating System   : 26100
+# Processor Detail   : Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 8
+# Host memory        : 17041 MB
+# Swap memory        : 12296 MB
+# Total Virtual      : 29338 MB
+# Available Virtual  : 7450 MB
+#-----------------------------------------------------------
+source bd_0_hls_inst_0.tcl -notrace
+INFO: Dispatch client connection id - 50645
+create_project: Time (s): cpu = 00:00:12 ; elapsed = 00:00:08 . Memory (MB): peak = 585.008 ; gain = 268.852
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/impl/ip'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/AMDDesignTools/2026.1/Vivado/data/ip'.
+WARNING: [IP_Flow 19-4995] The host OS only allows 260 characters in a normal path. The IP cache path is more than 80 characters. If you experience issues with IP caching, please consider changing the IP cache to a location with a shorter path. Alternately consider using the OS subst command to map part of the path to a drive letter. 
+Current IP cache path is c:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/impl/verilog/project.cache/ip 
+Command: synth_design -top bd_0_hls_inst_0 -part xczu48dr-ffvg1517-2-e -directive sdx_optimization_effort_high -incremental_mode off -mode out_of_context
+INFO: [Vivado_Tcl 97-128] Directive used for synth_design is: sdx_optimization_effort_high
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xczu48dr'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xczu48dr'
+INFO: [Device 21-403] Loading part xczu48dr-ffvg1517-2-e
+INFO: [Designutils 20-5008] Incremental synthesis strategy off
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 31488
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2042.801 ; gain = 398.316
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'bd_0_hls_inst_0' [c:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ip/bd_0_hls_inst_0/synth/bd_0_hls_inst_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'manchester_demod_0' [c:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/6806/hdl/verilog/manchester_demod_0.v:9]
+INFO: [Synth 8-6157] synthesizing module 'manchester_demod_0_regslice_both' [c:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/6806/hdl/verilog/manchester_demod_0_regslice_both.v:8]
+INFO: [Synth 8-6155] done synthesizing module 'manchester_demod_0_regslice_both' (0#1) [c:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/6806/hdl/verilog/manchester_demod_0_regslice_both.v:8]
+INFO: [Synth 8-6157] synthesizing module 'manchester_demod_0_regslice_both__parameterized0' [c:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/6806/hdl/verilog/manchester_demod_0_regslice_both.v:8]
+INFO: [Synth 8-6155] done synthesizing module 'manchester_demod_0_regslice_both__parameterized0' (0#1) [c:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/6806/hdl/verilog/manchester_demod_0_regslice_both.v:8]
+INFO: [Synth 8-6157] synthesizing module 'manchester_demod_0_regslice_both__parameterized1' [c:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/6806/hdl/verilog/manchester_demod_0_regslice_both.v:8]
+INFO: [Synth 8-6155] done synthesizing module 'manchester_demod_0_regslice_both__parameterized1' (0#1) [c:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/6806/hdl/verilog/manchester_demod_0_regslice_both.v:8]
+INFO: [Synth 8-6157] synthesizing module 'manchester_demod_0_regslice_both__parameterized2' [c:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/6806/hdl/verilog/manchester_demod_0_regslice_both.v:8]
+INFO: [Synth 8-6155] done synthesizing module 'manchester_demod_0_regslice_both__parameterized2' (0#1) [c:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/6806/hdl/verilog/manchester_demod_0_regslice_both.v:8]
+INFO: [Synth 8-6155] done synthesizing module 'manchester_demod_0' (0#1) [c:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/6806/hdl/verilog/manchester_demod_0.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'bd_0_hls_inst_0' (0#1) [c:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ip/bd_0_hls_inst_0/synth/bd_0_hls_inst_0.v:53]
+INFO: [Synth 8-6014] Unused sequential element ap_predicate_pred69_state5_reg was removed.  [c:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ipshared/6806/hdl/verilog/manchester_demod_0.v:700]
+INFO: [Synth 8-4490] FSM extraction disabled for register 'ap_CS_fsm_reg' through user attribute
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 2164.637 ; gain = 520.152
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 2164.637 ; gain = 520.152
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 2164.637 ; gain = 520.152
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 2164.637 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [c:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ip/bd_0_hls_inst_0/constraints/manchester_demod_0_ooc.xdc] for cell 'inst'
+create_clock: Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2264.172 ; gain = 18.910
+Finished Parsing XDC File [c:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/impl/verilog/project.gen/sources_1/bd/bd_0/ip/bd_0_hls_inst_0/constraints/manchester_demod_0_ooc.xdc] for cell 'inst'
+Parsing XDC File [C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/impl/verilog/project.runs/bd_0_hls_inst_0_synth_1/dont_touch.xdc]
+Finished Parsing XDC File [C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/impl/verilog/project.runs/bd_0_hls_inst_0_synth_1/dont_touch.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2264.172 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.037 . Memory (MB): peak = 2264.172 ; gain = 0.000
+INFO: [Designutils 20-5008] Incremental synthesis strategy off
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:23 ; elapsed = 00:00:24 . Memory (MB): peak = 2264.172 ; gain = 619.688
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xczu48dr-ffvg1517-2-e
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:23 ; elapsed = 00:00:24 . Memory (MB): peak = 2264.172 ; gain = 619.688
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:23 ; elapsed = 00:00:24 . Memory (MB): peak = 2264.172 ; gain = 619.688
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'manchester_demod_0_regslice_both'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'manchester_demod_0_regslice_both__parameterized0'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'manchester_demod_0_regslice_both__parameterized1'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'manchester_demod_0_regslice_both__parameterized2'
+INFO: [Synth 8-4490] FSM extraction disabled for register 'ap_CS_fsm_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'ap_CS_fsm_reg' through user attribute
+INFO: [Synth 8-4490] FSM extraction disabled for register 'ap_CS_fsm_reg' through user attribute
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  iSTATE |                               00 |                               00
+*
+                    ZERO |                               01 |                               10
+                     ONE |                               11 |                               11
+                     TWO |                               10 |                               01
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'manchester_demod_0_regslice_both'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  iSTATE |                               00 |                               00
+*
+                    ZERO |                               01 |                               10
+                     ONE |                               11 |                               11
+                     TWO |                               10 |                               01
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'manchester_demod_0_regslice_both__parameterized0'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  iSTATE |                               00 |                               00
+*
+                    ZERO |                               01 |                               10
+                     ONE |                               11 |                               11
+                     TWO |                               10 |                               01
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'manchester_demod_0_regslice_both__parameterized1'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  iSTATE |                               00 |                               00
+*
+                    ZERO |                               01 |                               10
+                     ONE |                               11 |                               11
+                     TWO |                               10 |                               01
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'manchester_demod_0_regslice_both__parameterized2'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:24 ; elapsed = 00:00:25 . Memory (MB): peak = 2264.172 ; gain = 619.688
+---------------------------------------------------------------------------------
+INFO: [Synth 8-223] decloning instance 'inst/regslice_both_M_AXIS_V_keep_V_U' (manchester_demod_0_regslice_both__parameterized1) to 'inst/regslice_both_M_AXIS_V_strb_V_U'
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   3 Input   17 Bit       Adders := 1     
+	   2 Input   17 Bit       Adders := 1     
+	   2 Input   16 Bit       Adders := 5     
+	   2 Input    8 Bit       Adders := 1     
+	   2 Input    6 Bit       Adders := 6     
+	  32 Input    6 Bit       Adders := 1     
+	   2 Input    4 Bit       Adders := 2     
++---XORs : 
+	   2 Input     32 Bit         XORs := 1     
+	   2 Input      8 Bit         XORs := 1     
+	   2 Input      1 Bit         XORs := 5     
++---Registers : 
+	               32 Bit    Registers := 2     
+	               16 Bit    Registers := 7     
+	                8 Bit    Registers := 5     
+	                6 Bit    Registers := 2     
+	                4 Bit    Registers := 1     
+	                2 Bit    Registers := 12    
+	                1 Bit    Registers := 40    
++---Muxes : 
+	   6 Input   32 Bit        Muxes := 1     
+	   4 Input   32 Bit        Muxes := 1     
+	   2 Input   16 Bit        Muxes := 4     
+	   2 Input    8 Bit        Muxes := 10    
+	   2 Input    6 Bit        Muxes := 6     
+	   2 Input    2 Bit        Muxes := 72    
+	   4 Input    2 Bit        Muxes := 28    
+	   2 Input    1 Bit        Muxes := 34    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 4272 (col length:192)
+BRAMs: 2160 (col length: RAMB18 192 RAMB36 96)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+INFO: [Synth 8-3332] Sequential element (regslice_both_S_AXIS_V_keep_V_U/FSM_sequential_state_reg[1]) is unused and will be removed from module manchester_demod_0.
+INFO: [Synth 8-3332] Sequential element (regslice_both_S_AXIS_V_keep_V_U/FSM_sequential_state_reg[0]) is unused and will be removed from module manchester_demod_0.
+INFO: [Synth 8-3332] Sequential element (regslice_both_S_AXIS_V_strb_V_U/FSM_sequential_state_reg[1]) is unused and will be removed from module manchester_demod_0.
+INFO: [Synth 8-3332] Sequential element (regslice_both_S_AXIS_V_strb_V_U/FSM_sequential_state_reg[0]) is unused and will be removed from module manchester_demod_0.
+INFO: [Synth 8-3332] Sequential element (regslice_both_S_AXIS_V_last_V_U/FSM_sequential_state_reg[1]) is unused and will be removed from module manchester_demod_0.
+INFO: [Synth 8-3332] Sequential element (regslice_both_S_AXIS_V_last_V_U/FSM_sequential_state_reg[0]) is unused and will be removed from module manchester_demod_0.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:30 ; elapsed = 00:00:31 . Memory (MB): peak = 2264.902 ; gain = 620.418
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:40 ; elapsed = 00:00:42 . Memory (MB): peak = 2759.910 ; gain = 1115.426
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:42 ; elapsed = 00:00:44 . Memory (MB): peak = 2815.578 ; gain = 1171.094
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:42 ; elapsed = 00:00:44 . Memory (MB): peak = 2821.484 ; gain = 1177.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:46 ; elapsed = 00:00:48 . Memory (MB): peak = 3019.715 ; gain = 1375.230
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:46 ; elapsed = 00:00:48 . Memory (MB): peak = 3019.715 ; gain = 1375.230
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:46 ; elapsed = 00:00:48 . Memory (MB): peak = 3019.715 ; gain = 1375.230
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:46 ; elapsed = 00:00:48 . Memory (MB): peak = 3019.715 ; gain = 1375.230
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:46 ; elapsed = 00:00:48 . Memory (MB): peak = 3019.715 ; gain = 1375.230
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:46 ; elapsed = 00:00:48 . Memory (MB): peak = 3019.715 ; gain = 1375.230
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |CARRY8 |     8|
+|2     |LUT1   |     9|
+|3     |LUT2   |    73|
+|4     |LUT3   |    51|
+|5     |LUT4   |    77|
+|6     |LUT5   |    53|
+|7     |LUT6   |    86|
+|8     |FDRE   |   240|
+|9     |FDSE   |     7|
++------+-------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:46 ; elapsed = 00:00:48 . Memory (MB): peak = 3019.715 ; gain = 1375.230
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:30 ; elapsed = 00:00:39 . Memory (MB): peak = 3019.715 ; gain = 1275.695
+Synthesis Optimization Complete : Time (s): cpu = 00:00:47 ; elapsed = 00:00:49 . Memory (MB): peak = 3019.715 ; gain = 1375.230
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 3019.715 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 8 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3019.715 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: b3aa8f0c
+INFO: [Common 17-83] Releasing license: Synthesis
+53 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:55 ; elapsed = 00:00:59 . Memory (MB): peak = 3019.715 ; gain = 2377.500
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 3019.715 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/impl/verilog/project.runs/bd_0_hls_inst_0_synth_1/bd_0_hls_inst_0.dcp' has been generated.
+INFO: [Ipptcl 7-1612] Added synthesis output to IP cache for IP bd_0_hls_inst_0, cache-ID = 14272a217e64acc2
+INFO: [Coretcl 2-1174] Renamed 5 cell refs.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 3019.715 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/impl/verilog/project.runs/bd_0_hls_inst_0_synth_1/bd_0_hls_inst_0.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file bd_0_hls_inst_0_utilization_synth.rpt -pb bd_0_hls_inst_0_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Fri Jul 17 23:02:46 2026...

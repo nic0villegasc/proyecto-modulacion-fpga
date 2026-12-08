@@ -120,7 +120,47 @@ public:
   sc_core::sc_out< bool > maxigp0_rready;
   sc_core::sc_out< sc_dt::sc_bv<4> > maxigp0_awqos;
   sc_core::sc_out< sc_dt::sc_bv<4> > maxigp0_arqos;
-  sc_core::sc_in< sc_dt::sc_bv<1> > pl_ps_irq0;
+  sc_core::sc_in< bool > saxihpc0_fpd_aclk;
+  sc_core::sc_in< bool > saxigp0_aruser;
+  sc_core::sc_in< bool > saxigp0_awuser;
+  sc_core::sc_in< sc_dt::sc_bv<6> > saxigp0_awid;
+  sc_core::sc_in< sc_dt::sc_bv<49> > saxigp0_awaddr;
+  sc_core::sc_in< sc_dt::sc_bv<8> > saxigp0_awlen;
+  sc_core::sc_in< sc_dt::sc_bv<3> > saxigp0_awsize;
+  sc_core::sc_in< sc_dt::sc_bv<2> > saxigp0_awburst;
+  sc_core::sc_in< bool > saxigp0_awlock;
+  sc_core::sc_in< sc_dt::sc_bv<4> > saxigp0_awcache;
+  sc_core::sc_in< sc_dt::sc_bv<3> > saxigp0_awprot;
+  sc_core::sc_in< bool > saxigp0_awvalid;
+  sc_core::sc_out< bool > saxigp0_awready;
+  sc_core::sc_in< sc_dt::sc_bv<128> > saxigp0_wdata;
+  sc_core::sc_in< sc_dt::sc_bv<16> > saxigp0_wstrb;
+  sc_core::sc_in< bool > saxigp0_wlast;
+  sc_core::sc_in< bool > saxigp0_wvalid;
+  sc_core::sc_out< bool > saxigp0_wready;
+  sc_core::sc_out< sc_dt::sc_bv<6> > saxigp0_bid;
+  sc_core::sc_out< sc_dt::sc_bv<2> > saxigp0_bresp;
+  sc_core::sc_out< bool > saxigp0_bvalid;
+  sc_core::sc_in< bool > saxigp0_bready;
+  sc_core::sc_in< sc_dt::sc_bv<6> > saxigp0_arid;
+  sc_core::sc_in< sc_dt::sc_bv<49> > saxigp0_araddr;
+  sc_core::sc_in< sc_dt::sc_bv<8> > saxigp0_arlen;
+  sc_core::sc_in< sc_dt::sc_bv<3> > saxigp0_arsize;
+  sc_core::sc_in< sc_dt::sc_bv<2> > saxigp0_arburst;
+  sc_core::sc_in< bool > saxigp0_arlock;
+  sc_core::sc_in< sc_dt::sc_bv<4> > saxigp0_arcache;
+  sc_core::sc_in< sc_dt::sc_bv<3> > saxigp0_arprot;
+  sc_core::sc_in< bool > saxigp0_arvalid;
+  sc_core::sc_out< bool > saxigp0_arready;
+  sc_core::sc_out< sc_dt::sc_bv<6> > saxigp0_rid;
+  sc_core::sc_out< sc_dt::sc_bv<128> > saxigp0_rdata;
+  sc_core::sc_out< sc_dt::sc_bv<2> > saxigp0_rresp;
+  sc_core::sc_out< bool > saxigp0_rlast;
+  sc_core::sc_out< bool > saxigp0_rvalid;
+  sc_core::sc_in< bool > saxigp0_rready;
+  sc_core::sc_in< sc_dt::sc_bv<4> > saxigp0_awqos;
+  sc_core::sc_in< sc_dt::sc_bv<4> > saxigp0_arqos;
+  sc_core::sc_in< sc_dt::sc_bv<3> > pl_ps_irq0;
   sc_core::sc_out< bool > pl_resetn0;
   sc_core::sc_out< bool > pl_clk0;
 
@@ -135,6 +175,12 @@ private:
 
   xtlm::xaximm_xtlm2pin_t<128,40,16,16,1,1,16,1>* mp_M_AXI_HPM0_FPD_transactor;
   sc_signal< bool > m_M_AXI_HPM0_FPD_transactor_rst_signal;
+  xtlm::xaximm_pin2xtlm_t<128,49,6,1,1,1,1,1>* mp_S_AXI_HPC0_FPD_transactor;
+  xsc::common::scalar2vectorN_converter<1>* mp_saxigp0_aruser_converter;
+  sc_signal< sc_bv<1> > m_saxigp0_aruser_converter_signal;
+  xsc::common::scalar2vectorN_converter<1>* mp_saxigp0_awuser_converter;
+  sc_signal< sc_bv<1> > m_saxigp0_awuser_converter_signal;
+  sc_signal< bool > m_S_AXI_HPC0_FPD_transactor_rst_signal;
 
 };
 #endif // XILINX_SIMULATOR
@@ -192,7 +238,47 @@ public:
   sc_core::sc_out< bool > maxigp0_rready;
   sc_core::sc_out< sc_dt::sc_bv<4> > maxigp0_awqos;
   sc_core::sc_out< sc_dt::sc_bv<4> > maxigp0_arqos;
-  sc_core::sc_in< sc_dt::sc_bv<1> > pl_ps_irq0;
+  sc_core::sc_in< bool > saxihpc0_fpd_aclk;
+  sc_core::sc_in< bool > saxigp0_aruser;
+  sc_core::sc_in< bool > saxigp0_awuser;
+  sc_core::sc_in< sc_dt::sc_bv<6> > saxigp0_awid;
+  sc_core::sc_in< sc_dt::sc_bv<49> > saxigp0_awaddr;
+  sc_core::sc_in< sc_dt::sc_bv<8> > saxigp0_awlen;
+  sc_core::sc_in< sc_dt::sc_bv<3> > saxigp0_awsize;
+  sc_core::sc_in< sc_dt::sc_bv<2> > saxigp0_awburst;
+  sc_core::sc_in< bool > saxigp0_awlock;
+  sc_core::sc_in< sc_dt::sc_bv<4> > saxigp0_awcache;
+  sc_core::sc_in< sc_dt::sc_bv<3> > saxigp0_awprot;
+  sc_core::sc_in< bool > saxigp0_awvalid;
+  sc_core::sc_out< bool > saxigp0_awready;
+  sc_core::sc_in< sc_dt::sc_bv<128> > saxigp0_wdata;
+  sc_core::sc_in< sc_dt::sc_bv<16> > saxigp0_wstrb;
+  sc_core::sc_in< bool > saxigp0_wlast;
+  sc_core::sc_in< bool > saxigp0_wvalid;
+  sc_core::sc_out< bool > saxigp0_wready;
+  sc_core::sc_out< sc_dt::sc_bv<6> > saxigp0_bid;
+  sc_core::sc_out< sc_dt::sc_bv<2> > saxigp0_bresp;
+  sc_core::sc_out< bool > saxigp0_bvalid;
+  sc_core::sc_in< bool > saxigp0_bready;
+  sc_core::sc_in< sc_dt::sc_bv<6> > saxigp0_arid;
+  sc_core::sc_in< sc_dt::sc_bv<49> > saxigp0_araddr;
+  sc_core::sc_in< sc_dt::sc_bv<8> > saxigp0_arlen;
+  sc_core::sc_in< sc_dt::sc_bv<3> > saxigp0_arsize;
+  sc_core::sc_in< sc_dt::sc_bv<2> > saxigp0_arburst;
+  sc_core::sc_in< bool > saxigp0_arlock;
+  sc_core::sc_in< sc_dt::sc_bv<4> > saxigp0_arcache;
+  sc_core::sc_in< sc_dt::sc_bv<3> > saxigp0_arprot;
+  sc_core::sc_in< bool > saxigp0_arvalid;
+  sc_core::sc_out< bool > saxigp0_arready;
+  sc_core::sc_out< sc_dt::sc_bv<6> > saxigp0_rid;
+  sc_core::sc_out< sc_dt::sc_bv<128> > saxigp0_rdata;
+  sc_core::sc_out< sc_dt::sc_bv<2> > saxigp0_rresp;
+  sc_core::sc_out< bool > saxigp0_rlast;
+  sc_core::sc_out< bool > saxigp0_rvalid;
+  sc_core::sc_in< bool > saxigp0_rready;
+  sc_core::sc_in< sc_dt::sc_bv<4> > saxigp0_awqos;
+  sc_core::sc_in< sc_dt::sc_bv<4> > saxigp0_arqos;
+  sc_core::sc_in< sc_dt::sc_bv<3> > pl_ps_irq0;
   sc_core::sc_out< bool > pl_resetn0;
   sc_core::sc_out< bool > pl_clk0;
 
@@ -207,6 +293,12 @@ private:
 
   xtlm::xaximm_xtlm2pin_t<128,40,16,16,1,1,16,1>* mp_M_AXI_HPM0_FPD_transactor;
   sc_signal< bool > m_M_AXI_HPM0_FPD_transactor_rst_signal;
+  xtlm::xaximm_pin2xtlm_t<128,49,6,1,1,1,1,1>* mp_S_AXI_HPC0_FPD_transactor;
+  xsc::common::scalar2vectorN_converter<1>* mp_saxigp0_aruser_converter;
+  sc_signal< sc_bv<1> > m_saxigp0_aruser_converter_signal;
+  xsc::common::scalar2vectorN_converter<1>* mp_saxigp0_awuser_converter;
+  sc_signal< sc_bv<1> > m_saxigp0_awuser_converter_signal;
+  sc_signal< bool > m_S_AXI_HPC0_FPD_transactor_rst_signal;
 
 };
 #endif // XM_SYSTEMC
@@ -264,7 +356,47 @@ public:
   sc_core::sc_out< bool > maxigp0_rready;
   sc_core::sc_out< sc_dt::sc_bv<4> > maxigp0_awqos;
   sc_core::sc_out< sc_dt::sc_bv<4> > maxigp0_arqos;
-  sc_core::sc_in< sc_dt::sc_bv<1> > pl_ps_irq0;
+  sc_core::sc_in< bool > saxihpc0_fpd_aclk;
+  sc_core::sc_in< bool > saxigp0_aruser;
+  sc_core::sc_in< bool > saxigp0_awuser;
+  sc_core::sc_in< sc_dt::sc_bv<6> > saxigp0_awid;
+  sc_core::sc_in< sc_dt::sc_bv<49> > saxigp0_awaddr;
+  sc_core::sc_in< sc_dt::sc_bv<8> > saxigp0_awlen;
+  sc_core::sc_in< sc_dt::sc_bv<3> > saxigp0_awsize;
+  sc_core::sc_in< sc_dt::sc_bv<2> > saxigp0_awburst;
+  sc_core::sc_in< bool > saxigp0_awlock;
+  sc_core::sc_in< sc_dt::sc_bv<4> > saxigp0_awcache;
+  sc_core::sc_in< sc_dt::sc_bv<3> > saxigp0_awprot;
+  sc_core::sc_in< bool > saxigp0_awvalid;
+  sc_core::sc_out< bool > saxigp0_awready;
+  sc_core::sc_in< sc_dt::sc_bv<128> > saxigp0_wdata;
+  sc_core::sc_in< sc_dt::sc_bv<16> > saxigp0_wstrb;
+  sc_core::sc_in< bool > saxigp0_wlast;
+  sc_core::sc_in< bool > saxigp0_wvalid;
+  sc_core::sc_out< bool > saxigp0_wready;
+  sc_core::sc_out< sc_dt::sc_bv<6> > saxigp0_bid;
+  sc_core::sc_out< sc_dt::sc_bv<2> > saxigp0_bresp;
+  sc_core::sc_out< bool > saxigp0_bvalid;
+  sc_core::sc_in< bool > saxigp0_bready;
+  sc_core::sc_in< sc_dt::sc_bv<6> > saxigp0_arid;
+  sc_core::sc_in< sc_dt::sc_bv<49> > saxigp0_araddr;
+  sc_core::sc_in< sc_dt::sc_bv<8> > saxigp0_arlen;
+  sc_core::sc_in< sc_dt::sc_bv<3> > saxigp0_arsize;
+  sc_core::sc_in< sc_dt::sc_bv<2> > saxigp0_arburst;
+  sc_core::sc_in< bool > saxigp0_arlock;
+  sc_core::sc_in< sc_dt::sc_bv<4> > saxigp0_arcache;
+  sc_core::sc_in< sc_dt::sc_bv<3> > saxigp0_arprot;
+  sc_core::sc_in< bool > saxigp0_arvalid;
+  sc_core::sc_out< bool > saxigp0_arready;
+  sc_core::sc_out< sc_dt::sc_bv<6> > saxigp0_rid;
+  sc_core::sc_out< sc_dt::sc_bv<128> > saxigp0_rdata;
+  sc_core::sc_out< sc_dt::sc_bv<2> > saxigp0_rresp;
+  sc_core::sc_out< bool > saxigp0_rlast;
+  sc_core::sc_out< bool > saxigp0_rvalid;
+  sc_core::sc_in< bool > saxigp0_rready;
+  sc_core::sc_in< sc_dt::sc_bv<4> > saxigp0_awqos;
+  sc_core::sc_in< sc_dt::sc_bv<4> > saxigp0_arqos;
+  sc_core::sc_in< sc_dt::sc_bv<3> > pl_ps_irq0;
   sc_core::sc_out< bool > pl_resetn0;
   sc_core::sc_out< bool > pl_clk0;
 
@@ -279,6 +411,12 @@ private:
 
   xtlm::xaximm_xtlm2pin_t<128,40,16,16,1,1,16,1>* mp_M_AXI_HPM0_FPD_transactor;
   sc_signal< bool > m_M_AXI_HPM0_FPD_transactor_rst_signal;
+  xtlm::xaximm_pin2xtlm_t<128,49,6,1,1,1,1,1>* mp_S_AXI_HPC0_FPD_transactor;
+  xsc::common::scalar2vectorN_converter<1>* mp_saxigp0_aruser_converter;
+  sc_signal< sc_bv<1> > m_saxigp0_aruser_converter_signal;
+  xsc::common::scalar2vectorN_converter<1>* mp_saxigp0_awuser_converter;
+  sc_signal< sc_bv<1> > m_saxigp0_awuser_converter_signal;
+  sc_signal< bool > m_S_AXI_HPC0_FPD_transactor_rst_signal;
 
 };
 #endif // RIVIERA
@@ -288,6 +426,8 @@ private:
 
 #ifdef VCSSYSTEMC
 #include "utils/xtlm_aximm_initiator_stub.h"
+
+#include "utils/xtlm_aximm_target_stub.h"
 
 class DllExport design_1_zynq_ultra_ps_e_0_0 : public design_1_zynq_ultra_ps_e_0_0_sc
 {
@@ -338,7 +478,47 @@ public:
   sc_core::sc_out< bool > maxigp0_rready;
   sc_core::sc_out< sc_dt::sc_bv<4> > maxigp0_awqos;
   sc_core::sc_out< sc_dt::sc_bv<4> > maxigp0_arqos;
-  sc_core::sc_in< sc_dt::sc_bv<1> > pl_ps_irq0;
+  sc_core::sc_in< bool > saxihpc0_fpd_aclk;
+  sc_core::sc_in< bool > saxigp0_aruser;
+  sc_core::sc_in< bool > saxigp0_awuser;
+  sc_core::sc_in< sc_dt::sc_bv<6> > saxigp0_awid;
+  sc_core::sc_in< sc_dt::sc_bv<49> > saxigp0_awaddr;
+  sc_core::sc_in< sc_dt::sc_bv<8> > saxigp0_awlen;
+  sc_core::sc_in< sc_dt::sc_bv<3> > saxigp0_awsize;
+  sc_core::sc_in< sc_dt::sc_bv<2> > saxigp0_awburst;
+  sc_core::sc_in< bool > saxigp0_awlock;
+  sc_core::sc_in< sc_dt::sc_bv<4> > saxigp0_awcache;
+  sc_core::sc_in< sc_dt::sc_bv<3> > saxigp0_awprot;
+  sc_core::sc_in< bool > saxigp0_awvalid;
+  sc_core::sc_out< bool > saxigp0_awready;
+  sc_core::sc_in< sc_dt::sc_bv<128> > saxigp0_wdata;
+  sc_core::sc_in< sc_dt::sc_bv<16> > saxigp0_wstrb;
+  sc_core::sc_in< bool > saxigp0_wlast;
+  sc_core::sc_in< bool > saxigp0_wvalid;
+  sc_core::sc_out< bool > saxigp0_wready;
+  sc_core::sc_out< sc_dt::sc_bv<6> > saxigp0_bid;
+  sc_core::sc_out< sc_dt::sc_bv<2> > saxigp0_bresp;
+  sc_core::sc_out< bool > saxigp0_bvalid;
+  sc_core::sc_in< bool > saxigp0_bready;
+  sc_core::sc_in< sc_dt::sc_bv<6> > saxigp0_arid;
+  sc_core::sc_in< sc_dt::sc_bv<49> > saxigp0_araddr;
+  sc_core::sc_in< sc_dt::sc_bv<8> > saxigp0_arlen;
+  sc_core::sc_in< sc_dt::sc_bv<3> > saxigp0_arsize;
+  sc_core::sc_in< sc_dt::sc_bv<2> > saxigp0_arburst;
+  sc_core::sc_in< bool > saxigp0_arlock;
+  sc_core::sc_in< sc_dt::sc_bv<4> > saxigp0_arcache;
+  sc_core::sc_in< sc_dt::sc_bv<3> > saxigp0_arprot;
+  sc_core::sc_in< bool > saxigp0_arvalid;
+  sc_core::sc_out< bool > saxigp0_arready;
+  sc_core::sc_out< sc_dt::sc_bv<6> > saxigp0_rid;
+  sc_core::sc_out< sc_dt::sc_bv<128> > saxigp0_rdata;
+  sc_core::sc_out< sc_dt::sc_bv<2> > saxigp0_rresp;
+  sc_core::sc_out< bool > saxigp0_rlast;
+  sc_core::sc_out< bool > saxigp0_rvalid;
+  sc_core::sc_in< bool > saxigp0_rready;
+  sc_core::sc_in< sc_dt::sc_bv<4> > saxigp0_awqos;
+  sc_core::sc_in< sc_dt::sc_bv<4> > saxigp0_arqos;
+  sc_core::sc_in< sc_dt::sc_bv<3> > pl_ps_irq0;
   sc_core::sc_out< bool > pl_resetn0;
   sc_core::sc_out< bool > pl_clk0;
 
@@ -353,10 +533,18 @@ private:
 
   xtlm::xaximm_xtlm2pin_t<128,40,16,16,1,1,16,1>* mp_M_AXI_HPM0_FPD_transactor;
   sc_signal< bool > m_M_AXI_HPM0_FPD_transactor_rst_signal;
+  xtlm::xaximm_pin2xtlm_t<128,49,6,1,1,1,1,1>* mp_S_AXI_HPC0_FPD_transactor;
+  xsc::common::scalar2vectorN_converter<1>* mp_saxigp0_aruser_converter;
+  sc_signal< sc_bv<1> > m_saxigp0_aruser_converter_signal;
+  xsc::common::scalar2vectorN_converter<1>* mp_saxigp0_awuser_converter;
+  sc_signal< sc_bv<1> > m_saxigp0_awuser_converter_signal;
+  sc_signal< bool > m_S_AXI_HPC0_FPD_transactor_rst_signal;
 
   // Transactor stubs
   xtlm::xtlm_aximm_initiator_stub * M_AXI_HPM0_FPD_transactor_initiator_rd_socket_stub;
   xtlm::xtlm_aximm_initiator_stub * M_AXI_HPM0_FPD_transactor_initiator_wr_socket_stub;
+  xtlm::xtlm_aximm_target_stub * S_AXI_HPC0_FPD_transactor_target_rd_socket_stub;
+  xtlm::xtlm_aximm_target_stub * S_AXI_HPC0_FPD_transactor_target_wr_socket_stub;
 
   // Socket stubs
 
@@ -369,6 +557,8 @@ private:
 #ifdef MTI_SYSTEMC
 #include "utils/xtlm_aximm_initiator_stub.h"
 
+#include "utils/xtlm_aximm_target_stub.h"
+
 class DllExport design_1_zynq_ultra_ps_e_0_0 : public design_1_zynq_ultra_ps_e_0_0_sc
 {
 public:
@@ -418,7 +608,47 @@ public:
   sc_core::sc_out< bool > maxigp0_rready;
   sc_core::sc_out< sc_dt::sc_bv<4> > maxigp0_awqos;
   sc_core::sc_out< sc_dt::sc_bv<4> > maxigp0_arqos;
-  sc_core::sc_in< sc_dt::sc_bv<1> > pl_ps_irq0;
+  sc_core::sc_in< bool > saxihpc0_fpd_aclk;
+  sc_core::sc_in< bool > saxigp0_aruser;
+  sc_core::sc_in< bool > saxigp0_awuser;
+  sc_core::sc_in< sc_dt::sc_bv<6> > saxigp0_awid;
+  sc_core::sc_in< sc_dt::sc_bv<49> > saxigp0_awaddr;
+  sc_core::sc_in< sc_dt::sc_bv<8> > saxigp0_awlen;
+  sc_core::sc_in< sc_dt::sc_bv<3> > saxigp0_awsize;
+  sc_core::sc_in< sc_dt::sc_bv<2> > saxigp0_awburst;
+  sc_core::sc_in< bool > saxigp0_awlock;
+  sc_core::sc_in< sc_dt::sc_bv<4> > saxigp0_awcache;
+  sc_core::sc_in< sc_dt::sc_bv<3> > saxigp0_awprot;
+  sc_core::sc_in< bool > saxigp0_awvalid;
+  sc_core::sc_out< bool > saxigp0_awready;
+  sc_core::sc_in< sc_dt::sc_bv<128> > saxigp0_wdata;
+  sc_core::sc_in< sc_dt::sc_bv<16> > saxigp0_wstrb;
+  sc_core::sc_in< bool > saxigp0_wlast;
+  sc_core::sc_in< bool > saxigp0_wvalid;
+  sc_core::sc_out< bool > saxigp0_wready;
+  sc_core::sc_out< sc_dt::sc_bv<6> > saxigp0_bid;
+  sc_core::sc_out< sc_dt::sc_bv<2> > saxigp0_bresp;
+  sc_core::sc_out< bool > saxigp0_bvalid;
+  sc_core::sc_in< bool > saxigp0_bready;
+  sc_core::sc_in< sc_dt::sc_bv<6> > saxigp0_arid;
+  sc_core::sc_in< sc_dt::sc_bv<49> > saxigp0_araddr;
+  sc_core::sc_in< sc_dt::sc_bv<8> > saxigp0_arlen;
+  sc_core::sc_in< sc_dt::sc_bv<3> > saxigp0_arsize;
+  sc_core::sc_in< sc_dt::sc_bv<2> > saxigp0_arburst;
+  sc_core::sc_in< bool > saxigp0_arlock;
+  sc_core::sc_in< sc_dt::sc_bv<4> > saxigp0_arcache;
+  sc_core::sc_in< sc_dt::sc_bv<3> > saxigp0_arprot;
+  sc_core::sc_in< bool > saxigp0_arvalid;
+  sc_core::sc_out< bool > saxigp0_arready;
+  sc_core::sc_out< sc_dt::sc_bv<6> > saxigp0_rid;
+  sc_core::sc_out< sc_dt::sc_bv<128> > saxigp0_rdata;
+  sc_core::sc_out< sc_dt::sc_bv<2> > saxigp0_rresp;
+  sc_core::sc_out< bool > saxigp0_rlast;
+  sc_core::sc_out< bool > saxigp0_rvalid;
+  sc_core::sc_in< bool > saxigp0_rready;
+  sc_core::sc_in< sc_dt::sc_bv<4> > saxigp0_awqos;
+  sc_core::sc_in< sc_dt::sc_bv<4> > saxigp0_arqos;
+  sc_core::sc_in< sc_dt::sc_bv<3> > pl_ps_irq0;
   sc_core::sc_out< bool > pl_resetn0;
   sc_core::sc_out< bool > pl_clk0;
 
@@ -433,10 +663,18 @@ private:
 
   xtlm::xaximm_xtlm2pin_t<128,40,16,16,1,1,16,1>* mp_M_AXI_HPM0_FPD_transactor;
   sc_signal< bool > m_M_AXI_HPM0_FPD_transactor_rst_signal;
+  xtlm::xaximm_pin2xtlm_t<128,49,6,1,1,1,1,1>* mp_S_AXI_HPC0_FPD_transactor;
+  xsc::common::scalar2vectorN_converter<1>* mp_saxigp0_aruser_converter;
+  sc_signal< sc_bv<1> > m_saxigp0_aruser_converter_signal;
+  xsc::common::scalar2vectorN_converter<1>* mp_saxigp0_awuser_converter;
+  sc_signal< sc_bv<1> > m_saxigp0_awuser_converter_signal;
+  sc_signal< bool > m_S_AXI_HPC0_FPD_transactor_rst_signal;
 
   // Transactor stubs
   xtlm::xtlm_aximm_initiator_stub * M_AXI_HPM0_FPD_transactor_initiator_rd_socket_stub;
   xtlm::xtlm_aximm_initiator_stub * M_AXI_HPM0_FPD_transactor_initiator_wr_socket_stub;
+  xtlm::xtlm_aximm_target_stub * S_AXI_HPC0_FPD_transactor_target_rd_socket_stub;
+  xtlm::xtlm_aximm_target_stub * S_AXI_HPC0_FPD_transactor_target_wr_socket_stub;
 
   // Socket stubs
 

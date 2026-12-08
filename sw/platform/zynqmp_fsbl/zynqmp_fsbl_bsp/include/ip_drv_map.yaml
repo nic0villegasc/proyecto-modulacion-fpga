@@ -1,3 +1,6 @@
+axi_dma_0:
+- axi_dma
+- axidma
 axi_gpio_0:
 - axi_gpio
 - gpio
@@ -121,6 +124,9 @@ psu_ddrc_0:
 psu_efuse:
 - psu_efuse
 - None
+psu_ethernet_1:
+- psu_ethernet
+- emacps
 psu_fpd_gpv:
 - psu_fpd_gpv
 - None

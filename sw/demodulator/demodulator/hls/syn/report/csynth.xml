@@ -1,0 +1,523 @@
+<profile>
+    <ReportVersion>
+        <Version>2026.1</Version>
+    </ReportVersion>
+    <UserAssignments>
+        <unit>ns</unit>
+        <ProductFamily>zynquplusRFSOC</ProductFamily>
+        <Part>xczu48dr-ffvg1517-2-e</Part>
+        <TopModelName>manchester_demod_0</TopModelName>
+        <TargetClockPeriod>10.00</TargetClockPeriod>
+        <ClockUncertainty>2.70</ClockUncertainty>
+    </UserAssignments>
+    <PerformanceEstimates>
+        <PipelineType>no</PipelineType>
+        <SummaryOfTimingAnalysis>
+            <unit>ns</unit>
+            <EstimatedClockPeriod>5.537</EstimatedClockPeriod>
+        </SummaryOfTimingAnalysis>
+        <SummaryOfOverallLatency>
+            <unit>clock cycles</unit>
+            <Best-caseLatency>undef</Best-caseLatency>
+            <Average-caseLatency>undef</Average-caseLatency>
+            <Worst-caseLatency>undef</Worst-caseLatency>
+            <Best-caseRealTimeLatency>undef</Best-caseRealTimeLatency>
+            <Average-caseRealTimeLatency>undef</Average-caseRealTimeLatency>
+            <Worst-caseRealTimeLatency>undef</Worst-caseRealTimeLatency>
+            <Interval-min>undef</Interval-min>
+            <Interval-max>undef</Interval-max>
+            <PerformancePragma>-</PerformancePragma>
+        </SummaryOfOverallLatency>
+        <SummaryOfLoopLatency>
+            <VITIS_LOOP_72_1>
+                <Slack>7.30</Slack>
+                <TripCount>inf</TripCount>
+                <isPerfectNested>0</isPerfectNested>
+                <Latency>undef</Latency>
+                <AbsoluteTimeLatency>undef</AbsoluteTimeLatency>
+                <PipelineII>1</PipelineII>
+                <PipelineDepth>4</PipelineDepth>
+                <PerformancePragma>-</PerformancePragma>
+                <InstanceList/>
+            </VITIS_LOOP_72_1>
+        </SummaryOfLoopLatency>
+        <SummaryOfViolations>
+            <IssueType>-</IssueType>
+            <ViolationType>-</ViolationType>
+            <SourceLocation>demodulator.cpp:56</SourceLocation>
+            <SummaryOfLoopViolations>
+                <VITIS_LOOP_72_1>
+                    <Name>VITIS_LOOP_72_1</Name>
+                    <IssueType>-</IssueType>
+                    <ViolationType>-</ViolationType>
+                    <SourceLocation>demodulator.cpp:80</SourceLocation>
+                </VITIS_LOOP_72_1>
+            </SummaryOfLoopViolations>
+        </SummaryOfViolations>
+    </PerformanceEstimates>
+    <AreaEstimates>
+        <Resources>
+            <FF>276</FF>
+            <LUT>1330</LUT>
+            <BRAM_18K>0</BRAM_18K>
+            <DSP>0</DSP>
+            <URAM>0</URAM>
+        </Resources>
+        <AvailableResources>
+            <BRAM_18K>2160</BRAM_18K>
+            <DSP>4272</DSP>
+            <FF>850560</FF>
+            <LUT>425280</LUT>
+            <URAM>80</URAM>
+        </AvailableResources>
+    </AreaEstimates>
+    <InterfaceSummary>
+        <RtlPorts>
+            <name>ap_clk</name>
+            <Object>manchester_demod_0</Object>
+            <Type>return value</Type>
+            <Scope/>
+            <IOProtocol>ap_ctrl_none</IOProtocol>
+            <IOConfig/>
+            <Dir>in</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+        </RtlPorts>
+        <RtlPorts>
+            <name>ap_rst_n</name>
+            <Object>manchester_demod_0</Object>
+            <Type>return value</Type>
+            <Scope/>
+            <IOProtocol>ap_ctrl_none</IOProtocol>
+            <IOConfig/>
+            <Dir>in</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+        </RtlPorts>
+        <RtlPorts>
+            <name>S_AXIS_TDATA</name>
+            <Object>S_AXIS_V_data_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>in</Dir>
+            <Bits>16</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>S_AXIS_TVALID</name>
+            <Object>S_AXIS_V_last_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>in</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>S_AXIS_TREADY</name>
+            <Object>S_AXIS_V_last_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>S_AXIS_TLAST</name>
+            <Object>S_AXIS_V_last_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>in</Dir>
+            <Bits>1</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>S_AXIS_TKEEP</name>
+            <Object>S_AXIS_V_keep_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>in</Dir>
+            <Bits>2</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>S_AXIS_TSTRB</name>
+            <Object>S_AXIS_V_strb_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>in</Dir>
+            <Bits>2</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>M_AXIS_TDATA</name>
+            <Object>M_AXIS_V_data_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>out</Dir>
+            <Bits>8</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>M_AXIS_TVALID</name>
+            <Object>M_AXIS_V_last_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>M_AXIS_TREADY</name>
+            <Object>M_AXIS_V_last_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>in</Dir>
+            <Bits>1</Bits>
+            <Attribute>control</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>M_AXIS_TLAST</name>
+            <Object>M_AXIS_V_last_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>M_AXIS_TKEEP</name>
+            <Object>M_AXIS_V_keep_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+        <RtlPorts>
+            <name>M_AXIS_TSTRB</name>
+            <Object>M_AXIS_V_strb_V</Object>
+            <Type>pointer</Type>
+            <Scope/>
+            <IOProtocol>axis</IOProtocol>
+            <IOConfig>register, both mode</IOConfig>
+            <Dir>out</Dir>
+            <Bits>1</Bits>
+            <Attribute>data</Attribute>
+            <CType>int</CType>
+        </RtlPorts>
+    </InterfaceSummary>
+    <RTLDesignHierarchy>
+        <TopModule MAX_DEPTH="2">
+            <ModuleName>manchester_demod_0</ModuleName>
+            <BindInstances>sub_ln80_fu_411_p2 dc_3_fu_431_p2 level_fu_437_p2 edge_fu_443_p2 nxt_fu_453_p2 add_ln89_fu_464_p2 icmp_ln89_fu_470_p2 icmp_ln90_fu_486_p2 nxt_1_fu_492_p2 nxt_2_fu_498_p3 boundary_fu_527_p2 empty_18_fu_533_p3 cnt_2_fu_541_p2 add_ln86_fu_547_p2 hb_val_fu_553_p2 acc_1_fu_559_p3 hb_val_2_fu_567_p2 icmp_ln107_fu_594_p2 xor_ln144_fu_609_p2 or_ln144_fu_614_p2 xor_ln145_fu_620_p2 or_ln145_fu_626_p2 rx_bit_cnt_1_fu_643_p2 icmp_ln153_fu_649_p2 icmp_ln157_fu_670_p2 M_AXIS_TDATA_int_regslice add_ln175_fu_1770_p2 M_AXIS_TLAST_int_regslice payload_cnt_1_fu_676_p2 icmp_ln178_fu_682_p2 state_3_fu_688_p3 or_ln162_fu_765_p2 add_ln163_fu_789_p2 icmp_ln163_fu_805_p2 payload_cnt_2_fu_811_p3 select_ln70_fu_819_p3 xor_ln111_fu_884_p2 icmp_ln111_fu_897_p2 add_ln111_fu_903_p2 spec_select1016_fu_909_p3 icmp_ln114_fu_938_p2 or_ln114_fu_944_p2 diff_fu_969_p2 add_ln122_fu_1355_p2 add_ln122_1_fu_1365_p2 add_ln122_2_fu_1375_p2 add_ln122_3_fu_1385_p2 add_ln122_4_fu_1395_p2 add_ln122_5_fu_1405_p2 add_ln122_6_fu_1415_p2 add_ln122_7_fu_1425_p2 add_ln122_8_fu_1435_p2 add_ln122_9_fu_1445_p2 add_ln122_10_fu_1455_p2 add_ln122_11_fu_1465_p2 add_ln122_12_fu_1475_p2 add_ln122_13_fu_1485_p2 add_ln122_14_fu_1495_p2 add_ln122_15_fu_1505_p2 add_ln122_16_fu_1515_p2 add_ln122_17_fu_1525_p2 add_ln122_18_fu_1535_p2 add_ln122_19_fu_1545_p2 add_ln122_20_fu_1555_p2 add_ln122_21_fu_1565_p2 add_ln122_22_fu_1575_p2 add_ln122_23_fu_1585_p2 add_ln122_24_fu_1595_p2 add_ln122_25_fu_1605_p2 add_ln122_26_fu_1615_p2 add_ln122_27_fu_1625_p2 add_ln122_28_fu_1635_p2 add_ln122_29_fu_1645_p2 ham_1_fu_1655_p2 icmp_ln124_fu_1661_p2 select_ln124_fu_1667_p3 xor_ln124_fu_1675_p2 and_ln124_fu_1681_p2 select_ln124_1_fu_1687_p3 select_ln124_2_fu_1695_p3 and_ln124_1_fu_1703_p2 select_ln124_3_fu_1709_p3</BindInstances>
+        </TopModule>
+    </RTLDesignHierarchy>
+    <ModuleInformation>
+        <Module>
+            <Name>manchester_demod_0</Name>
+            <Loops>
+                <VITIS_LOOP_72_1/>
+            </Loops>
+            <PerformanceEstimates>
+                <SummaryOfTimingAnalysis>
+                    <TargetClockPeriod>10.00</TargetClockPeriod>
+                    <ClockUncertainty>2.70</ClockUncertainty>
+                    <EstimatedClockPeriod>5.537</EstimatedClockPeriod>
+                </SummaryOfTimingAnalysis>
+                <SummaryOfOverallLatency>
+                    <Best-caseLatency>undef</Best-caseLatency>
+                    <Average-caseLatency>undef</Average-caseLatency>
+                    <Worst-caseLatency>undef</Worst-caseLatency>
+                    <Best-caseRealTimeLatency>undef</Best-caseRealTimeLatency>
+                    <Average-caseRealTimeLatency>undef</Average-caseRealTimeLatency>
+                    <Worst-caseRealTimeLatency>undef</Worst-caseRealTimeLatency>
+                    <PipelineInitiationInterval>undef</PipelineInitiationInterval>
+                    <PipelineType>no</PipelineType>
+                    <PerformancePragma>-</PerformancePragma>
+                </SummaryOfOverallLatency>
+                <SummaryOfLoopLatency>
+                    <VITIS_LOOP_72_1>
+                        <Name>VITIS_LOOP_72_1</Name>
+                        <Slack>7.30</Slack>
+                        <TripCount>inf</TripCount>
+                        <isPerfectNested>0</isPerfectNested>
+                        <Latency>undef</Latency>
+                        <AbsoluteTimeLatency>undef</AbsoluteTimeLatency>
+                        <PipelineII>1</PipelineII>
+                        <PipelineDepth>4</PipelineDepth>
+                        <PipelineType>yes</PipelineType>
+                        <PerformancePragma>-</PerformancePragma>
+                        <InstanceList/>
+                    </VITIS_LOOP_72_1>
+                </SummaryOfLoopLatency>
+                <SummaryOfViolations>
+                    <IssueType>-</IssueType>
+                    <ViolationType>-</ViolationType>
+                    <SourceLocation>demodulator.cpp:56</SourceLocation>
+                    <SummaryOfLoopViolations>
+                        <VITIS_LOOP_72_1>
+                            <Name>VITIS_LOOP_72_1</Name>
+                            <IssueType>-</IssueType>
+                            <ViolationType>-</ViolationType>
+                            <SourceLocation>demodulator.cpp:80</SourceLocation>
+                        </VITIS_LOOP_72_1>
+                    </SummaryOfLoopViolations>
+                </SummaryOfViolations>
+            </PerformanceEstimates>
+            <AreaEstimates>
+                <Resources>
+                    <FF>276</FF>
+                    <AVAIL_FF>850560</AVAIL_FF>
+                    <UTIL_FF>~0</UTIL_FF>
+                    <LUT>1336</LUT>
+                    <AVAIL_LUT>425280</AVAIL_LUT>
+                    <UTIL_LUT>~0</UTIL_LUT>
+                    <BRAM_18K>0</BRAM_18K>
+                    <AVAIL_BRAM>2160</AVAIL_BRAM>
+                    <UTIL_BRAM>0</UTIL_BRAM>
+                    <DSP>0</DSP>
+                    <AVAIL_DSP>4272</AVAIL_DSP>
+                    <UTIL_DSP>0</UTIL_DSP>
+                    <URAM>0</URAM>
+                    <AVAIL_URAM>80</AVAIL_URAM>
+                    <UTIL_URAM>0</UTIL_URAM>
+                </Resources>
+            </AreaEstimates>
+            <BindNodes>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op sub" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="sub" PRAGMA="" RTLNAME="sub_ln80_fu_411_p2" SOURCE="demodulator.cpp:80" STORAGESUBTYPE="" URAM="0" VARIABLE="sub_ln80" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="dc_3_fu_431_p2" SOURCE="demodulator.cpp:80" STORAGESUBTYPE="" URAM="0" VARIABLE="dc_3" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op setgt" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="setgt" PRAGMA="" RTLNAME="level_fu_437_p2" SOURCE="demodulator.cpp:81" STORAGESUBTYPE="" URAM="0" VARIABLE="level" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op xor" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="xor" PRAGMA="" RTLNAME="edge_fu_443_p2" SOURCE="demodulator.cpp:82" STORAGESUBTYPE="" URAM="0" VARIABLE="edge" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="nxt_fu_453_p2" SOURCE="demodulator.cpp:87" STORAGESUBTYPE="" URAM="0" VARIABLE="nxt" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln89_fu_464_p2" SOURCE="demodulator.cpp:89" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln89" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op setlt" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="setlt" PRAGMA="" RTLNAME="icmp_ln89_fu_470_p2" SOURCE="demodulator.cpp:89" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln89" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op setne" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="setne" PRAGMA="" RTLNAME="icmp_ln90_fu_486_p2" SOURCE="demodulator.cpp:90" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln90" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="nxt_1_fu_492_p2" SOURCE="demodulator.cpp:90" STORAGESUBTYPE="" URAM="0" VARIABLE="nxt_1" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="select" PRAGMA="" RTLNAME="nxt_2_fu_498_p3" SOURCE="demodulator.cpp:90" STORAGESUBTYPE="" URAM="0" VARIABLE="nxt_2" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op setne" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="setne" PRAGMA="" RTLNAME="boundary_fu_527_p2" SOURCE="demodulator.cpp:94" STORAGESUBTYPE="" URAM="0" VARIABLE="boundary" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="select" PRAGMA="" RTLNAME="empty_18_fu_533_p3" SOURCE="demodulator.cpp:94" STORAGESUBTYPE="" URAM="0" VARIABLE="empty_18" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="cnt_2_fu_541_p2" SOURCE="demodulator.cpp:94" STORAGESUBTYPE="" URAM="0" VARIABLE="cnt_2" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln86_fu_547_p2" SOURCE="demodulator.cpp:86" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln86" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op setgt" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="setgt" PRAGMA="" RTLNAME="hb_val_fu_553_p2" SOURCE="demodulator.cpp:100" STORAGESUBTYPE="" URAM="0" VARIABLE="hb_val" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="select" PRAGMA="" RTLNAME="acc_1_fu_559_p3" SOURCE="demodulator.cpp:99" STORAGESUBTYPE="" URAM="0" VARIABLE="acc_1" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op and" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="and" PRAGMA="" RTLNAME="hb_val_2_fu_567_p2" SOURCE="demodulator.cpp:99" STORAGESUBTYPE="" URAM="0" VARIABLE="hb_val_2" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln107_fu_594_p2" SOURCE="demodulator.cpp:107" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln107" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op xor" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="xor" PRAGMA="" RTLNAME="xor_ln144_fu_609_p2" SOURCE="demodulator.cpp:144" STORAGESUBTYPE="" URAM="0" VARIABLE="xor_ln144" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op or" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="or" PRAGMA="" RTLNAME="or_ln144_fu_614_p2" SOURCE="demodulator.cpp:144" STORAGESUBTYPE="" URAM="0" VARIABLE="or_ln144" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op xor" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="xor" PRAGMA="" RTLNAME="xor_ln145_fu_620_p2" SOURCE="demodulator.cpp:145" STORAGESUBTYPE="" URAM="0" VARIABLE="xor_ln145" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op or" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="or" PRAGMA="" RTLNAME="or_ln145_fu_626_p2" SOURCE="demodulator.cpp:145" STORAGESUBTYPE="" URAM="0" VARIABLE="or_ln145" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="rx_bit_cnt_1_fu_643_p2" SOURCE="demodulator.cpp:152" STORAGESUBTYPE="" URAM="0" VARIABLE="rx_bit_cnt_1" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln153_fu_649_p2" SOURCE="demodulator.cpp:153" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln153" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln157_fu_670_p2" SOURCE="demodulator.cpp:157" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln157" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op xor" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="xor" PRAGMA="" RTLNAME="M_AXIS_TDATA_int_regslice" SOURCE="demodulator.cpp:172" STORAGESUBTYPE="" URAM="0" VARIABLE="xor_ln172" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln175_fu_1770_p2" SOURCE="demodulator.cpp:175" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln175" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="seteq" PRAGMA="" RTLNAME="M_AXIS_TLAST_int_regslice" SOURCE="demodulator.cpp:175" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln175" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="payload_cnt_1_fu_676_p2" SOURCE="demodulator.cpp:177" STORAGESUBTYPE="" URAM="0" VARIABLE="payload_cnt_1" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln178_fu_682_p2" SOURCE="demodulator.cpp:178" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln178" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="select" PRAGMA="" RTLNAME="state_3_fu_688_p3" SOURCE="demodulator.cpp:178" STORAGESUBTYPE="" URAM="0" VARIABLE="state_3" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op or" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="or" PRAGMA="" RTLNAME="or_ln162_fu_765_p2" SOURCE="demodulator.cpp:162" STORAGESUBTYPE="" URAM="0" VARIABLE="or_ln162" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln163_fu_789_p2" SOURCE="demodulator.cpp:163" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln163" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op setne" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="setne" PRAGMA="" RTLNAME="icmp_ln163_fu_805_p2" SOURCE="demodulator.cpp:163" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln163" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="select" PRAGMA="" RTLNAME="payload_cnt_2_fu_811_p3" SOURCE="demodulator.cpp:163" STORAGESUBTYPE="" URAM="0" VARIABLE="payload_cnt_2" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="select" PRAGMA="" RTLNAME="select_ln70_fu_819_p3" SOURCE="demodulator.cpp:70" STORAGESUBTYPE="" URAM="0" VARIABLE="select_ln70" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op xor" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="xor" PRAGMA="" RTLNAME="xor_ln111_fu_884_p2" SOURCE="demodulator.cpp:111" STORAGESUBTYPE="" URAM="0" VARIABLE="xor_ln111" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op setne" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="setne" PRAGMA="" RTLNAME="icmp_ln111_fu_897_p2" SOURCE="demodulator.cpp:111" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln111" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln111_fu_903_p2" SOURCE="demodulator.cpp:111" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln111" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="select" PRAGMA="" RTLNAME="spec_select1016_fu_909_p3" SOURCE="demodulator.cpp:111" STORAGESUBTYPE="" URAM="0" VARIABLE="spec_select1016" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op setne" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="setne" PRAGMA="" RTLNAME="icmp_ln114_fu_938_p2" SOURCE="demodulator.cpp:114" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln114" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op or" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="or" PRAGMA="" RTLNAME="or_ln114_fu_944_p2" SOURCE="demodulator.cpp:114" STORAGESUBTYPE="" URAM="0" VARIABLE="or_ln114" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op xor" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="xor" PRAGMA="" RTLNAME="diff_fu_969_p2" SOURCE="demodulator.cpp:118" STORAGESUBTYPE="" URAM="0" VARIABLE="diff" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_fu_1355_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_1_fu_1365_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_1" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_2_fu_1375_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_2" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_3_fu_1385_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_3" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_4_fu_1395_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_4" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_5_fu_1405_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_5" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_6_fu_1415_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_6" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_7_fu_1425_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_7" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_8_fu_1435_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_8" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_9_fu_1445_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_9" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_10_fu_1455_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_10" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_11_fu_1465_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_11" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_12_fu_1475_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_12" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_13_fu_1485_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_13" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_14_fu_1495_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_14" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_15_fu_1505_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_15" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_16_fu_1515_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_16" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_17_fu_1525_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_17" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_18_fu_1535_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_18" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_19_fu_1545_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_19" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_20_fu_1555_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_20" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_21_fu_1565_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_21" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_22_fu_1575_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_22" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_23_fu_1585_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_23" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_24_fu_1595_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_24" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_25_fu_1605_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_25" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_26_fu_1615_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_26" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_27_fu_1625_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_27" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_28_fu_1635_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_28" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_29_fu_1645_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122_29" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="add" PRAGMA="" RTLNAME="ham_1_fu_1655_p2" SOURCE="demodulator.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="ham_1" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op setlt" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="setlt" PRAGMA="" RTLNAME="icmp_ln124_fu_1661_p2" SOURCE="demodulator.cpp:124" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln124" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="select" PRAGMA="" RTLNAME="select_ln124_fu_1667_p3" SOURCE="demodulator.cpp:124" STORAGESUBTYPE="" URAM="0" VARIABLE="select_ln124" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op xor" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="xor" PRAGMA="" RTLNAME="xor_ln124_fu_1675_p2" SOURCE="demodulator.cpp:124" STORAGESUBTYPE="" URAM="0" VARIABLE="xor_ln124" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op and" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="and" PRAGMA="" RTLNAME="and_ln124_fu_1681_p2" SOURCE="demodulator.cpp:124" STORAGESUBTYPE="" URAM="0" VARIABLE="and_ln124" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="select" PRAGMA="" RTLNAME="select_ln124_1_fu_1687_p3" SOURCE="demodulator.cpp:124" STORAGESUBTYPE="" URAM="0" VARIABLE="select_ln124_1" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="select" PRAGMA="" RTLNAME="select_ln124_2_fu_1695_p3" SOURCE="demodulator.cpp:124" STORAGESUBTYPE="" URAM="0" VARIABLE="select_ln124_2" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op and" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="and" PRAGMA="" RTLNAME="and_ln124_1_fu_1703_p2" SOURCE="demodulator.cpp:124" STORAGESUBTYPE="" URAM="0" VARIABLE="and_ln124_1" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_72_1" OPTYPE="select" PRAGMA="" RTLNAME="select_ln124_3_fu_1709_p3" SOURCE="demodulator.cpp:124" STORAGESUBTYPE="" URAM="0" VARIABLE="select_ln124_3" VISIBLE="false"/>
+            </BindNodes>
+        </Module>
+    </ModuleInformation>
+    <FIFOInformation/>
+    <UserConfigCommands>
+        <config_interface m_axi_alignment_size="1"/>
+        <config_rtl auto_prefix="1"/>
+    </UserConfigCommands>
+    <Args>
+        <Arg ArgName="S_AXIS" index="0" direction="in" srcType="stream&lt;hls::axis&lt;ap_int&lt;16&gt;, 0UL, 0UL, 0UL, (unsigned char)'8', false&gt;, 0&gt;&amp;" srcSize="64">
+            <hwRefs>
+                <hwRef type="interface" interface="S_AXIS" name="" usage="data" direction="in"/>
+            </hwRefs>
+        </Arg>
+        <Arg ArgName="M_AXIS" index="1" direction="out" srcType="stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 0UL, 0UL, 0UL, (unsigned char)'8', false&gt;, 0&gt;&amp;" srcSize="56">
+            <hwRefs>
+                <hwRef type="interface" interface="M_AXIS" name="" usage="data" direction="out"/>
+            </hwRefs>
+        </Arg>
+    </Args>
+    <Interfaces>
+        <Interface InterfaceName="ap_clk" type="clock" busTypeName="clock" mode="slave">
+            <busParams>
+                <busParam busParamName="ASSOCIATED_BUSIF">S_AXIS:M_AXIS</busParam>
+                <busParam busParamName="ASSOCIATED_RESET">ap_rst_n</busParam>
+            </busParams>
+            <portMaps>
+                <portMap portMapName="ap_clk">CLK</portMap>
+            </portMaps>
+            <ports>
+                <port>ap_clk</port>
+            </ports>
+        </Interface>
+        <Interface InterfaceName="ap_rst_n" type="reset" busTypeName="reset" mode="slave">
+            <busParams>
+                <busParam busParamName="POLARITY">ACTIVE_LOW</busParam>
+            </busParams>
+            <portMaps>
+                <portMap portMapName="ap_rst_n">RST</portMap>
+            </portMaps>
+            <ports>
+                <port>ap_rst_n</port>
+            </ports>
+        </Interface>
+        <Interface InterfaceName="S_AXIS" type="axi4stream" busTypeName="axis" mode="slave" direction="in" dataWidth="16" portPrefix="S_AXIS_">
+            <ports>
+                <port>S_AXIS_TDATA</port>
+                <port>S_AXIS_TKEEP</port>
+                <port>S_AXIS_TLAST</port>
+                <port>S_AXIS_TREADY</port>
+                <port>S_AXIS_TSTRB</port>
+                <port>S_AXIS_TVALID</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="axis" register_option="1" register_mode="both" argName="S_AXIS"/>
+            </constraints>
+        </Interface>
+        <Interface InterfaceName="M_AXIS" type="axi4stream" busTypeName="axis" mode="master" direction="out" dataWidth="8" portPrefix="M_AXIS_">
+            <ports>
+                <port>M_AXIS_TDATA</port>
+                <port>M_AXIS_TKEEP</port>
+                <port>M_AXIS_TLAST</port>
+                <port>M_AXIS_TREADY</port>
+                <port>M_AXIS_TSTRB</port>
+                <port>M_AXIS_TVALID</port>
+            </ports>
+            <constraints>
+                <constraint constraint_type="pragma interface" mode="axis" register_option="1" register_mode="both" argName="M_AXIS"/>
+            </constraints>
+        </Interface>
+    </Interfaces>
+    <ReportHWInterface>
+        <section name="HW Interfaces" level="0">
+            <item name="AXIS">
+                <table>
+                    <keys size="9">Interface, Direction, Register Mode, TDATA, TKEEP, TLAST, TREADY, TSTRB, TVALID</keys>
+                    <column name="M_AXIS">out, both, 8, 1, 1, 1, 1, 1</column>
+                    <column name="S_AXIS">in, both, 16, 2, 1, 1, 2, 1</column>
+                </table>
+            </item>
+            <item name="TOP LEVEL CONTROL">
+                <table>
+                    <keys size="3">Interface, Type, Ports</keys>
+                    <column name="ap_clk">clock, ap_clk</column>
+                    <column name="ap_rst_n">reset, ap_rst_n</column>
+                    <column name="ap_ctrl">ap_ctrl_none, </column>
+                </table>
+            </item>
+        </section>
+    </ReportHWInterface>
+    <ReportSWInterface>
+        <section name="SW I/O Information" level="0">
+            <item name="Top Function Arguments">
+                <table>
+                    <keys size="3">Argument, Direction, Datatype</keys>
+                    <column name="S_AXIS">in, stream&lt;hls::axis&lt;ap_int&lt;16&gt; 0UL 0UL 0UL (unsigned char)'8' false&gt; 0&gt;&amp;</column>
+                    <column name="M_AXIS">out, stream&lt;hls::axis&lt;ap_uint&lt;8&gt; 0UL 0UL 0UL (unsigned char)'8' false&gt; 0&gt;&amp;</column>
+                </table>
+            </item>
+            <item name="SW-to-HW Mapping">
+                <table>
+                    <keys size="3">Argument, HW Interface, HW Type</keys>
+                    <column name="S_AXIS">S_AXIS, interface</column>
+                    <column name="M_AXIS">M_AXIS, interface</column>
+                </table>
+            </item>
+        </section>
+    </ReportSWInterface>
+    <ResolutionUrl key="ZZZ">docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&amp;url=ug1448-hls-guidance&amp;resourceid=ZZZ.html</ResolutionUrl>
+    <PragmaReport>
+        <Pragma type="interface" status="valid" location="demodulator.cpp:33" parentFunction="manchester_demod_0" variable="S_AXIS" isDirective="0" options="axis port=S_AXIS"/>
+        <Pragma type="interface" status="valid" location="demodulator.cpp:34" parentFunction="manchester_demod_0" variable="M_AXIS" isDirective="0" options="axis port=M_AXIS"/>
+        <Pragma type="interface" status="valid" location="demodulator.cpp:35" parentFunction="manchester_demod_0" variable="return" isDirective="0" options="ap_ctrl_none port=return"/>
+        <Pragma type="unroll" status="invalid" location="demodulator.cpp:43" parentFunction="manchester_demod_0" variable="" isDirective="0" options="">
+            <Msg msg_id="" msg_severity="ERROR" msg_body="Not implemented"/>
+        </Pragma>
+        <Pragma type="pipeline" status="valid" location="demodulator.cpp:73" parentFunction="manchester_demod_0" variable="" isDirective="0" options="ii=1"/>
+        <Pragma type="unroll" status="invalid" location="demodulator.cpp:121" parentFunction="manchester_demod_0" variable="" isDirective="0" options="">
+            <Msg msg_id="" msg_severity="ERROR" msg_body="Not implemented"/>
+        </Pragma>
+    </PragmaReport>
+</profile>

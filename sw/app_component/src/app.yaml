@@ -1,4 +1,4 @@
-domain_path: C:\Users\nicol\Documents\GitHub\rfsoc4x2_loopback\sw\platform\export\platform\sw\standalone_psu_cortexa53_0
+domain_path: C:\Users\nicol\Documents\GitHub\proyecto-modulacion-fpga\sw\platform\export\platform\sw\standalone_psu_cortexa53_0
 app_src_dir: C:\AMDDesignTools\2025.2\Vitis\data\embeddedsw\lib\sw_apps\empty_application
 template: empty_application
 lang: c

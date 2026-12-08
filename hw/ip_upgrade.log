@@ -1,0 +1,79 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Fri Jul 17 23:10:22 2026
+| Host         : NicoLaptop running 64-bit major release  (build 9200)
+| Command      : upgrade_ip
+| Device       : xczu48dr-ffvg1517-2-e
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Upgrade Log for IP 'design_1_manchester_demod_0_0_0'
+
+1. Summary
+----------
+
+CAUTION (success, with warnings) in the upgrade of design_1_manchester_demod_0_0_0 (xilinx.com:hls:manchester_demod_0:1.0) from (Rev. 2114701058) to (Rev. 2114701320)
+
+After upgrade, an IP may have parameter and port differences compared to the original customization. Please review the parameters within the IP customization GUI to ensure proper functionality. Also, please review the updated IP instantiation template to ensure proper connectivity, and update your design if required.
+
+2. Connection Warnings
+----------------------
+
+Detected external port differences while upgrading 'design_1_manchester_demod_0_0_0'. These changes may impact your design.
+
+
+-Upgraded port 'M_AXIS_TDATA' width 8 differs from original width 32
+
+-Upgraded port 'M_AXIS_TKEEP' width 1 differs from original width 4
+
+-Upgraded port 'M_AXIS_TSTRB' width 1 differs from original width 4
+
+-Upgraded port 'S_AXIS_TDATA' width 16 differs from original width 32
+
+-Upgraded port 'S_AXIS_TKEEP' width 2 differs from original width 4
+
+-Upgraded port 'S_AXIS_TSTRB' width 2 differs from original width 4
+
+
+
+
+
+
+
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Fri Jul 17 19:29:41 2026
+| Host         : NicoLaptop running 64-bit major release  (build 9200)
+| Command      : upgrade_ip
+| Device       : xczu48dr-ffvg1517-2-e
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Upgrade Log for IP 'design_1_manchester_mod_0_0_0'
+
+1. Summary
+----------
+
+CAUTION (success, with warnings) in the upgrade of design_1_manchester_mod_0_0_0 (xilinx.com:hls:manchester_mod_0:1.0) from (Rev. 2114701044) to (Rev. 2114701098)
+
+After upgrade, an IP may have parameter and port differences compared to the original customization. Please review the parameters within the IP customization GUI to ensure proper functionality. Also, please review the updated IP instantiation template to ensure proper connectivity, and update your design if required.
+
+2. Connection Warnings
+----------------------
+
+Detected external port differences while upgrading 'design_1_manchester_mod_0_0_0'. These changes may impact your design.
+
+
+-Upgraded port 'M_AXIS_TDATA' width 16 differs from original width 32
+
+-Upgraded port 'M_AXIS_TKEEP' width 2 differs from original width 4
+
+-Upgraded port 'M_AXIS_TSTRB' width 2 differs from original width 4
+
+-Upgraded port 'S_AXIS_TDATA' width 8 differs from original width 32
+
+-Upgraded port 'S_AXIS_TKEEP' width 1 differs from original width 4
+
+-Upgraded port 'S_AXIS_TSTRB' width 1 differs from original width 4
+
+

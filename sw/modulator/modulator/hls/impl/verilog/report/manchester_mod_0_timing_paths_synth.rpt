@@ -1,0 +1,618 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date              : Fri Jul 17 19:22:21 2026
+| Host              : NicoLaptop running 64-bit major release  (build 9200)
+| Command           : report_timing -max_paths 10 -file ./report/manchester_mod_0_timing_paths_synth.rpt
+| Design            : bd_0_wrapper
+| Device            : xczu48dr-ffvg1517
+| Speed File        : -2  PRODUCTION 1.32 01-31-2021
+| Design State      : Synthesized
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             7.610ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[0]/R
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        2.273ns  (logic 0.673ns (29.608%)  route 1.600ns (70.392%))
+  Logic Levels:           7  (CARRY8=1 LUT3=1 LUT5=1 LUT6=4)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 10.020 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  ap_clk
+                         net (fo=155, unset)          0.028     0.028    bd_0_i/hls_inst/inst/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.105 r  bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/Q
+                         net (fo=3, unplaced)         0.160     0.265    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144_reg[0]_0[4]
+                         LUT6 (Prop_LUT6_I0_O)        0.150     0.415 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144[2]_i_6/O
+                         net (fo=7, unplaced)         0.210     0.625    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/osr_idx_fu_160_reg[4]
+                         LUT5 (Prop_LUT5_I3_O)        0.070     0.695 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_4/O
+                         net (fo=7, unplaced)         0.210     0.905    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144_reg[1]_0
+                         LUT3 (Prop_LUT3_I1_O)        0.070     0.975 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[0]_i_2/O
+                         net (fo=3, unplaced)         0.191     1.166    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[0]_i_2_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     1.204 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[2]_i_13/O
+                         net (fo=1, unplaced)         0.233     1.437    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[2]_i_13_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_CO[7])
+                                                      0.140     1.577 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[2]_i_3/CO[7]
+                         net (fo=9, unplaced)         0.176     1.753    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[2]_i_3_n_0
+                         LUT6 (Prop_LUT6_I4_O)        0.038     1.791 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_2/O
+                         net (fo=21, unplaced)        0.190     1.981    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[0]
+                         LUT6 (Prop_LUT6_I0_O)        0.090     2.071 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_1/O
+                         net (fo=16, unplaced)        0.230     2.301    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U_n_6
+                         FDRE                                         r  bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[0]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  ap_clk
+                         net (fo=155, unset)          0.020    10.020    bd_0_i/hls_inst/inst/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[0]/C
+                         clock pessimism              0.000    10.020    <hidden>
+                         clock uncertainty           -0.035     9.985    <hidden>
+                         FDRE (Setup_FDRE_C_R)       -0.074     9.911    bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[0]
+  -------------------------------------------------------------------
+                         required time                          9.911    <hidden>
+                         arrival time                          -2.301    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  7.610    <hidden>
+
+Slack (MET) :             7.610ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[10]/R
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        2.273ns  (logic 0.673ns (29.608%)  route 1.600ns (70.392%))
+  Logic Levels:           7  (CARRY8=1 LUT3=1 LUT5=1 LUT6=4)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 10.020 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  ap_clk
+                         net (fo=155, unset)          0.028     0.028    bd_0_i/hls_inst/inst/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.105 r  bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/Q
+                         net (fo=3, unplaced)         0.160     0.265    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144_reg[0]_0[4]
+                         LUT6 (Prop_LUT6_I0_O)        0.150     0.415 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144[2]_i_6/O
+                         net (fo=7, unplaced)         0.210     0.625    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/osr_idx_fu_160_reg[4]
+                         LUT5 (Prop_LUT5_I3_O)        0.070     0.695 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_4/O
+                         net (fo=7, unplaced)         0.210     0.905    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144_reg[1]_0
+                         LUT3 (Prop_LUT3_I1_O)        0.070     0.975 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[0]_i_2/O
+                         net (fo=3, unplaced)         0.191     1.166    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[0]_i_2_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     1.204 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[2]_i_13/O
+                         net (fo=1, unplaced)         0.233     1.437    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[2]_i_13_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_CO[7])
+                                                      0.140     1.577 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[2]_i_3/CO[7]
+                         net (fo=9, unplaced)         0.176     1.753    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[2]_i_3_n_0
+                         LUT6 (Prop_LUT6_I4_O)        0.038     1.791 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_2/O
+                         net (fo=21, unplaced)        0.190     1.981    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[0]
+                         LUT6 (Prop_LUT6_I0_O)        0.090     2.071 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_1/O
+                         net (fo=16, unplaced)        0.230     2.301    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U_n_6
+                         FDRE                                         r  bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[10]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  ap_clk
+                         net (fo=155, unset)          0.020    10.020    bd_0_i/hls_inst/inst/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[10]/C
+                         clock pessimism              0.000    10.020    <hidden>
+                         clock uncertainty           -0.035     9.985    <hidden>
+                         FDRE (Setup_FDRE_C_R)       -0.074     9.911    bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[10]
+  -------------------------------------------------------------------
+                         required time                          9.911    <hidden>
+                         arrival time                          -2.301    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  7.610    <hidden>
+
+Slack (MET) :             7.610ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[11]/R
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        2.273ns  (logic 0.673ns (29.608%)  route 1.600ns (70.392%))
+  Logic Levels:           7  (CARRY8=1 LUT3=1 LUT5=1 LUT6=4)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 10.020 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  ap_clk
+                         net (fo=155, unset)          0.028     0.028    bd_0_i/hls_inst/inst/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.105 r  bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/Q
+                         net (fo=3, unplaced)         0.160     0.265    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144_reg[0]_0[4]
+                         LUT6 (Prop_LUT6_I0_O)        0.150     0.415 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144[2]_i_6/O
+                         net (fo=7, unplaced)         0.210     0.625    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/osr_idx_fu_160_reg[4]
+                         LUT5 (Prop_LUT5_I3_O)        0.070     0.695 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_4/O
+                         net (fo=7, unplaced)         0.210     0.905    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144_reg[1]_0
+                         LUT3 (Prop_LUT3_I1_O)        0.070     0.975 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[0]_i_2/O
+                         net (fo=3, unplaced)         0.191     1.166    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[0]_i_2_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     1.204 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[2]_i_13/O
+                         net (fo=1, unplaced)         0.233     1.437    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[2]_i_13_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_CO[7])
+                                                      0.140     1.577 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[2]_i_3/CO[7]
+                         net (fo=9, unplaced)         0.176     1.753    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[2]_i_3_n_0
+                         LUT6 (Prop_LUT6_I4_O)        0.038     1.791 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_2/O
+                         net (fo=21, unplaced)        0.190     1.981    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[0]
+                         LUT6 (Prop_LUT6_I0_O)        0.090     2.071 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_1/O
+                         net (fo=16, unplaced)        0.230     2.301    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U_n_6
+                         FDRE                                         r  bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[11]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  ap_clk
+                         net (fo=155, unset)          0.020    10.020    bd_0_i/hls_inst/inst/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[11]/C
+                         clock pessimism              0.000    10.020    <hidden>
+                         clock uncertainty           -0.035     9.985    <hidden>
+                         FDRE (Setup_FDRE_C_R)       -0.074     9.911    bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[11]
+  -------------------------------------------------------------------
+                         required time                          9.911    <hidden>
+                         arrival time                          -2.301    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  7.610    <hidden>
+
+Slack (MET) :             7.610ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[12]/R
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        2.273ns  (logic 0.673ns (29.608%)  route 1.600ns (70.392%))
+  Logic Levels:           7  (CARRY8=1 LUT3=1 LUT5=1 LUT6=4)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 10.020 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  ap_clk
+                         net (fo=155, unset)          0.028     0.028    bd_0_i/hls_inst/inst/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.105 r  bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/Q
+                         net (fo=3, unplaced)         0.160     0.265    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144_reg[0]_0[4]
+                         LUT6 (Prop_LUT6_I0_O)        0.150     0.415 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144[2]_i_6/O
+                         net (fo=7, unplaced)         0.210     0.625    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/osr_idx_fu_160_reg[4]
+                         LUT5 (Prop_LUT5_I3_O)        0.070     0.695 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_4/O
+                         net (fo=7, unplaced)         0.210     0.905    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144_reg[1]_0
+                         LUT3 (Prop_LUT3_I1_O)        0.070     0.975 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[0]_i_2/O
+                         net (fo=3, unplaced)         0.191     1.166    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[0]_i_2_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     1.204 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[2]_i_13/O
+                         net (fo=1, unplaced)         0.233     1.437    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[2]_i_13_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_CO[7])
+                                                      0.140     1.577 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[2]_i_3/CO[7]
+                         net (fo=9, unplaced)         0.176     1.753    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[2]_i_3_n_0
+                         LUT6 (Prop_LUT6_I4_O)        0.038     1.791 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_2/O
+                         net (fo=21, unplaced)        0.190     1.981    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[0]
+                         LUT6 (Prop_LUT6_I0_O)        0.090     2.071 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_1/O
+                         net (fo=16, unplaced)        0.230     2.301    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U_n_6
+                         FDRE                                         r  bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[12]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  ap_clk
+                         net (fo=155, unset)          0.020    10.020    bd_0_i/hls_inst/inst/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[12]/C
+                         clock pessimism              0.000    10.020    <hidden>
+                         clock uncertainty           -0.035     9.985    <hidden>
+                         FDRE (Setup_FDRE_C_R)       -0.074     9.911    bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[12]
+  -------------------------------------------------------------------
+                         required time                          9.911    <hidden>
+                         arrival time                          -2.301    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  7.610    <hidden>
+
+Slack (MET) :             7.610ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[13]/R
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        2.273ns  (logic 0.673ns (29.608%)  route 1.600ns (70.392%))
+  Logic Levels:           7  (CARRY8=1 LUT3=1 LUT5=1 LUT6=4)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 10.020 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  ap_clk
+                         net (fo=155, unset)          0.028     0.028    bd_0_i/hls_inst/inst/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.105 r  bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/Q
+                         net (fo=3, unplaced)         0.160     0.265    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144_reg[0]_0[4]
+                         LUT6 (Prop_LUT6_I0_O)        0.150     0.415 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144[2]_i_6/O
+                         net (fo=7, unplaced)         0.210     0.625    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/osr_idx_fu_160_reg[4]
+                         LUT5 (Prop_LUT5_I3_O)        0.070     0.695 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_4/O
+                         net (fo=7, unplaced)         0.210     0.905    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144_reg[1]_0
+                         LUT3 (Prop_LUT3_I1_O)        0.070     0.975 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[0]_i_2/O
+                         net (fo=3, unplaced)         0.191     1.166    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[0]_i_2_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     1.204 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[2]_i_13/O
+                         net (fo=1, unplaced)         0.233     1.437    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[2]_i_13_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_CO[7])
+                                                      0.140     1.577 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[2]_i_3/CO[7]
+                         net (fo=9, unplaced)         0.176     1.753    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[2]_i_3_n_0
+                         LUT6 (Prop_LUT6_I4_O)        0.038     1.791 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_2/O
+                         net (fo=21, unplaced)        0.190     1.981    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[0]
+                         LUT6 (Prop_LUT6_I0_O)        0.090     2.071 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_1/O
+                         net (fo=16, unplaced)        0.230     2.301    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U_n_6
+                         FDRE                                         r  bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[13]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  ap_clk
+                         net (fo=155, unset)          0.020    10.020    bd_0_i/hls_inst/inst/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[13]/C
+                         clock pessimism              0.000    10.020    <hidden>
+                         clock uncertainty           -0.035     9.985    <hidden>
+                         FDRE (Setup_FDRE_C_R)       -0.074     9.911    bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[13]
+  -------------------------------------------------------------------
+                         required time                          9.911    <hidden>
+                         arrival time                          -2.301    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  7.610    <hidden>
+
+Slack (MET) :             7.610ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[14]/R
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        2.273ns  (logic 0.673ns (29.608%)  route 1.600ns (70.392%))
+  Logic Levels:           7  (CARRY8=1 LUT3=1 LUT5=1 LUT6=4)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 10.020 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  ap_clk
+                         net (fo=155, unset)          0.028     0.028    bd_0_i/hls_inst/inst/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.105 r  bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/Q
+                         net (fo=3, unplaced)         0.160     0.265    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144_reg[0]_0[4]
+                         LUT6 (Prop_LUT6_I0_O)        0.150     0.415 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144[2]_i_6/O
+                         net (fo=7, unplaced)         0.210     0.625    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/osr_idx_fu_160_reg[4]
+                         LUT5 (Prop_LUT5_I3_O)        0.070     0.695 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_4/O
+                         net (fo=7, unplaced)         0.210     0.905    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144_reg[1]_0
+                         LUT3 (Prop_LUT3_I1_O)        0.070     0.975 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[0]_i_2/O
+                         net (fo=3, unplaced)         0.191     1.166    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[0]_i_2_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     1.204 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[2]_i_13/O
+                         net (fo=1, unplaced)         0.233     1.437    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[2]_i_13_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_CO[7])
+                                                      0.140     1.577 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[2]_i_3/CO[7]
+                         net (fo=9, unplaced)         0.176     1.753    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[2]_i_3_n_0
+                         LUT6 (Prop_LUT6_I4_O)        0.038     1.791 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_2/O
+                         net (fo=21, unplaced)        0.190     1.981    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[0]
+                         LUT6 (Prop_LUT6_I0_O)        0.090     2.071 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_1/O
+                         net (fo=16, unplaced)        0.230     2.301    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U_n_6
+                         FDRE                                         r  bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[14]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  ap_clk
+                         net (fo=155, unset)          0.020    10.020    bd_0_i/hls_inst/inst/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[14]/C
+                         clock pessimism              0.000    10.020    <hidden>
+                         clock uncertainty           -0.035     9.985    <hidden>
+                         FDRE (Setup_FDRE_C_R)       -0.074     9.911    bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[14]
+  -------------------------------------------------------------------
+                         required time                          9.911    <hidden>
+                         arrival time                          -2.301    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  7.610    <hidden>
+
+Slack (MET) :             7.610ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[15]/R
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        2.273ns  (logic 0.673ns (29.608%)  route 1.600ns (70.392%))
+  Logic Levels:           7  (CARRY8=1 LUT3=1 LUT5=1 LUT6=4)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 10.020 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  ap_clk
+                         net (fo=155, unset)          0.028     0.028    bd_0_i/hls_inst/inst/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.105 r  bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/Q
+                         net (fo=3, unplaced)         0.160     0.265    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144_reg[0]_0[4]
+                         LUT6 (Prop_LUT6_I0_O)        0.150     0.415 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144[2]_i_6/O
+                         net (fo=7, unplaced)         0.210     0.625    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/osr_idx_fu_160_reg[4]
+                         LUT5 (Prop_LUT5_I3_O)        0.070     0.695 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_4/O
+                         net (fo=7, unplaced)         0.210     0.905    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144_reg[1]_0
+                         LUT3 (Prop_LUT3_I1_O)        0.070     0.975 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[0]_i_2/O
+                         net (fo=3, unplaced)         0.191     1.166    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[0]_i_2_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     1.204 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[2]_i_13/O
+                         net (fo=1, unplaced)         0.233     1.437    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[2]_i_13_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_CO[7])
+                                                      0.140     1.577 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[2]_i_3/CO[7]
+                         net (fo=9, unplaced)         0.176     1.753    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[2]_i_3_n_0
+                         LUT6 (Prop_LUT6_I4_O)        0.038     1.791 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_2/O
+                         net (fo=21, unplaced)        0.190     1.981    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[0]
+                         LUT6 (Prop_LUT6_I0_O)        0.090     2.071 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_1/O
+                         net (fo=16, unplaced)        0.230     2.301    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U_n_6
+                         FDRE                                         r  bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[15]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  ap_clk
+                         net (fo=155, unset)          0.020    10.020    bd_0_i/hls_inst/inst/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[15]/C
+                         clock pessimism              0.000    10.020    <hidden>
+                         clock uncertainty           -0.035     9.985    <hidden>
+                         FDRE (Setup_FDRE_C_R)       -0.074     9.911    bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[15]
+  -------------------------------------------------------------------
+                         required time                          9.911    <hidden>
+                         arrival time                          -2.301    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  7.610    <hidden>
+
+Slack (MET) :             7.610ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[1]/R
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        2.273ns  (logic 0.673ns (29.608%)  route 1.600ns (70.392%))
+  Logic Levels:           7  (CARRY8=1 LUT3=1 LUT5=1 LUT6=4)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 10.020 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  ap_clk
+                         net (fo=155, unset)          0.028     0.028    bd_0_i/hls_inst/inst/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.105 r  bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/Q
+                         net (fo=3, unplaced)         0.160     0.265    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144_reg[0]_0[4]
+                         LUT6 (Prop_LUT6_I0_O)        0.150     0.415 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144[2]_i_6/O
+                         net (fo=7, unplaced)         0.210     0.625    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/osr_idx_fu_160_reg[4]
+                         LUT5 (Prop_LUT5_I3_O)        0.070     0.695 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_4/O
+                         net (fo=7, unplaced)         0.210     0.905    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144_reg[1]_0
+                         LUT3 (Prop_LUT3_I1_O)        0.070     0.975 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[0]_i_2/O
+                         net (fo=3, unplaced)         0.191     1.166    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[0]_i_2_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     1.204 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[2]_i_13/O
+                         net (fo=1, unplaced)         0.233     1.437    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[2]_i_13_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_CO[7])
+                                                      0.140     1.577 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[2]_i_3/CO[7]
+                         net (fo=9, unplaced)         0.176     1.753    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[2]_i_3_n_0
+                         LUT6 (Prop_LUT6_I4_O)        0.038     1.791 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_2/O
+                         net (fo=21, unplaced)        0.190     1.981    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[0]
+                         LUT6 (Prop_LUT6_I0_O)        0.090     2.071 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_1/O
+                         net (fo=16, unplaced)        0.230     2.301    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U_n_6
+                         FDRE                                         r  bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[1]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  ap_clk
+                         net (fo=155, unset)          0.020    10.020    bd_0_i/hls_inst/inst/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[1]/C
+                         clock pessimism              0.000    10.020    <hidden>
+                         clock uncertainty           -0.035     9.985    <hidden>
+                         FDRE (Setup_FDRE_C_R)       -0.074     9.911    bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[1]
+  -------------------------------------------------------------------
+                         required time                          9.911    <hidden>
+                         arrival time                          -2.301    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  7.610    <hidden>
+
+Slack (MET) :             7.610ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[2]/R
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        2.273ns  (logic 0.673ns (29.608%)  route 1.600ns (70.392%))
+  Logic Levels:           7  (CARRY8=1 LUT3=1 LUT5=1 LUT6=4)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 10.020 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  ap_clk
+                         net (fo=155, unset)          0.028     0.028    bd_0_i/hls_inst/inst/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.105 r  bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/Q
+                         net (fo=3, unplaced)         0.160     0.265    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144_reg[0]_0[4]
+                         LUT6 (Prop_LUT6_I0_O)        0.150     0.415 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144[2]_i_6/O
+                         net (fo=7, unplaced)         0.210     0.625    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/osr_idx_fu_160_reg[4]
+                         LUT5 (Prop_LUT5_I3_O)        0.070     0.695 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_4/O
+                         net (fo=7, unplaced)         0.210     0.905    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144_reg[1]_0
+                         LUT3 (Prop_LUT3_I1_O)        0.070     0.975 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[0]_i_2/O
+                         net (fo=3, unplaced)         0.191     1.166    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[0]_i_2_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     1.204 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[2]_i_13/O
+                         net (fo=1, unplaced)         0.233     1.437    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[2]_i_13_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_CO[7])
+                                                      0.140     1.577 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[2]_i_3/CO[7]
+                         net (fo=9, unplaced)         0.176     1.753    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[2]_i_3_n_0
+                         LUT6 (Prop_LUT6_I4_O)        0.038     1.791 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_2/O
+                         net (fo=21, unplaced)        0.190     1.981    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[0]
+                         LUT6 (Prop_LUT6_I0_O)        0.090     2.071 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_1/O
+                         net (fo=16, unplaced)        0.230     2.301    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U_n_6
+                         FDRE                                         r  bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[2]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  ap_clk
+                         net (fo=155, unset)          0.020    10.020    bd_0_i/hls_inst/inst/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[2]/C
+                         clock pessimism              0.000    10.020    <hidden>
+                         clock uncertainty           -0.035     9.985    <hidden>
+                         FDRE (Setup_FDRE_C_R)       -0.074     9.911    bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[2]
+  -------------------------------------------------------------------
+                         required time                          9.911    <hidden>
+                         arrival time                          -2.301    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  7.610    <hidden>
+
+Slack (MET) :             7.610ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[3]/R
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        2.273ns  (logic 0.673ns (29.608%)  route 1.600ns (70.392%))
+  Logic Levels:           7  (CARRY8=1 LUT3=1 LUT5=1 LUT6=4)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 10.020 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  ap_clk
+                         net (fo=155, unset)          0.028     0.028    bd_0_i/hls_inst/inst/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.077     0.105 r  bd_0_i/hls_inst/inst/osr_idx_fu_160_reg[4]/Q
+                         net (fo=3, unplaced)         0.160     0.265    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144_reg[0]_0[4]
+                         LUT6 (Prop_LUT6_I0_O)        0.150     0.415 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144[2]_i_6/O
+                         net (fo=7, unplaced)         0.210     0.625    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/osr_idx_fu_160_reg[4]
+                         LUT5 (Prop_LUT5_I3_O)        0.070     0.695 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_4/O
+                         net (fo=7, unplaced)         0.210     0.905    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/bit_idx_fu_144_reg[1]_0
+                         LUT3 (Prop_LUT3_I1_O)        0.070     0.975 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[0]_i_2/O
+                         net (fo=3, unplaced)         0.191     1.166    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[0]_i_2_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     1.204 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[2]_i_13/O
+                         net (fo=1, unplaced)         0.233     1.437    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136[2]_i_13_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_CO[7])
+                                                      0.140     1.577 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[2]_i_3/CO[7]
+                         net (fo=9, unplaced)         0.176     1.753    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[2]_i_3_n_0
+                         LUT6 (Prop_LUT6_I4_O)        0.038     1.791 f  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_2/O
+                         net (fo=21, unplaced)        0.190     1.981    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/phase_fu_136_reg[0]
+                         LUT6 (Prop_LUT6_I0_O)        0.090     2.071 r  bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U/sect_idx_fu_140[15]_i_1/O
+                         net (fo=16, unplaced)        0.230     2.301    bd_0_i/hls_inst/inst/regslice_both_M_AXIS_V_data_V_U_n_6
+                         FDRE                                         r  bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[3]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  <hidden>
+                                                      0.000    10.000 r  ap_clk
+                         net (fo=155, unset)          0.020    10.020    bd_0_i/hls_inst/inst/ap_clk
+                         FDRE                                         r  bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[3]/C
+                         clock pessimism              0.000    10.020    <hidden>
+                         clock uncertainty           -0.035     9.985    <hidden>
+                         FDRE (Setup_FDRE_C_R)       -0.074     9.911    bd_0_i/hls_inst/inst/sect_idx_fu_140_reg[3]
+  -------------------------------------------------------------------
+                         required time                          9.911    <hidden>
+                         arrival time                          -2.301    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  7.610    <hidden>
+
+
+
+

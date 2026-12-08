@@ -2,10 +2,10 @@
 // Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-// Date        : Thu Jul 16 22:13:23 2026
+// Date        : Thu Jul 16 22:13:21 2026
 // Host        : NicoLaptop running 64-bit major release  (build 9200)
-// Command     : write_verilog -force -mode synth_stub
-//               c:/Users/nicol/AppData/Roaming/Xilinx/Vivado/hw/hw.gen/sources_1/bd/design_1/ip/design_1_ps8_0_axi_periph_imp_auto_pc_0/design_1_ps8_0_axi_periph_imp_auto_pc_0_stub.v
+// Command     : write_verilog -force -mode synth_stub -rename_top design_1_ps8_0_axi_periph_imp_auto_pc_0 -prefix
+//               design_1_ps8_0_axi_periph_imp_auto_pc_0_ design_1_ps8_0_axi_periph_imp_auto_pc_0_stub.v
 // Design      : design_1_ps8_0_axi_periph_imp_auto_pc_0
 // Purpose     : Stub declaration of top-level module interface
 // Device      : xczu48dr-ffvg1517-2-e

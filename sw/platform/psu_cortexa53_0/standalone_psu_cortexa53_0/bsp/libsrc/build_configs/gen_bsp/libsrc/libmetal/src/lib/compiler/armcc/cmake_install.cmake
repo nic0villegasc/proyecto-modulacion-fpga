@@ -1,8 +1,8 @@
-# Install script for directory: C:/Users/nicol/Documents/GitHub/rfsoc4x2_loopback/sw/platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/libmetal/src/lib/compiler/armcc
+# Install script for directory: C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/libmetal/src/lib/compiler/armcc
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
-  set(CMAKE_INSTALL_PREFIX "C:/Users/nicol/Documents/GitHub/rfsoc4x2_loopback/sw/platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/build-libmetal")
+  set(CMAKE_INSTALL_PREFIX "C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/platform/psu_cortexa53_0/standalone_psu_cortexa53_0/bsp/libsrc/build_configs/gen_bsp/build-libmetal")
 endif()
 string(REGEX REPLACE "/$" "" CMAKE_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
 

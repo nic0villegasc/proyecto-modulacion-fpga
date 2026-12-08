@@ -1,8 +1,8 @@
-# Install script for directory: C:/Users/nicol/Documents/GitHub/rfsoc4x2_loopback/sw/platform/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/standalone/src
+# Install script for directory: C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/platform/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/standalone/src
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
-  set(CMAKE_INSTALL_PREFIX "C:/Users/nicol/Documents/GitHub/rfsoc4x2_loopback/sw/platform/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/build-libmetal")
+  set(CMAKE_INSTALL_PREFIX "C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/platform/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/build-libmetal")
 endif()
 string(REGEX REPLACE "/$" "" CMAKE_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
 
@@ -39,35 +39,35 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("C:/Users/nicol/Documents/GitHub/rfsoc4x2_loopback/sw/platform/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/common/cmake_install.cmake")
+  include("C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/platform/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/common/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("C:/Users/nicol/Documents/GitHub/rfsoc4x2_loopback/sw/platform/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/arm/cmake_install.cmake")
+  include("C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/platform/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/arm/cmake_install.cmake")
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
   list(APPEND CMAKE_ABSOLUTE_DESTINATION_FILES
-   "C:/Users/nicol/Documents/GitHub/rfsoc4x2_loopback/sw/platform/zynqmp_fsbl/zynqmp_fsbl_bsp/lib/libxilstandalone.a")
+   "C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/platform/zynqmp_fsbl/zynqmp_fsbl_bsp/lib/libxilstandalone.a")
   if(CMAKE_WARN_ON_ABSOLUTE_INSTALL_DESTINATION)
     message(WARNING "ABSOLUTE path INSTALL DESTINATION : ${CMAKE_ABSOLUTE_DESTINATION_FILES}")
   endif()
   if(CMAKE_ERROR_ON_ABSOLUTE_INSTALL_DESTINATION)
     message(FATAL_ERROR "ABSOLUTE path INSTALL DESTINATION forbidden (by caller): ${CMAKE_ABSOLUTE_DESTINATION_FILES}")
   endif()
-  file(INSTALL DESTINATION "C:/Users/nicol/Documents/GitHub/rfsoc4x2_loopback/sw/platform/zynqmp_fsbl/zynqmp_fsbl_bsp/lib" TYPE STATIC_LIBRARY MESSAGE_LAZY FILES "C:/Users/nicol/Documents/GitHub/rfsoc4x2_loopback/sw/platform/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/libxilstandalone.a")
+  file(INSTALL DESTINATION "C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/platform/zynqmp_fsbl/zynqmp_fsbl_bsp/lib" TYPE STATIC_LIBRARY MESSAGE_LAZY FILES "C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/platform/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/libxilstandalone.a")
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
   list(APPEND CMAKE_ABSOLUTE_DESTINATION_FILES
-   "C:/Users/nicol/Documents/GitHub/rfsoc4x2_loopback/sw/platform/zynqmp_fsbl/zynqmp_fsbl_bsp/include/../include")
+   "C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/platform/zynqmp_fsbl/zynqmp_fsbl_bsp/include/../include")
   if(CMAKE_WARN_ON_ABSOLUTE_INSTALL_DESTINATION)
     message(WARNING "ABSOLUTE path INSTALL DESTINATION : ${CMAKE_ABSOLUTE_DESTINATION_FILES}")
   endif()
   if(CMAKE_ERROR_ON_ABSOLUTE_INSTALL_DESTINATION)
     message(FATAL_ERROR "ABSOLUTE path INSTALL DESTINATION forbidden (by caller): ${CMAKE_ABSOLUTE_DESTINATION_FILES}")
   endif()
-  file(INSTALL DESTINATION "C:/Users/nicol/Documents/GitHub/rfsoc4x2_loopback/sw/platform/zynqmp_fsbl/zynqmp_fsbl_bsp/include/.." TYPE DIRECTORY MESSAGE_LAZY FILES "C:/Users/nicol/Documents/GitHub/rfsoc4x2_loopback/sw/platform/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/include")
+  file(INSTALL DESTINATION "C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/platform/zynqmp_fsbl/zynqmp_fsbl_bsp/include/.." TYPE DIRECTORY MESSAGE_LAZY FILES "C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/platform/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/include")
 endif()
 

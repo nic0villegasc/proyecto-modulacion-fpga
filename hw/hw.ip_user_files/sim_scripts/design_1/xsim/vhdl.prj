@@ -1,0 +1,19 @@
+vhdl xil_defaultlib  \
+"../../../bd/design_1/ip/design_1_axi_gpio_0_0/sim/design_1_axi_gpio_0_0.vhd" \
+"../../../bd/design_1/ip/design_1_axi_gpio_1_0/sim/design_1_axi_gpio_1_0.vhd" \
+"../../../bd/design_1/ip/design_1_rst_ps8_0_99M_0/sim/design_1_rst_ps8_0_99M_0.vhd" \
+"../../../bd/design_1/ip/design_1_rst_usp_rf_data_converter_0_153M_0/sim/design_1_rst_usp_rf_data_converter_0_153M_0.vhd" \
+"../../../bd/design_1/ip/design_1_axi_dma_0_0/sim/design_1_axi_dma_0_0.vhd" \
+"../../../bd/design_1/ip/design_1_smartconnect_0_0/bd_0/ip/ip_1/sim/bd_48ac_psr_aclk_0.vhd" \
+"../../../../hw.gen/sources_1/bd/design_1/ipshared/6bbd/hdl/vhdl/manchester_mod_0_bitselect_1ns_8ns_3ns_1_1_1.vhd" \
+"../../../../hw.gen/sources_1/bd/design_1/ipshared/6bbd/hdl/vhdl/manchester_mod_0_pkt_buf_RAM_2P_BRAM_1R1W.vhd" \
+"../../../../hw.gen/sources_1/bd/design_1/ipshared/6bbd/hdl/vhdl/manchester_mod_0_regslice_both.vhd" \
+"../../../../hw.gen/sources_1/bd/design_1/ipshared/6bbd/hdl/vhdl/manchester_mod_0.vhd" \
+"../../../bd/design_1/ip/design_1_manchester_mod_0_0_0/sim/design_1_manchester_mod_0_0_0.vhd" \
+"../../../../hw.gen/sources_1/bd/design_1/ipshared/6806/hdl/vhdl/manchester_demod_0_regslice_both.vhd" \
+"../../../../hw.gen/sources_1/bd/design_1/ipshared/6806/hdl/vhdl/manchester_demod_0.vhd" \
+"../../../bd/design_1/ip/design_1_manchester_demod_0_0_0/sim/design_1_manchester_demod_0_0_0.vhd" \
+"../../../bd/design_1/sim/design_1.vhd" \
+
+# Do not sort compile order
+nosort

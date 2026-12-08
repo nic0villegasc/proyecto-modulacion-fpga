@@ -1,6 +1,6 @@
 sdt: hw_artifacts/psu_cortexa53_0_baremetal.dts
 family: ZynqMP
-path: C:\Users\nicol\Documents\GitHub\rfsoc4x2_loopback\sw\platform\zynqmp_fsbl\zynqmp_fsbl_bsp
+path: C:\Users\nicol\Documents\GitHub\proyecto-modulacion-fpga\sw\platform\zynqmp_fsbl\zynqmp_fsbl_bsp
 config: None
 os: standalone
 os_info:
@@ -216,6 +216,10 @@ include_folder: include
 lib_folder: lib
 libsrc_folder: libsrc
 drv_info:
+  axi_dma_0:
+    driver: axidma
+    ip_name: axi_dma
+    path: C:\AMDDesignTools\2025.2\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\axidma_v9_20
   axi_gpio_0:
     driver: gpio
     ip_name: axi_gpio
@@ -320,6 +324,10 @@ drv_info:
     ip_name: psu_ddrc
     path: C:\AMDDesignTools\2025.2\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\ddrcpsu_v1_8
   psu_efuse: None
+  psu_ethernet_1:
+    driver: emacps
+    ip_name: psu_ethernet
+    path: C:\AMDDesignTools\2025.2\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\emacps_v3_23
   psu_fpd_gpv: None
   psu_fpd_slcr: None
   psu_fpd_slcr_secure: None

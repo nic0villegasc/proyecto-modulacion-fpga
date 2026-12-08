@@ -1,0 +1,23 @@
+{
+    "0": {
+        "name": "manchester_demod_0",
+        "file": "demodulator.cpp",
+        "fileloc": "31",
+        "instructions": "340",
+        "total_instructions": "340",
+        "calls": "",
+        "basicblocks": "26",
+        "memory_accesses": "69",
+        "control_depth": "2",
+        "def_use_depth": "2",
+        "loads": {
+            "L": "24"
+        },
+        "stores": {
+            "L": "58"
+        },
+        "loops": {
+            "L": "1"
+        }
+    }
+}

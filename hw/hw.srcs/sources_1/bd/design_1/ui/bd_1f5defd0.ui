@@ -1,47 +1,62 @@
 {
    "ActiveEmotionalView":"Default View",
-   "Default View_ScaleFactor":"0.530055",
-   "Default View_TopLeft":"-372,4",
+   "Default View_ScaleFactor":"1.0",
+   "Default View_TopLeft":"1966,374",
    "ExpandedHierarchyInLayout":"",
    "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:24.0
 #  -string -flagsOSRD
-preplace port led_4bits -pg 1 -lvl 5 -x 1520 -y 570 -defaultsOSRD
-preplace port dip_switches_4bits -pg 1 -lvl 5 -x 1520 -y 710 -defaultsOSRD
-preplace port adc2_clk -pg 1 -lvl 0 -x 0 -y 150 -defaultsOSRD
-preplace port vin2_01 -pg 1 -lvl 0 -x 0 -y 210 -defaultsOSRD
-preplace port dac0_clk -pg 1 -lvl 0 -x 0 -y 180 -defaultsOSRD
-preplace port vout00 -pg 1 -lvl 5 -x 1520 -y 210 -defaultsOSRD
-preplace inst zynq_ultra_ps_e_0 -pg 1 -lvl 1 -x 340 -y 610 -defaultsOSRD
-preplace inst usp_rf_data_converter_0 -pg 1 -lvl 3 -x 1160 -y 230 -defaultsOSRD
-preplace inst axi_gpio_0 -pg 1 -lvl 3 -x 1160 -y 570 -defaultsOSRD
-preplace inst axi_gpio_1 -pg 1 -lvl 3 -x 1160 -y 710 -defaultsOSRD
-preplace inst ps8_0_axi_periph -pg 1 -lvl 2 -x 830 -y 690 -defaultsOSRD
-preplace inst rst_ps8_0_99M -pg 1 -lvl 1 -x 340 -y 820 -defaultsOSRD
-preplace inst dds_compiler_0 -pg 1 -lvl 1 -x 340 -y 260 -defaultsOSRD
-preplace inst system_ila_0 -pg 1 -lvl 4 -x 1400 -y 90 -defaultsOSRD
-preplace inst axis_subset_converter_0 -pg 1 -lvl 2 -x 830 -y 280 -defaultsOSRD
-preplace inst rst_usp_rf_data_converter_0_153M -pg 1 -lvl 1 -x 340 -y 420 -defaultsOSRD
-preplace netloc rst_ps8_0_99M_peripheral_aresetn 1 1 2 680 520 1020
-preplace netloc usp_rf_data_converter_0_clk_dac0 1 0 4 20 320 680 360 1030 400 1300
-preplace netloc zynq_ultra_ps_e_0_pl_clk0 1 0 3 30 720 670 530 1010
-preplace netloc zynq_ultra_ps_e_0_pl_resetn0 1 0 2 20 710 640
-preplace netloc usp_rf_data_converter_0_irq 1 0 4 40 520 650J 490 NJ 490 1290
-preplace netloc rst_usp_rf_data_converter_0_153M_peripheral_aresetn 1 1 1 650 300n
-preplace netloc adc2_clk_1 1 0 3 NJ 150 NJ 150 1010J
-preplace netloc axi_gpio_0_GPIO 1 3 2 NJ 570 NJ
-preplace netloc axi_gpio_1_GPIO 1 3 2 NJ 710 NJ
-preplace netloc dac0_clk_1 1 0 3 NJ 180 NJ 180 NJ
-preplace netloc dds_compiler_0_M_AXIS_DATA 1 1 3 680 60 NJ 60 NJ
-preplace netloc ps8_0_axi_periph_M00_AXI 1 2 1 1030 550n
-preplace netloc ps8_0_axi_periph_M01_AXI 1 2 1 N 690
-preplace netloc ps8_0_axi_periph_M02_AXI 1 2 1 990 120n
-preplace netloc usp_rf_data_converter_0_m20_axis 1 3 1 1290 80n
-preplace netloc usp_rf_data_converter_0_vout00 1 3 2 NJ 210 NJ
-preplace netloc vin2_01_1 1 0 3 20J 200 NJ 200 NJ
-preplace netloc zynq_ultra_ps_e_0_M_AXI_HPM0_FPD 1 1 1 N 590
-preplace netloc axis_subset_converter_0_M_AXIS 1 2 1 980 140n
-levelinfo -pg 1 0 340 830 1160 1400 1520
-pagesize -pg 1 -db -bbox -sgen -110 0 1700 920
+preplace port led_4bits -pg 1 -lvl 12 -x 3740 -y 480 -defaultsOSRD
+preplace port dip_switches_4bits -pg 1 -lvl 12 -x 3740 -y 620 -defaultsOSRD
+preplace port adc2_clk -pg 1 -lvl 0 -x 0 -y 90 -defaultsOSRD
+preplace port vin2_01 -pg 1 -lvl 0 -x 0 -y 150 -defaultsOSRD
+preplace port dac0_clk -pg 1 -lvl 0 -x 0 -y 120 -defaultsOSRD
+preplace port vout00 -pg 1 -lvl 12 -x 3740 -y 150 -defaultsOSRD
+preplace inst zynq_ultra_ps_e_0 -pg 1 -lvl 9 -x 2840 -y 760 -defaultsOSRD
+preplace inst usp_rf_data_converter_0 -pg 1 -lvl 4 -x 1120 -y 170 -defaultsOSRD
+preplace inst axi_gpio_0 -pg 1 -lvl 11 -x 3610 -y 480 -defaultsOSRD
+preplace inst axi_gpio_1 -pg 1 -lvl 11 -x 3610 -y 620 -defaultsOSRD
+preplace inst ps8_0_axi_periph -pg 1 -lvl 10 -x 3310 -y 490 -defaultsOSRD
+preplace inst rst_ps8_0_99M -pg 1 -lvl 1 -x 200 -y 550 -defaultsOSRD
+preplace inst rst_usp_rf_data_converter_0_153M -pg 1 -lvl 1 -x 200 -y 350 -defaultsOSRD
+preplace inst axi_dma_0 -pg 1 -lvl 7 -x 2040 -y 500 -defaultsOSRD
+preplace inst smartconnect_0 -pg 1 -lvl 8 -x 2390 -y 440 -defaultsOSRD
+preplace inst ilconcat_0 -pg 1 -lvl 8 -x 2390 -y 750 -defaultsOSRD
+preplace inst manchester_mod_0_0 -pg 1 -lvl 3 -x 810 -y 470 -defaultsOSRD
+preplace inst manchester_demod_0_0 -pg 1 -lvl 5 -x 1410 -y 480 -defaultsOSRD
+preplace inst axis_clock_converter_0 -pg 1 -lvl 2 -x 530 -y 450 -defaultsOSRD
+preplace inst axis_clock_converter_1 -pg 1 -lvl 6 -x 1700 -y 520 -defaultsOSRD
+preplace netloc axi_dma_0_mm2s_introut 1 7 1 2230 580n
+preplace netloc axi_dma_0_s2mm_introut 1 7 1 2220 600n
+preplace netloc ilconcat_0_dout 1 8 1 2530 750n
+preplace netloc rst_ps8_0_99M_peripheral_aresetn 1 1 10 370 570 NJ 570 980 580 NJ 580 1570 620 1860 870 NJ 870 NJ 870 3160 680 3500
+preplace netloc rst_usp_rf_data_converter_0_153M_peripheral_aresetn 1 1 5 390 560 670J 550 NJ 550 1270J 560 1550J
+preplace netloc usp_rf_data_converter_0_clk_dac0 1 0 6 30 450 380 550 660 340 970 340 1250 570 1560
+preplace netloc usp_rf_data_converter_0_irq 1 4 4 NJ 210 NJ 210 NJ 210 2250
+preplace netloc zynq_ultra_ps_e_0_pl_clk0 1 0 11 30 650 400 580 NJ 580 960 590 NJ 590 1580 630 1850 660 2240 660 2540 660 3150 690 3490
+preplace netloc zynq_ultra_ps_e_0_pl_resetn0 1 0 10 20 660 NJ 660 NJ 660 NJ 660 NJ 660 NJ 660 1820J 880 NJ 880 NJ 880 3140
+preplace netloc adc2_clk_1 1 0 4 NJ 90 NJ 90 NJ 90 960J
+preplace netloc axi_dma_0_M_AXIS_MM2S 1 1 7 410 670 NJ 670 NJ 670 NJ 670 NJ 670 NJ 670 2210
+preplace netloc axi_dma_0_M_AXI_MM2S 1 7 1 N 420
+preplace netloc axi_dma_0_M_AXI_S2MM 1 7 1 N 440
+preplace netloc axi_dma_0_M_AXI_SG 1 7 1 N 400
+preplace netloc axi_gpio_0_GPIO 1 11 1 NJ 480
+preplace netloc axi_gpio_1_GPIO 1 11 1 NJ 620
+preplace netloc axis_clock_converter_0_M_AXIS 1 2 1 N 450
+preplace netloc axis_clock_converter_1_M_AXIS 1 6 1 1820 450n
+preplace netloc dac0_clk_1 1 0 4 NJ 120 NJ 120 NJ 120 NJ
+preplace netloc manchester_demod_0_0_M_AXIS 1 5 1 N 480
+preplace netloc manchester_mod_0_0_M_AXIS 1 3 1 950 80n
+preplace netloc ps8_0_axi_periph_M00_AXI 1 10 1 N 460
+preplace netloc ps8_0_axi_periph_M01_AXI 1 10 1 3480 480n
+preplace netloc ps8_0_axi_periph_M02_AXI 1 3 8 990 680 NJ 680 NJ 680 NJ 680 2240J 670 NJ 670 NJ 670 3470
+preplace netloc ps8_0_axi_periph_M03_AXI 1 6 5 1870 860 NJ 860 NJ 860 NJ 860 3460
+preplace netloc smartconnect_0_M00_AXI 1 8 1 2530 440n
+preplace netloc usp_rf_data_converter_0_m20_axis 1 4 1 1260 130n
+preplace netloc usp_rf_data_converter_0_vout00 1 4 8 NJ 150 NJ 150 NJ 150 NJ 150 NJ 150 NJ 150 NJ 150 NJ
+preplace netloc vin2_01_1 1 0 4 NJ 150 NJ 150 NJ 150 960J
+preplace netloc zynq_ultra_ps_e_0_M_AXI_HPM0_FPD 1 9 1 3140 370n
+levelinfo -pg 1 0 200 530 810 1120 1410 1700 2040 2390 2840 3310 3610 3740
+pagesize -pg 1 -db -bbox -sgen -110 0 3920 900
 "
 }
 0

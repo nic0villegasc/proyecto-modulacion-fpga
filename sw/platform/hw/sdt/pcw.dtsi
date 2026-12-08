@@ -333,6 +333,7 @@
 			xlnx,name = "psu_afi_1";
 		};
 		psu_afi_0: psu_afi@fd360000 {
+			xlnx,is-cache-coherent = <0>;
 			compatible = "xlnx,psu-afi-1.0";
 			status = "okay";
 			xlnx,ip-name = "psu_afi";
@@ -1591,6 +1592,27 @@
 		xlnx,sdio-clk-freq-hz = <187499969>;
 		xlnx,write-protect = <1>;
 		xlnx,name = "psu_sd_0";
+	};
+	&gem1 {
+		xlnx,is-cache-coherent = <0>;
+		xlnx,has-mdio = <50000000>;
+		xlnx,gem-board-interface = "custom";
+		phy-mode = "rgmii-id";
+		xlnx,tz-nonsecure = <1>;
+		xlnx,enet-slcr-1000mbps-div0 = <12>;
+		xlnx,enet-slcr-10mbps-div0 = <60>;
+		xlnx,enet-slcr-1000mbps-div1 = <1>;
+		xlnx,enet-slcr-10mbps-div1 = <10>;
+		xlnx,enet-tsu-clk-freq-hz = <249999954>;
+		xlnx,ip-name = "psu_ethernet";
+		xlnx,eth-mode = <1>;
+		xlnx,enet-reset = <50000000>;
+		xlnx,enet-clk-freq-hz = <124999977>;
+		xlnx,enet-slcr-100mbps-div0 = <60>;
+		xlnx,ptp-enet-clock = <0x0>;
+		status = "okay";
+		xlnx,enet-slcr-100mbps-div1 = <1>;
+		xlnx,name = "psu_ethernet_1";
 	};
 	&gpio {
 		xlnx,gpio-board-interface = "custom";

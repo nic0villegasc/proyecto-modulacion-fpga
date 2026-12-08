@@ -2,10 +2,10 @@
 -- Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
--- Date        : Thu Jul 16 22:13:23 2026
+-- Date        : Thu Jul 16 22:13:21 2026
 -- Host        : NicoLaptop running 64-bit major release  (build 9200)
--- Command     : write_vhdl -force -mode funcsim
---               c:/Users/nicol/AppData/Roaming/Xilinx/Vivado/hw/hw.gen/sources_1/bd/design_1/ip/design_1_ps8_0_axi_periph_imp_auto_pc_0/design_1_ps8_0_axi_periph_imp_auto_pc_0_sim_netlist.vhdl
+-- Command     : write_vhdl -force -mode funcsim -rename_top design_1_ps8_0_axi_periph_imp_auto_pc_0 -prefix
+--               design_1_ps8_0_axi_periph_imp_auto_pc_0_ design_1_ps8_0_axi_periph_imp_auto_pc_0_sim_netlist.vhdl
 -- Design      : design_1_ps8_0_axi_periph_imp_auto_pc_0
 -- Purpose     : This VHDL netlist is a functional simulation representation of the design and should not be modified or
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -54,8 +54,6 @@ entity design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2
     \axlen_cnt_reg[6]_1\ : in STD_LOGIC_VECTOR ( 2 downto 0 );
     \axaddr_incr_reg[11]_1\ : in STD_LOGIC_VECTOR ( 7 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_incr_cmd : entity is "axi_protocol_converter_v2_1_38_b2s_incr_cmd";
 end design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_incr_cmd;
 
 architecture STRUCTURE of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_incr_cmd is
@@ -1278,8 +1276,6 @@ entity design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2
     m_valid_i_reg_0 : in STD_LOGIC;
     aclk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_rd_cmd_fsm : entity is "axi_protocol_converter_v2_1_38_b2s_rd_cmd_fsm";
 end design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_rd_cmd_fsm;
 
 architecture STRUCTURE of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_rd_cmd_fsm is
@@ -1769,8 +1765,6 @@ entity design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2
     \in\ : in STD_LOGIC_VECTOR ( 7 downto 0 );
     aclk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_simple_fifo : entity is "axi_protocol_converter_v2_1_38_b2s_simple_fifo";
 end design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_simple_fifo;
 
 architecture STRUCTURE of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_simple_fifo is
@@ -3381,8 +3375,6 @@ entity design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2
     aclk : in STD_LOGIC;
     \FSM_sequential_state_reg[0]_2\ : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_wr_cmd_fsm : entity is "axi_protocol_converter_v2_1_38_b2s_wr_cmd_fsm";
 end design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_wr_cmd_fsm;
 
 architecture STRUCTURE of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_wr_cmd_fsm is
@@ -3785,8 +3777,6 @@ entity design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2
     D : in STD_LOGIC_VECTOR ( 1 downto 0 );
     \wrap_boundary_axaddr_r_reg[6]_0\ : in STD_LOGIC_VECTOR ( 6 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_wrap_cmd : entity is "axi_protocol_converter_v2_1_38_b2s_wrap_cmd";
 end design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_wrap_cmd;
 
 architecture STRUCTURE of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_wrap_cmd is
@@ -5864,8 +5854,6 @@ entity design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_register_slice_v2_1_37_axic_r
     \axaddr_wrap_reg[1]\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     \m_payload_i_reg[0]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_register_slice_v2_1_37_axic_register_slice : entity is "axi_register_slice_v2_1_37_axic_register_slice";
 end design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_register_slice_v2_1_37_axic_register_slice;
 
 architecture STRUCTURE of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_register_slice_v2_1_37_axic_register_slice is
@@ -11457,8 +11445,6 @@ entity design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2
     m_axi_bvalid : in STD_LOGIC;
     \in\ : in STD_LOGIC_VECTOR ( 7 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_b_channel : entity is "axi_protocol_converter_v2_1_38_b2s_b_channel";
 end design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_b_channel;
 
 architecture STRUCTURE of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_b_channel is
@@ -11822,8 +11808,6 @@ entity design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2
     \wrap_boundary_axaddr_r_reg[6]\ : in STD_LOGIC_VECTOR ( 6 downto 0 );
     \axaddr_incr_reg[11]_0\ : in STD_LOGIC_VECTOR ( 7 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_cmd_translator : entity is "axi_protocol_converter_v2_1_38_b2s_cmd_translator";
 end design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_cmd_translator;
 
 architecture STRUCTURE of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_cmd_translator is
@@ -12220,8 +12204,6 @@ entity design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2
     \in\ : in STD_LOGIC_VECTOR ( 33 downto 0 );
     areset_d1 : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_r_channel : entity is "axi_protocol_converter_v2_1_38_b2s_r_channel";
 end design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_r_channel;
 
 architecture STRUCTURE of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_r_channel is
@@ -12380,8 +12362,6 @@ entity design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_register_slice_v2_1_37_axi_re
     E : in STD_LOGIC_VECTOR ( 0 to 0 );
     \m_payload_i_reg[0]\ : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_register_slice_v2_1_37_axi_register_slice : entity is "axi_register_slice_v2_1_37_axi_register_slice";
 end design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_register_slice_v2_1_37_axi_register_slice;
 
 architecture STRUCTURE of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_register_slice_v2_1_37_axi_register_slice is
@@ -12564,8 +12544,6 @@ entity design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2
     D : in STD_LOGIC_VECTOR ( 6 downto 0 );
     \axaddr_incr_reg[9]_0\ : in STD_LOGIC_VECTOR ( 3 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_ar_channel : entity is "axi_protocol_converter_v2_1_38_b2s_ar_channel";
 end design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_ar_channel;
 
 architecture STRUCTURE of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_ar_channel is
@@ -12794,8 +12772,6 @@ entity design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2
     \axaddr_incr_reg[8]_0\ : in STD_LOGIC;
     \wrap_boundary_axaddr_r_reg[6]\ : in STD_LOGIC_VECTOR ( 6 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_aw_channel : entity is "axi_protocol_converter_v2_1_38_b2s_aw_channel";
 end design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_aw_channel;
 
 architecture STRUCTURE of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s_aw_channel is
@@ -13051,8 +13027,6 @@ entity design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2
     s_axi_arvalid : in STD_LOGIC;
     aresetn : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s : entity is "axi_protocol_converter_v2_1_38_b2s";
 end design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s;
 
 architecture STRUCTURE of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_b2s is
@@ -13646,8 +13620,6 @@ entity design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_ax
   attribute C_TRANSLATION_MODE of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_axi_protocol_converter : entity is 2;
   attribute DowngradeIPIdentifiedWarnings : string;
   attribute DowngradeIPIdentifiedWarnings of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_axi_protocol_converter : entity is "yes";
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_axi_protocol_converter : entity is "axi_protocol_converter_v2_1_38_axi_protocol_converter";
   attribute P_AXI3 : integer;
   attribute P_AXI3 of design_1_ps8_0_axi_periph_imp_auto_pc_0_axi_protocol_converter_v2_1_38_axi_protocol_converter : entity is 1;
   attribute P_AXI4 : integer;

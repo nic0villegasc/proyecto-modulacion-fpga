@@ -25,7 +25,7 @@ else
 fi
 export LD_LIBRARY_PATH
 
-HD_PWD='C:/Users/nicol/AppData/Roaming/Xilinx/Vivado/hw/hw.runs/design_1_ps8_0_axi_periph_imp_xbar_0_synth_1'
+HD_PWD='C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/hw/hw.runs/design_1_ps8_0_axi_periph_imp_xbar_0_synth_1'
 cd "$HD_PWD"
 
 HD_LOG=runme.log

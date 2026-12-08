@@ -1,0 +1,9 @@
+{
+	"version": "1.0",
+	"modules": {
+		"manchester_demod_0": {
+			"proto_instances": {
+			}
+		}
+	}
+}
