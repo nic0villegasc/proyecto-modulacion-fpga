@@ -47,8 +47,10 @@ void manchester_mod_0(hls::stream<byte_stream_t>&   S_AXIS,
     out.last = 0;                    // DAC stream is continuous: no packet boundary
     ap_int<16> sample = IDLE_LEVEL;
 
+#if LINE_MODE == LINE_MODE_OOK
     // Carrier = +A,+A,-A,-A: a pure Fs/4 tone, sqrt(2)*A peak-equivalent.
     ap_int<16> carrier = car_ph[1] ? (ap_int<16>)MANCH_LOW : (ap_int<16>)MANCH_HIGH;
+#endif
     car_ph++;
 
     if (phase == FILLING) {

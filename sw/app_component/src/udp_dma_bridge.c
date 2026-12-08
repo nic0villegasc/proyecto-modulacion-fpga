@@ -15,8 +15,8 @@
 #include "xaxidma.h"
 #include "xparameters.h"
 
-#define UDP_LISTEN_PORT 9000
-#define MAX_PKT_LEN 1460
+#define UDP_LISTEN_PORT BRIDGE_LISTEN_PORT
+#define MAX_PKT_LEN     BRIDGE_MAX_PAYLOAD
 
 #define NUM_TX_BDS 256
 #define NUM_RX_BDS 256
@@ -32,6 +32,15 @@ static u8 RxBdSpace[NUM_RX_BDS * sizeof(XAxiDma_Bd)] __attribute__((aligned(XAXI
 static struct udp_pcb *global_udp_pcb = NULL;
 
 static pq_queue_t *dma_rx_queue = NULL;
+static ip_addr_t   bridge_dest_ip;
+
+bridge_counters_t bridge_counters = {0, 0, 0, 0};
+
+void print_bridge_counters(void) {
+    xil_printf("[bridge] tx=%u (dropped %u)  rx=%u (dropped %u)\r\n",
+               (unsigned)bridge_counters.tx_frames, (unsigned)bridge_counters.tx_dropped,
+               (unsigned)bridge_counters.rx_frames, (unsigned)bridge_counters.rx_dropped);
+}
 
 volatile int pbuf_starvation_flag = 0;
 volatile u32 dma_tx_ioc_zero_bds = 0;
@@ -267,6 +276,7 @@ void s2mm_interrupt_handler(void *CallbackRef) {
                         
                         if (pq_enqueue(dma_rx_queue, (void*)p) < 0) {
                             // Queue is full, drop the packet
+                            bridge_counters.rx_dropped++;
                             pbuf_free(p);
                         }
 
@@ -356,13 +366,21 @@ static void udp_receive_callback(void *arg, struct udp_pcb *pcb, struct pbuf *p,
 
     if (p == NULL) return;
 
+    /* The modulator carries at most BRIDGE_MAX_PAYLOAD bytes per frame and
+     * would silently truncate a longer one; drop it here and count it. */
+    if (p->tot_len == 0 || p->tot_len > BRIDGE_MAX_PAYLOAD) {
+        bridge_counters.tx_dropped++;
+        pbuf_free(p);
+        return;
+    }
+
     for (q = p; q != NULL; q = q->next) {
         NumBd++;
     }
 
     Status = XAxiDma_BdRingAlloc(TxRingPtr, NumBd, &BdSetPtr);
     if (Status != XST_SUCCESS) {
-        xil_printf("Failed to allocate %d BDs. Dropping packet.\r\n", NumBd);
+        bridge_counters.tx_dropped++;   /* link busy: no free descriptor */
         pbuf_free(p);
         return;
     }
@@ -402,14 +420,16 @@ static void udp_receive_callback(void *arg, struct udp_pcb *pcb, struct pbuf *p,
     if (Status != XST_SUCCESS) {
         xil_printf("Failed to commit BDs to HW. Dropping packet.\r\n");
         XAxiDma_BdRingUnAlloc(TxRingPtr, NumBd, BdSetPtr); 
+        bridge_counters.tx_dropped++;
         pbuf_free(p);
         return;
     }
+    bridge_counters.tx_frames++;
 }
 
 void process_dma_s2mm_queue(void) {
     struct pbuf *p;
-    ip_addr_t dest_ip;
+    err_t err;
     
     /* Declare the variable used to store the interrupt state */
     SYS_ARCH_DECL_PROTECT(lev);
@@ -436,9 +456,11 @@ void process_dma_s2mm_queue(void) {
 
         /* Now we safely own 'p', and interrupts are running normally */
         if (global_udp_pcb != NULL) {
-            inet_aton("192.168.1.125", &dest_ip); 
-            udp_sendto(global_udp_pcb, p, &dest_ip, 9001);
-            // TODO: Verify if error handling to free the pbuf is needed or with the below is enough
+            /* udp_sendto() never takes ownership of p: we free it below
+             * whether or not the send worked. */
+            err = udp_sendto(global_udp_pcb, p, &bridge_dest_ip, BRIDGE_DEST_PORT);
+            if (err == ERR_OK) bridge_counters.rx_frames++;
+            else               bridge_counters.rx_dropped++;
         }
 
         /* Free the pbuf back to the pool */
@@ -451,6 +473,11 @@ int setup_udp_dma_bridge(void)
     err_t err;
 
     xil_printf("Initializing UDP to DMA Bridge...\r\n");
+
+    if (!inet_aton(BRIDGE_DEST_IP, &bridge_dest_ip)) {
+        xil_printf("Invalid BRIDGE_DEST_IP %s\r\n", BRIDGE_DEST_IP);
+        return -1;
+    }
 
     dma_rx_queue = pq_create_queue();
     if (!dma_rx_queue) {
@@ -476,6 +503,7 @@ int setup_udp_dma_bridge(void)
 
     udp_recv(global_udp_pcb, udp_receive_callback, NULL);
     
-    xil_printf("Bridge Initialized! UDP listening on port %d\r\n", UDP_LISTEN_PORT);
+    xil_printf("Bridge Initialized! UDP listening on port %d, sending RX frames to %s:%d\r\n",
+               UDP_LISTEN_PORT, BRIDGE_DEST_IP, BRIDGE_DEST_PORT);
     return 0;
 }

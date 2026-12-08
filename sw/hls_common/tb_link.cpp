@@ -77,8 +77,9 @@ static Stats run_scenario(const ChannelCfg &cfg, bool quick, uint32_t seed) {
     long last_push = 0;
     size_t max_len = 0;
     for (const auto &p : traffic) if (p.size() > max_len) max_len = p.size();
-    // time for the longest frame on air, plus margin
-    const long tail = (long)(LEN_BYTES + SYNC_LEN + PREAMBLE_LEN + max_len) * 8 * 2 * OSR + 5000;
+    // After the last push up to two frames can still be queued (one on air,
+    // one buffered in the modulator), plus the channel/demod latency.
+    const long tail = 3 * (long)(LEN_BYTES + SYNC_LEN + PREAMBLE_LEN + max_len) * 8 * 2 * OSR + 5000;
 
     while (true) {
         // ---- feed the modulator's input like the DMA would ----

@@ -17,6 +17,9 @@
 #include <random>
 #include <vector>
 
+// M_PI is not standard C++ (MinGW in strict mode lacks it).
+static const double CH_PI = 3.14159265358979323846;
+
 struct ChannelCfg {
     const char *name;
     double hpf_hz;     // AC-coupling corner per balun (0 = DC-coupled)
@@ -36,7 +39,7 @@ public:
 
     explicit Channel(const ChannelCfg &c, uint32_t seed = 1)
         : cfg(c), rng(seed), gauss(0.0, 1.0) {
-        double rc = (cfg.hpf_hz > 0) ? 1.0 / (2.0 * M_PI * cfg.hpf_hz) : 0.0;
+        double rc = (cfg.hpf_hz > 0) ? 1.0 / (2.0 * CH_PI * cfg.hpf_hz) : 0.0;
         double dt = 1.0 / FS;
         a_hpf = (cfg.hpf_hz > 0) ? rc / (rc + dt) : 1.0;
         hx.assign(cfg.hpf_stages > 0 ? cfg.hpf_stages : 1, 0.0);
@@ -85,9 +88,9 @@ private:
             long idx = i0 + k;
             if (idx < base || idx >= n_in) continue;
             double d = (double)k - frac;           // distance from t
-            double sinc = (std::fabs(d) < 1e-12) ? 1.0 : std::sin(M_PI * d) / (M_PI * d);
-            double w = 0.42 + 0.5 * std::cos(M_PI * d / (TAPS / 2)) +
-                       0.08 * std::cos(2 * M_PI * d / (TAPS / 2));   // Blackman
+            double sinc = (std::fabs(d) < 1e-12) ? 1.0 : std::sin(CH_PI * d) / (CH_PI * d);
+            double w = 0.42 + 0.5 * std::cos(CH_PI * d / (TAPS / 2)) +
+                       0.08 * std::cos(2 * CH_PI * d / (TAPS / 2));   // Blackman
             acc += buf[idx - base] * sinc * w;
         }
         return acc;

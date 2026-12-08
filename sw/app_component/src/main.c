@@ -34,12 +34,19 @@
 
 #include "rfdc_bringup.h"     /* converter + clock bring-up */
 #include "udp_dma_bridge.h"   /* DMA rings + UDP bridge      */
+#include "board_io.h"         /* DIP-switch board id + LEDs  */
 #include "xgpiops.h"
+#include "lwip/ip4_addr.h"
+
+/* Print every PHY that answers on GEM1's MDIO bus (all 32 addresses,
+ * including 0, which the lwIP detect_phy() scan skips). Boot-time diagnostic
+ * for the DP83867 bring-up; set to 0 once the PHY address is known. */
+#define PHY_MDIO_SCAN 1
 
 extern volatile int TcpFastTmrFlag;
 extern volatile int TcpSlowTmrFlag;
 
-#define DEFAULT_IP_ADDRESS  "192.168.1.10"
+/* IP = 192.168.1.(BOARD_IP_BASE_LAST_OCTET + board id), see board_io.h */
 #define DEFAULT_IP_MASK     "255.255.255.0"
 #define DEFAULT_GW_ADDRESS  "192.168.1.1"
 
@@ -56,6 +63,31 @@ static void phy_reset(void) {
     XGpioPs_WritePin(&gpio, 26, 1);          // release
     usleep(50000);                            // let PHY come up before MDIO
 }
+
+#if PHY_MDIO_SCAN
+static void mdio_scan(void)
+{
+    XEmacPs emac;
+    XEmacPs_Config *c = XEmacPs_LookupConfig(PLATFORM_EMAC_BASEADDR);
+    int found = 0;
+    if (!c || XEmacPs_CfgInitialize(&emac, c, c->BaseAddress) != XST_SUCCESS) {
+        xil_printf("[mdio] EMAC init failed\r\n");
+        return;
+    }
+    XEmacPs_SetMdioDivisor(&emac, MDC_DIV_224);
+    for (u32 a = 0; a < 32; a++) {
+        u16 id1 = 0, id2 = 0;
+        XEmacPs_PhyRead(&emac, a, 2, &id1);
+        XEmacPs_PhyRead(&emac, a, 3, &id2);
+        if (id1 != 0xFFFF && id1 != 0x0000) {
+            xil_printf("[mdio] PHY @%d: ID1=%04x ID2=%04x%s\r\n", (int)a, id1, id2,
+                       id1 == 0x2000 ? "  (TI DP83867)" : "");
+            found++;
+        }
+    }
+    if (!found) xil_printf("[mdio] no PHY answered on any address (check reset/clock/power)\r\n");
+}
+#endif
 
 /* ---- IP helpers (from the Ethernet example) ---- */
 static void print_ip(char *msg, ip_addr_t *ip)
@@ -74,9 +106,8 @@ static void print_ip_settings(ip_addr_t *ip, ip_addr_t *mask, ip_addr_t *gw)
 static void assign_default_ip(ip_addr_t *ip, ip_addr_t *mask, ip_addr_t *gw)
 {
     int err;
-    xil_printf("Configuring default IP %s \r\n", DEFAULT_IP_ADDRESS);
-    err = inet_aton(DEFAULT_IP_ADDRESS, ip);
-    if (!err) xil_printf("Invalid default IP address\r\n");
+    IP4_ADDR(ip, 192, 168, 1, BOARD_IP_BASE_LAST_OCTET + board_id());
+    xil_printf("Configuring static IP for board id %d\r\n", (int)board_id());
     err = inet_aton(DEFAULT_IP_MASK, mask);
     if (!err) xil_printf("Invalid default IP mask\r\n");
     err = inet_aton(DEFAULT_GW_ADDRESS, gw);
@@ -93,7 +124,13 @@ int main(void)
 
     xil_printf("\r\n\r\n----- Ethernet to Manchester DMA Bridge -----\r\n");
     
+    board_io_init();                      /* DIP switches -> board id, LEDs off */
+    mac_ethernet_address[5] = BOARD_MAC_BASE_LAST_OCTET + board_id();
+
     phy_reset();
+#if PHY_MDIO_SCAN
+    mdio_scan();
+#endif
 
     /* 1) Converters + clocks first -> produces clk_dac0 for the PL datapath */
     if (rfdc_bringup() != XST_SUCCESS) {
@@ -123,9 +160,17 @@ int main(void)
     }
 
     /* 4) Service loop */
+    u32 last_tx = 0, last_rx = 0, slow_ticks = 0;
     while (1) {
         if (TcpFastTmrFlag) { tcp_fasttmr(); TcpFastTmrFlag = 0; }
-        if (TcpSlowTmrFlag) { tcp_slowtmr(); TcpSlowTmrFlag = 0; }
+        if (TcpSlowTmrFlag) {
+            tcp_slowtmr(); TcpSlowTmrFlag = 0;
+            board_led_toggle(LED_HEARTBEAT);
+            board_led_set(LED_LINK, netif_is_link_up(netif));
+            if (++slow_ticks % 20 == 0) print_bridge_counters();   /* every ~10 s */
+        }
+        if (bridge_counters.tx_frames != last_tx) { last_tx = bridge_counters.tx_frames; board_led_toggle(LED_TX); }
+        if (bridge_counters.rx_frames != last_rx) { last_rx = bridge_counters.rx_frames; board_led_toggle(LED_RX); }
 
         xemacif_input(netif);           /* pump RX frames into lwIP        */
         process_dma_s2mm_queue();       /* forward demod packets out UDP   */

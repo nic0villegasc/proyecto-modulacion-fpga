@@ -87,71 +87,64 @@ void manchester_demod_0(hls::stream<sample_stream_t>& S_AXIS,
     static ap_uint<16> frame_len  = 0;
     static ap_uint<16> payload_cnt= 0;
 
-    // -------- read one ADC sample --------
-    sample_stream_t in = S_AXIS.read();
-    ap_int<16> sample = in.data;
+    // ---- pipeline registers between the stages ----
+    // Each stage keeps only its own short feedback loop inside one clock:
+    // a single-cycle path from slicer -> DPLL -> frame state machine was
+    // ~10 ns (Fmax ~100 MHz) and could not run on the 153.6 MHz clk_dac0.
+    static ap_uint<1>  s1_level    = 0;      // stage 1 -> 2: sliced level
+    static bool        s2_boundary = false;  // stage 2 -> 3: half-bit ended
+    static ap_uint<1>  s2_hb       = 0;      // stage 2 -> 3: half-bit value
+    static bool        s3_hunting  = true;   // stage 3 -> 2: state == HUNT
+    // Sync correlation is itself pipelined over 2 clocks (half-bits are 16
+    // clocks apart, so there is plenty of time before the next one):
+    //   boundary clock: shift the half-bit in, request a check
+    //   +1 clock:       Hamming distance -> ham_r
+    //   +2 clock:       compare ham_r and lock
+    static bool        ham_req     = false;
+    static bool        ham_valid   = false;
+    static ap_uint<6>  ham_r       = 0;
 
-    // -------- 1. detect + slice --------
-#if LINE_MODE == LINE_MODE_OOK
-    // Fs/4 carrier: consecutive samples are ~90 degrees apart, so
-    // max(|x[n]|,|x[n-1]|) + min/2 approximates the envelope (within ~12%)
-    // whatever the carrier phase.
-    ap_uint<16> a0 = (sample < 0) ? (ap_uint<16>)(-sample) : (ap_uint<16>)sample;
-    ap_uint<16> a1 = (x_prev < 0) ? (ap_uint<16>)(-x_prev) : (ap_uint<16>)x_prev;
-    x_prev = sample;
-    ap_uint<16> mx = (a0 > a1) ? a0 : a1;
-    ap_uint<16> mn = (a0 > a1) ? a1 : a0;
-    ap_uint<17> env_raw = (ap_uint<17>)mx + (ap_uint<17>)(mn >> 1);
-    // 4-sample boxcar (a quarter half-bit): ~6 dB less noise on the decision
-    ap_uint<19> env_sum = (ap_uint<19>)env_raw + env_d1 + env_d2 + env_d3;
-    env_d3 = env_d2; env_d2 = env_d1; env_d1 = env_raw;
-    ap_uint<17> env = env_sum >> 2;
+    // The stages run in reverse order so each reads its input register before
+    // the upstream stage overwrites it (= one clock of delay per stage).
 
-    // Decay by peak/2^PEAK_SHIFT but at least 1 count, otherwise the decay
-    // stalls at 2^PEAK_SHIFT-1 and a past strong burst keeps the threshold
-    // (~511) above any weaker signal forever.
-    ap_uint<17> dec = peak >> PEAK_SHIFT;
-    if (dec == 0 && peak != 0) dec = 1;
-    if (env > peak) peak = env;
-    else            peak = peak - dec;
-    ap_uint<17> thr = peak >> 1;
-    if (thr < SQUELCH) thr = SQUELCH;
-    ap_uint<1> level = (env > thr) ? 1 : 0;
+    // -------- stage 3: framing + deframe (once per half-bit) --------
+    // Works on the half-bit decided one clock earlier (s2_boundary/s2_hb).
+    // (+2) act on the distance computed last clock
+    if (ham_valid) {
+        ham_valid = false;
+        bool match     = (ham_r <= SYNC_TOL);
+#if LINE_MODE == LINE_MODE_BASEBAND
+        bool match_inv = (ham_r >= 32 - SYNC_TOL);  // inverted cable
 #else
-    dc = dc + ((sample - dc) >> DC_SHIFT);       // slow DC track (~0 when AC-coupled)
-    ap_uint<1> level = (sample > dc) ? 1 : 0;
+        bool match_inv = false;                      // envelope has no polarity
 #endif
-    ap_uint<1> edge = (level != prev_level) ? 1 : 0;
-    prev_level = level;
-
-    // -------- 2. half-bit DPLL (bang-bang) + majority vote --------
-    ap_uint<6> acc_now = acc + level;
-    // Each edge votes: counter ahead (edge seen early in our half-bit) or
-    // behind (edge late in our half-bit, i.e. it belongs to the next one).
-    // The vote is integrated and the counter moves one sample only when
-    // enough edges agree, so isolated noise edges do not jerk the timing.
-    ap_uint<7> nxt = cnt + 1;                     // default advance
-    if (edge && cnt != 0) {
-        ap_int<4> lim = (state == HUNT) ? (ap_int<4>)LF_HUNT : (ap_int<4>)LF_FRAME;
-        ap_int<4> lf_n = lf + ((cnt < (OSR >> 1)) ? 1 : -1);
-        if (lf_n >= lim)       { nxt = cnt;     lf_n = 0; }   // ahead -> retard
-        else if (lf_n <= -lim) { nxt = cnt + 2; lf_n = 0; }   // behind -> advance
-        lf = lf_n;
+        if (state == HUNT && (match || match_inv)) { // frame + phase locked
+            invert      = match ? 0 : 1;
+            state       = RX_LEN;
+            hb_parity   = 0;
+            rx_bits     = 0;
+            rx_bit_cnt  = 0;
+            len_idx     = 0;
+            frame_len   = 0;
+            armed       = false;
+            pre_run     = 0;
+        }
     }
-    bool boundary = false;
-    if (nxt >= OSR) { nxt -= OSR; boundary = true; }
-    cnt = nxt;
-
-    ap_uint<1> hb_val = 0;
-    if (boundary) {
-        hb_val = (acc_now > (OSR >> 1)) ? 1 : 0;  // majority HIGH over the half-bit
-        acc = 0;
-    } else {
-        acc = acc_now;
+    // (+1) Hamming distance of the registered shift register
+    if (ham_req) {
+        ham_req = false;
+        ap_uint<32> diff = hb_shift ^ sync_pat;
+        ap_uint<6> ham = 0;
+        for (int i = 0; i < 32; i++) {
+#pragma HLS UNROLL
+            ham += diff[i];
+        }
+        ham_r     = ham;
+        ham_valid = true;
     }
 
-    // -------- 3/4. framing + deframe (runs once per half-bit) --------
-    if (boundary) {
+    if (s2_boundary) {
+        ap_uint<1> hb_val = s2_hb;
         if (state == HUNT) {
             hb_shift = (hb_shift << 1) | (ap_uint<32>)hb_val;
 
@@ -161,32 +154,7 @@ void manchester_demod_0(hls::stream<sample_stream_t>& S_AXIS,
             last_hb = hb_val;
             if (pre_run >= PRE_ARM) armed = true;
 
-            // correlate against the sync signature
-            if (armed) {
-                ap_uint<32> diff = hb_shift ^ sync_pat;
-                ap_uint<6> ham = 0;
-                for (int i = 0; i < 32; i++) {
-#pragma HLS UNROLL
-                    ham += diff[i];
-                }
-                bool match     = (ham <= SYNC_TOL);
-#if LINE_MODE == LINE_MODE_BASEBAND
-                bool match_inv = (ham >= 32 - SYNC_TOL);   // inverted cable
-#else
-                bool match_inv = false;                     // envelope has no polarity
-#endif
-                if (match || match_inv) {        // frame + phase locked
-                    invert      = match ? 0 : 1;
-                    state       = RX_LEN;
-                    hb_parity   = 0;
-                    rx_bits     = 0;
-                    rx_bit_cnt  = 0;
-                    len_idx     = 0;
-                    frame_len   = 0;
-                    armed       = false;
-                    pre_run     = 0;
-                }
-            }
+            if (armed) ham_req = true;          // check sync on the next clocks
         } else {
             // RX_LEN or RX_PAYLOAD: pair half-bits into Manchester bits
             ap_uint<1> hb = hb_val ^ invert;
@@ -238,4 +206,74 @@ void manchester_demod_0(hls::stream<sample_stream_t>& S_AXIS,
             }
         }
     }
+    bool hunting_now = (state == HUNT);         // -> stage 2 (next clock)
+
+    // -------- stage 2: half-bit DPLL (bang-bang) + majority vote --------
+    // Works on the level sliced one clock earlier (s1_level).
+    ap_uint<1> level = s1_level;
+    ap_uint<1> edge  = (level != prev_level) ? 1 : 0;
+    prev_level = level;
+    ap_uint<6> acc_now = acc + level;
+    // Each edge votes: counter ahead (edge seen early in our half-bit) or
+    // behind (edge late in our half-bit, i.e. it belongs to the next one).
+    // The vote is integrated and the counter moves one sample only when
+    // enough edges agree, so isolated noise edges do not jerk the timing.
+    ap_uint<7> nxt = cnt + 1;                     // default advance
+    if (edge && cnt != 0) {
+        ap_int<4> lim = s3_hunting ? (ap_int<4>)LF_HUNT : (ap_int<4>)LF_FRAME;
+        ap_int<4> lf_n = lf + ((cnt < (OSR >> 1)) ? 1 : -1);
+        if (lf_n >= lim)       { nxt = cnt;     lf_n = 0; }   // ahead -> retard
+        else if (lf_n <= -lim) { nxt = cnt + 2; lf_n = 0; }   // behind -> advance
+        lf = lf_n;
+    }
+    bool boundary = false;
+    if (nxt >= OSR) { nxt -= OSR; boundary = true; }
+    cnt = nxt;
+
+    ap_uint<1> hb_val = 0;
+    s2_boundary = boundary;                       // -> stage 3 (next clock)
+    if (boundary) {
+        hb_val = (acc_now > (OSR >> 1)) ? 1 : 0;  // majority HIGH over the half-bit
+        acc = 0;
+    } else {
+        acc = acc_now;
+    }
+    s2_hb = hb_val;
+    s3_hunting = hunting_now;   // update only after stage 2 has read the old value
+
+    // -------- read one ADC sample --------
+    sample_stream_t in = S_AXIS.read();
+    ap_int<16> sample = in.data;
+
+    // -------- stage 1: detect + slice --------
+#if LINE_MODE == LINE_MODE_OOK
+    // Fs/4 carrier: consecutive samples are ~90 degrees apart, so
+    // max(|x[n]|,|x[n-1]|) + min/2 approximates the envelope (within ~12%)
+    // whatever the carrier phase.
+    ap_uint<16> a0 = (sample < 0) ? (ap_uint<16>)(-sample) : (ap_uint<16>)sample;
+    ap_uint<16> a1 = (x_prev < 0) ? (ap_uint<16>)(-x_prev) : (ap_uint<16>)x_prev;
+    x_prev = sample;
+    ap_uint<16> mx = (a0 > a1) ? a0 : a1;
+    ap_uint<16> mn = (a0 > a1) ? a1 : a0;
+    ap_uint<17> env_raw = (ap_uint<17>)mx + (ap_uint<17>)(mn >> 1);
+    // 4-sample boxcar (a quarter half-bit): ~6 dB less noise on the decision
+    ap_uint<19> env_sum = (ap_uint<19>)env_raw + env_d1 + env_d2 + env_d3;
+    env_d3 = env_d2; env_d2 = env_d1; env_d1 = env_raw;
+    ap_uint<17> env = env_sum >> 2;
+
+    // Decay by peak/2^PEAK_SHIFT but at least 1 count, otherwise the decay
+    // stalls at 2^PEAK_SHIFT-1 and a past strong burst keeps the threshold
+    // (~511) above any weaker signal forever.
+    ap_uint<17> dec = peak >> PEAK_SHIFT;
+    if (dec == 0 && peak != 0) dec = 1;
+    if (env > peak) peak = env;
+    else            peak = peak - dec;
+    ap_uint<17> thr = peak >> 1;
+    if (thr < SQUELCH) thr = SQUELCH;
+    ap_uint<1> slice = (env > thr) ? 1 : 0;
+#else
+    dc = dc + ((sample - dc) >> DC_SHIFT);       // slow DC track (~0 when AC-coupled)
+    ap_uint<1> slice = (sample > dc) ? 1 : 0;
+#endif
+    s1_level = slice;                             // -> stage 2 (next clock)
 }
