@@ -75,7 +75,8 @@ try:
 
     plat = client.create_platform_component(
         name="platform", hw_design=os.path.normpath(XSA), os="standalone",
-        cpu="psu_cortexa53_0", domain_name=DOMAIN, generate_dtb=False)
+        cpu="psu_cortexa53_0", domain_name=DOMAIN, generate_dtb=False,
+        is_pmufw_req=True)   # also build PMU firmware (for BOOT.BIN, sw/make_boot.py)
     dom = plat.get_domain(name=DOMAIN)
     BSP_YAML = os.path.join(SW, "platform", "psu_cortexa53_0", DOMAIN, "bsp",
                             "bsp.yaml")

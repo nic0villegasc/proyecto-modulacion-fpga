@@ -217,6 +217,24 @@
           "PSU_MIO_12_POLARITY": {
             "value": "Default"
           },
+          "PSU_MIO_17_POLARITY": {
+            "value": "Default"
+          },
+          "PSU_MIO_18_POLARITY": {
+            "value": "Default"
+          },
+          "PSU_MIO_19_POLARITY": {
+            "value": "Default"
+          },
+          "PSU_MIO_20_POLARITY": {
+            "value": "Default"
+          },
+          "PSU_MIO_23_INPUT_TYPE": {
+            "value": "cmos"
+          },
+          "PSU_MIO_23_POLARITY": {
+            "value": "Default"
+          },
           "PSU_MIO_26_POLARITY": {
             "value": "Default"
           },
@@ -405,15 +423,16 @@
           },
           "PSU_MIO_TREE_PERIPHERALS": {
             "value": [
-              "SPI 0#SPI 0#SPI 0#SPI 0#SPI 0#SPI 0#GPIO0 MIO#GPIO0 MIO#GPIO0 MIO#GPIO0 MIO#GPIO0 MIO#GPIO0 MIO#GPIO0 MIO#SD 0#SD 0#SD 0#SD 0#SD 0#SD 0#SD 0#SD 0#SD 0#SD 0#SD 0#SD 0#SD 0#GPIO1 MIO#GPIO1 MIO#GPIO1",
-              "MIO#GPIO1 MIO#GPIO1 MIO#GPIO1 MIO#UART 1#UART 1#GPIO1 MIO#GPIO1 MIO#GPIO1 MIO#GPIO1 MIO#Gem 1#Gem 1#Gem 1#Gem 1#Gem 1#Gem 1#Gem 1#Gem 1#Gem 1#Gem 1#Gem 1#Gem 1#MDIO 1#MDIO 1##########################"
+              "SPI 0#SPI 0#SPI 0#SPI 0#SPI 0#SPI 0#GPIO0 MIO#GPIO0 MIO#GPIO0 MIO#GPIO0 MIO#GPIO0 MIO#GPIO0 MIO#GPIO0 MIO#SD 0#SD 0#SD 0#SD 0#GPIO0 MIO#GPIO0 MIO#GPIO0 MIO#GPIO0 MIO#SD 0#SD 0#GPIO0 MIO#SD 0#SD",
+              "0#GPIO1 MIO#GPIO1 MIO#GPIO1 MIO#GPIO1 MIO#GPIO1 MIO#GPIO1 MIO#UART 1#UART 1#GPIO1 MIO#GPIO1 MIO#GPIO1 MIO#GPIO1 MIO#Gem 1#Gem 1#Gem 1#Gem 1#Gem 1#Gem 1#Gem 1#Gem 1#Gem 1#Gem 1#Gem 1#Gem 1#MDIO 1#MDIO",
+              "1##########################"
             ]
           },
           "PSU_MIO_TREE_SIGNALS": {
-            "value": "sclk_out#n_ss_out[2]#n_ss_out[1]#n_ss_out[0]#miso#mosi#gpio0[6]#gpio0[7]#gpio0[8]#gpio0[9]#gpio0[10]#gpio0[11]#gpio0[12]#sdio0_data_out[0]#sdio0_data_out[1]#sdio0_data_out[2]#sdio0_data_out[3]#sdio0_data_out[4]#sdio0_data_out[5]#sdio0_data_out[6]#sdio0_data_out[7]#sdio0_cmd_out#sdio0_clk_out#sdio0_bus_pow#sdio0_cd_n#sdio0_wp#gpio1[26]#gpio1[27]#gpio1[28]#gpio1[29]#gpio1[30]#gpio1[31]#txd#rxd#gpio1[34]#gpio1[35]#gpio1[36]#gpio1[37]#rgmii_tx_clk#rgmii_txd[0]#rgmii_txd[1]#rgmii_txd[2]#rgmii_txd[3]#rgmii_tx_ctl#rgmii_rx_clk#rgmii_rxd[0]#rgmii_rxd[1]#rgmii_rxd[2]#rgmii_rxd[3]#rgmii_rx_ctl#gem1_mdc#gem1_mdio_out##########################"
+            "value": "sclk_out#n_ss_out[2]#n_ss_out[1]#n_ss_out[0]#miso#mosi#gpio0[6]#gpio0[7]#gpio0[8]#gpio0[9]#gpio0[10]#gpio0[11]#gpio0[12]#sdio0_data_out[0]#sdio0_data_out[1]#sdio0_data_out[2]#sdio0_data_out[3]#gpio0[17]#gpio0[18]#gpio0[19]#gpio0[20]#sdio0_cmd_out#sdio0_clk_out#gpio0[23]#sdio0_cd_n#sdio0_wp#gpio1[26]#gpio1[27]#gpio1[28]#gpio1[29]#gpio1[30]#gpio1[31]#txd#rxd#gpio1[34]#gpio1[35]#gpio1[36]#gpio1[37]#rgmii_tx_clk#rgmii_txd[0]#rgmii_txd[1]#rgmii_txd[2]#rgmii_txd[3]#rgmii_tx_ctl#rgmii_rx_clk#rgmii_rxd[0]#rgmii_rxd[1]#rgmii_rxd[2]#rgmii_rxd[3]#rgmii_rx_ctl#gem1_mdc#gem1_mdio_out##########################"
           },
           "PSU_SD0_INTERNAL_BUS_WIDTH": {
-            "value": "8"
+            "value": "4"
           },
           "PSU_USB3__DUAL_CLOCK_ENABLE": {
             "value": "0"
@@ -955,18 +974,6 @@
           "PSU__SD0_ROUTE_THROUGH_FPD": {
             "value": "0"
           },
-          "PSU__SD0__CLK_100_SDR_OTAP_DLY": {
-            "value": "0x3"
-          },
-          "PSU__SD0__CLK_200_SDR_OTAP_DLY": {
-            "value": "0x3"
-          },
-          "PSU__SD0__CLK_50_DDR_ITAP_DLY": {
-            "value": "0x3D"
-          },
-          "PSU__SD0__CLK_50_DDR_OTAP_DLY": {
-            "value": "0x4"
-          },
           "PSU__SD0__CLK_50_SDR_ITAP_DLY": {
             "value": "0x15"
           },
@@ -974,7 +981,7 @@
             "value": "0x5"
           },
           "PSU__SD0__DATA_TRANSFER_MODE": {
-            "value": "8Bit"
+            "value": "4Bit"
           },
           "PSU__SD0__GRP_CD__ENABLE": {
             "value": "1"
@@ -983,10 +990,7 @@
             "value": "MIO 24"
           },
           "PSU__SD0__GRP_POW__ENABLE": {
-            "value": "1"
-          },
-          "PSU__SD0__GRP_POW__IO": {
-            "value": "MIO 23"
+            "value": "0"
           },
           "PSU__SD0__GRP_WP__ENABLE": {
             "value": "1"
@@ -998,10 +1002,10 @@
             "value": "1"
           },
           "PSU__SD0__PERIPHERAL__IO": {
-            "value": "MIO 13 .. 22"
+            "value": "MIO 13 .. 16 21 22"
           },
           "PSU__SD0__SLOT_TYPE": {
-            "value": "SD 3.0"
+            "value": "SD 2.0"
           },
           "PSU__SD1__PERIPHERAL__ENABLE": {
             "value": "0"
@@ -2320,7 +2324,7 @@
       },
       "manchester_mod_0_0": {
         "vlnv": "xilinx.com:hls:manchester_mod_0:1.0",
-        "ip_revision": "2114701098",
+        "ip_revision": "2114908403",
         "xci_name": "design_1_manchester_mod_0_0_0",
         "xci_path": "ip\\design_1_manchester_mod_0_0_0\\design_1_manchester_mod_0_0_0.xci",
         "inst_hier_path": "manchester_mod_0_0",
@@ -2328,7 +2332,7 @@
       },
       "manchester_demod_0_0": {
         "vlnv": "xilinx.com:hls:manchester_demod_0:1.0",
-        "ip_revision": "2114701320",
+        "ip_revision": "2114908403",
         "xci_name": "design_1_manchester_demod_0_0_0",
         "xci_path": "ip\\design_1_manchester_demod_0_0_0\\design_1_manchester_demod_0_0_0.xci",
         "inst_hier_path": "manchester_demod_0_0",
@@ -2574,8 +2578,8 @@
           "rst_usp_rf_data_converter_0_153M/peripheral_aresetn",
           "axis_clock_converter_0/m_axis_aresetn",
           "axis_clock_converter_1/s_axis_aresetn",
-          "manchester_mod_0_0/ap_rst_n",
-          "manchester_demod_0_0/ap_rst_n"
+          "manchester_demod_0_0/ap_rst_n",
+          "manchester_mod_0_0/ap_rst_n"
         ]
       },
       "usp_rf_data_converter_0_clk_dac0": {
@@ -2584,10 +2588,10 @@
           "usp_rf_data_converter_0/m2_axis_aclk",
           "usp_rf_data_converter_0/s0_axis_aclk",
           "rst_usp_rf_data_converter_0_153M/slowest_sync_clk",
-          "manchester_mod_0_0/ap_clk",
-          "manchester_demod_0_0/ap_clk",
           "axis_clock_converter_0/m_axis_aclk",
-          "axis_clock_converter_1/s_axis_aclk"
+          "axis_clock_converter_1/s_axis_aclk",
+          "manchester_demod_0_0/ap_clk",
+          "manchester_mod_0_0/ap_clk"
         ]
       },
       "usp_rf_data_converter_0_irq": {

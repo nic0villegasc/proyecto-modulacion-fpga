@@ -25,6 +25,12 @@ Examples
 
   # size sweep
   python link_test.py --tx 192.168.1.10 --rx 192.168.1.11 --sizes 13,16,64,256,1024,1456
+
+  # sender and receiver on different PCs (board A on PC A, board B on PC B):
+  #   on PC B first:  python link_test.py --recv-only --rx 192.168.1.11 --count 500
+  #   then on PC A:   python link_test.py --send-only --tx 192.168.1.10 --count 500
+  # (use the same --count/--sizes/--direction on both; sw/test/two_site.py
+  #  drives this from one machine)
 """
 import argparse
 import random
@@ -75,12 +81,19 @@ class Result:
         print(f"   sent {n_sent}  received {n_got}  lost {lost} "
               f"({100.0 * lost / max(n_sent, 1):.2f}%)  unparseable {self.bad}  dup {self.dup}")
         print(f"   frames with byte errors {err_frames}, byte errors {err_bytes}/{bytes_ok}")
-        if lat:
+        if lat and lat[-1] > 0:
             print(f"   latency ms: min {lat[0]:.2f}  median {lat[len(lat)//2]:.2f}  max {lat[-1]:.2f}")
         if elapsed > 0:
             print(f"   goodput {bytes_ok * 8 / elapsed / 1e6:.3f} Mbit/s over {elapsed:.1f} s "
                   f"(line rate {BIT_RATE/1e6:.1f} Mbit/s)")
         return lost == 0 and err_frames == 0 and self.bad == 0
+
+
+def udp_socket():
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    if hasattr(socket, "SIO_UDP_CONNRESET"):       # Windows: no WinError 10054 on recvfrom
+        s.ioctl(socket.SIO_UDP_CONNRESET, False)
+    return s
 
 
 def receiver(sock, results_by_src, stop):
@@ -89,6 +102,10 @@ def receiver(sock, results_by_src, stop):
         try:
             data, (src, _) = sock.recvfrom(4096)
         except socket.timeout:
+            continue
+        except ConnectionResetError:
+            # Windows: an ICMP "port unreachable" for an earlier sendto (e.g. the
+            # register datagram before the board is up) surfaces here; ignore.
             continue
         t = time.time()
         res = results_by_src.get(src)
@@ -110,14 +127,14 @@ def receiver(sock, results_by_src, stop):
         res.got[seq] = (t, errs)
 
 
-def sender(tx_ip, direction, sizes, count, margin, res, gap_extra):
+def sender(tx_ip, direction, sizes, count, margin, res, gap_extra, port=BOARD_PORT):
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     seq = 0
     for i in range(count):
         size = sizes[i % len(sizes)]
         pkt = payload_for(direction, seq, size)
         res.sent[seq] = (size, time.time())
-        s.sendto(pkt, (tx_ip, BOARD_PORT))
+        s.sendto(pkt, (tx_ip, port))
         seq += 1
         # Pace to the radio link: the modulator holds one frame at a time and
         # the DMA backs up (and the bridge drops) if we send faster.
@@ -127,15 +144,25 @@ def sender(tx_ip, direction, sizes, count, margin, res, gap_extra):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--tx", required=True, help="IP of the board whose DAC transmits")
-    ap.add_argument("--rx", required=True, help="IP of the board whose ADC receives")
+    ap.add_argument("--tx", help="IP of the board whose DAC transmits")
+    ap.add_argument("--rx", help="IP of the board whose ADC receives")
     ap.add_argument("--both", action="store_true", help="also run rx->tx at the same time")
     ap.add_argument("--count", type=int, default=500, help="packets per direction")
     ap.add_argument("--sizes", default="random", help="comma list, or 'random' (13..1456)")
     ap.add_argument("--margin", type=float, default=1.5, help="pacing = airtime * margin")
     ap.add_argument("--gap-ms", type=float, default=0.2, help="extra gap per packet (ms)")
     ap.add_argument("--bind", default="0.0.0.0", help="local address to listen on")
+    ap.add_argument("--send-only", action="store_true", help="only send to --tx (receiver runs elsewhere)")
+    ap.add_argument("--recv-only", action="store_true", help="only receive from --rx (sender runs elsewhere)")
+    ap.add_argument("--direction", type=int, default=0, help="stream id, must match on both ends")
+    ap.add_argument("--timeout", type=float, default=0, help="--recv-only: give up after this many s (0: auto)")
+    ap.add_argument("--tx-port", type=int, default=BOARD_PORT, help=argparse.SUPPRESS)
+    ap.add_argument("--pc-port", type=int, default=PC_PORT, help=argparse.SUPPRESS)
+    ap.add_argument("--register-port", type=int, default=REGISTER_PORT, help=argparse.SUPPRESS)
     args = ap.parse_args()
+    if args.send_only and not args.tx or args.recv_only and not args.rx \
+            or not (args.send_only or args.recv_only) and not (args.tx and args.rx):
+        ap.error("need --tx and --rx (or --tx with --send-only, --rx with --recv-only)")
 
     if args.sizes == "random":
         rng = random.Random(1)
@@ -143,9 +170,53 @@ def main():
     else:
         sizes = [max(HDR.size, min(MAX_PAYLOAD, int(x))) for x in args.sizes.split(",")]
 
-    rs = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    if args.send_only:
+        res = Result(f"sent to {args.tx} (stream {args.direction})")
+        t0 = time.time()
+        sender(args.tx, args.direction, sizes, args.count, args.margin, res,
+               args.gap_ms / 1e3, args.tx_port)
+        n_bytes = sum(v[0] for v in res.sent.values())
+        print(f"SENT {len(res.sent)} packets, {n_bytes} bytes in {time.time() - t0:.1f} s")
+        return
+
+    rs = udp_socket()
     rs.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 4 << 20)
-    rs.bind((args.bind, PC_PORT))
+    rs.bind((args.bind, args.pc_port))
+
+    if args.recv_only:
+        # The sender's timestamps are on the other PC: latency is not measured.
+        res = Result(f"{args.rx} ADC -> this PC (stream {args.direction})")
+        for seq in range(args.count):
+            res.sent[seq] = (sizes[seq % len(sizes)], 0.0)
+        for _ in range(3):
+            rs.sendto(b"register", (args.rx, args.register_port))
+        stop = threading.Event()
+        rt = threading.Thread(target=receiver, args=(rs, {args.rx: res}, stop), daemon=True)
+        rt.start()
+        expected = sum(airtime(sizes[i % len(sizes)]) * args.margin for i in range(args.count))
+        limit = args.timeout or expected * 3 + 30
+        print(f"LISTENING on {args.bind}:{args.pc_port} for {args.count} packets from {args.rx} "
+              f"(up to {limit:.0f} s)", flush=True)
+        t0 = time.time()
+        first = last_n = None
+        last_change = t0
+        while time.time() - t0 < limit:
+            time.sleep(0.2)
+            n = len(res.got)
+            if n and first is None:
+                first = time.time()
+            if n != last_n:
+                last_n, last_change = n, time.time()
+            if n >= args.count or (first and time.time() - last_change > 5):
+                break
+        stop.set()
+        rt.join()
+        elapsed = (last_change - first) if first else 0
+        for s in res.got:
+            res.got[s] = (res.sent[s][1], res.got[s][1])   # no cross-PC latency
+        ok = res.report(elapsed)
+        print("\nRESULT:", "PASS" if ok else "FAIL")
+        sys.exit(0 if ok else 1)
 
     runs = [(args.tx, args.rx, 0)]
     if args.both and args.tx != args.rx:
@@ -157,7 +228,7 @@ def main():
     # Tell each receiving board to deliver to this PC (its 9001 port).
     for _tx, rx, _d in runs:
         for _ in range(3):
-            rs.sendto(b"register", (rx, REGISTER_PORT))
+            rs.sendto(b"register", (rx, args.register_port))
     time.sleep(0.1)
 
     stop = threading.Event()
@@ -167,7 +238,7 @@ def main():
     t0 = time.time()
     threads = [threading.Thread(target=sender,
                                 args=(tx, d, sizes, args.count, args.margin,
-                                      results_by_src[rx], args.gap_ms / 1e3))
+                                      results_by_src[rx], args.gap_ms / 1e3, args.tx_port))
                for tx, rx, d in runs]
     for t in threads:
         t.start()
