@@ -35,6 +35,47 @@ signal. A bare photodiode on 50 ohm gives roughly 10-20 mV of subcarrier for
 60 MHz is ~0.1 uA, so on a table the SNR is high (well above 30 dB);
 turbulence only matters outdoors or over long paths.
 
+## Cheap kit (Chile, prices checked 2026-12-09)
+For full duplex (two laser paths) plus spares:
+
+| Part | Where | Price (CLP) |
+|---|---|---|
+| 3 x laser module KY-008 (650 nm, 5 mW) | Afel | 3 x 1.500 |
+| Kit of 300 ceramic capacitors (for the 100 nF) | Afel | 3.500 |
+| 10 x SMA female PCB connector (vertical) | MCI Electronics | 5.990 |
+| 20 x photodiode Vishay **BPV10** (RS 815-1241; *not* BPV10NF, its IR filter blocks red) | RS Components Chile | 12.980 + IVA |
+| optional backup: 5 x BPW34 (RS 247-240, large area, slower) | RS Components Chile | 5.875 + IVA |
+| 9 V batteries + clips, 1 k resistors, perfboard | any | ~3.000 |
+
+About CLP 35.000 in parts plus RS delivery (9-11 days, or pick up at their
+warehouse; RS gives delivery charges on request). Neither MCI nor Afel sells
+a photodiode fast enough: their photo sensors (phototransistors, LDRs, the
+Arduino laser receiver) are far too slow for 38.4 MHz.
+
+## Circuits (keep every lead under ~1 cm, ground plane if possible)
+Transmitter: the KY-008 keeps its own 5 V supply and resistor (DC bias); the
+DAC signal goes in through a capacitor, because the board's output balun is a
+DC short and would otherwise kill the bias.
+```
+board DAC SMA center --||-- laser anode (the diode pin after the module resistor)
+                    100 nF
+board DAC SMA shield ------ module GND          module + / S pin: 5 V
+```
+Receiver: reverse-biased photodiode, DC returned through 1 k, signal through
+a capacitor into the ADC (50 ohm).
+```
++9 V --[1 k]--+-- BPV10 cathode               BPV10 anode --+--||-- board ADC SMA center
+              |                                             |  100 nF
+            100 nF                                        [1 k]
+              |                                             |
+             GND                                           GND --- ADC SMA shield
+```
+Expected level: ~1 mW of red light on the BPV10 gives a subcarrier of a few
+hundred to ~1000 ADC counts, above the demodulator's 200-count squelch. If
+the UART shows `rx` stuck at 0, first improve alignment and focus (a small
+lens in front of the photodiode), then raise the DAC level; an RF amplifier
+module (e.g. SPF5189Z) is the last resort.
+
 ## Steps
 1. Pass the cable test first (TWO_BOARD_TEST.md).
 2. Laser A->B, cable B->A: `two_site.py link --only "A->B"`, then the rest.
