@@ -38,6 +38,7 @@
 #include <mutex>
 #include <string>
 #include <thread>
+#include <csignal>
 #include <vector>
 
 #ifdef _WIN32
@@ -65,6 +66,8 @@ typedef int socklen_t;
 #include "manchester_hls.h"
 #include "channel_model.h"
 #include "../app_component/src/link_frame.h"
+// Research control panel: the firmware's own control core (plain C, also valid C++)
+#include "../app_component/src/control.c"
 
 // Two independent modem instances (A->B and B->A).
 namespace ab {
@@ -93,6 +96,13 @@ struct Board {
     bool        dest_known = false; //  192.168.1.(125 + id) until a PC talks)
     // counters (same names as bridge_counters_t)
     std::atomic<uint32_t> tx_frames{0}, tx_dropped{0}, rx_frames{0}, rx_dropped{0}, rx_crc_errors{0};
+    // modem registers (AXI-Lite in hardware): this board's modulator and demodulator
+    ModCtrl   mod_regs;
+    DemodCtrl demod_regs;
+    // control panel (firmware control.c), driven by this board's control thread
+    ctl_t ctl;
+    std::vector<ctl_log_entry_t> log_store = std::vector<ctl_log_entry_t>(CTL_LOG_LEN);
+    int ctl_sock = -1, http_sock = -1;
 
     void learn(const sockaddr_in &from) {
         std::lock_guard<std::mutex> l(mu);
@@ -179,8 +189,10 @@ struct Direction {
     const char *name;
     Board *tx, *rx;
     Channel ch;
-    void (*mod)(hls::stream<byte_stream_t> &, hls::stream<sample_stream_t> &);
-    void (*demod)(hls::stream<sample_stream_t> &, hls::stream<byte_stream_t> &);
+    mod_fn_t mod;
+    demod_fn_t demod;
+    ModCtrl   *mctl;           // TX board's modulator registers
+    DemodCtrl *dctl;           // RX board's demodulator registers
     hls::stream<byte_stream_t>   s_in, s_out;
     hls::stream<sample_stream_t> s_dac, s_adc;
     SampleRing ring;
@@ -189,9 +201,9 @@ struct Direction {
     std::atomic<uint32_t> frames_out{0};
 
     Direction(const char *n, Board *t, Board *r, const ChannelCfg &cfg, uint32_t seed,
-              void (*m)(hls::stream<byte_stream_t> &, hls::stream<sample_stream_t> &),
-              void (*d)(hls::stream<sample_stream_t> &, hls::stream<byte_stream_t> &))
-        : name(n), tx(t), rx(r), ch(cfg, seed), mod(m), demod(d) {}
+              mod_fn_t m, demod_fn_t d)
+        : name(n), tx(t), rx(r), ch(cfg, seed), mod(m), demod(d),
+          mctl(&t->mod_regs), dctl(&r->demod_regs) {}
 
     static void fast_thread() {
 #ifdef __APPLE__
@@ -217,7 +229,9 @@ struct Direction {
                 uint64_t air = (uint64_t)(PREAMBLE_LEN + SYNC_LEN + LEN_BYTES + frame.size()) * 8 * 2 * OSR;
                 busy_until = (busy_until > t ? busy_until : t) + air + tail;
             }
-            if (t >= busy_until && s_in.empty()) {     // nothing on air: skip idle time
+            // nothing on air: skip idle time (not during a bit-error test, where
+            // the modulator itself starts frames after test_gap idle clocks)
+            if (t >= busy_until && s_in.empty() && !mctl->test_mode) {
                 auto w0 = std::chrono::steady_clock::now();
                 std::this_thread::sleep_for(std::chrono::microseconds(200));
                 if (g_dilation > 0)
@@ -227,7 +241,7 @@ struct Direction {
             }
             auto b0 = std::chrono::steady_clock::now();
             for (int k = 0; k < 4096; k++) {           // one TX clock per iteration
-                mod(s_in, s_dac);
+                mod_step(mod, *mctl, s_in, s_dac);
                 int16_t x = (int16_t)s_dac.read().data;
                 for (int16_t y : ch.push(x)) {
                     while (!ring.push(y)) {            // RX side behind: wait
@@ -257,7 +271,7 @@ struct Direction {
                 sample_stream_t s;
                 s.data = ring.buf[t & (SampleRing::N - 1)]; s.keep = -1; s.strb = -1; s.last = 0;
                 s_adc.write(s);
-                demod(s_adc, s_out);
+                demod_step(demod, *dctl, s_adc, s_out);
                 while (!s_out.empty()) {
                     byte_stream_t o = s_out.read();
                     cur.push_back((uint8_t)o.data);
@@ -300,10 +314,120 @@ static ChannelCfg channel_by_name(const std::string &n, double snr_override, boo
     return c;
 }
 
+// ------------------------------------------------- control panel backend
+static void reg_write(void *u, int reg, uint32_t v) {
+    Board *b = (Board *)u; ModCtrl &m = b->mod_regs; DemodCtrl &d = b->demod_regs;
+    switch (reg) {
+        case R_MOD_OSR: m.osr = v; break;            case R_MOD_TX_AMP: m.tx_amp = v; break;
+        case R_MOD_WHITEN: m.whiten = v; break;      case R_MOD_TEST_MODE: m.test_mode = v; break;
+        case R_MOD_TEST_LEN: m.test_len = v; break;  case R_MOD_TEST_GAP: m.test_gap = v; break;
+        case R_DEM_OSR: d.osr = v; break;            case R_DEM_SQUELCH: d.squelch = v; break;
+        case R_DEM_PEAK_SHIFT: d.peak_shift = v; break; case R_DEM_LF_HUNT: d.lf_hunt = v; break;
+        case R_DEM_LF_FRAME: d.lf_frame = v; break;  case R_DEM_MID_RUN: d.mid_run = v; break;
+        case R_DEM_SYNC_TOL: d.sync_tol = v; break;  case R_DEM_WHITEN: d.whiten = v; break;
+        case R_DEM_TEST_MODE: d.test_mode = v; break; case R_DEM_ENV_SHIFT: d.env_shift = v; break;
+        default: break;                               // counters are read-only
+    }
+}
+static uint32_t reg_read(void *u, int reg) {
+    Board *b = (Board *)u; ModCtrl &m = b->mod_regs; DemodCtrl &d = b->demod_regs;
+    switch (reg) {
+        case R_MOD_TX_FRAMES: return (uint32_t)m.tx_frames;
+        case R_DEM_SYNC_HITS: return (uint32_t)d.sync_hits;   case R_DEM_FRAMES_OUT: return (uint32_t)d.frames_out;
+        case R_DEM_HDR_REJECTS: return (uint32_t)d.hdr_rejects; case R_DEM_VIOL_COUNT: return (uint32_t)d.viol_count;
+        case R_DEM_TEST_FRAMES: return (uint32_t)d.test_frames; case R_DEM_TEST_LOST: return (uint32_t)d.test_lost;
+        case R_DEM_TEST_BITS: return (uint32_t)d.test_bits;   case R_DEM_TEST_ERRS: return (uint32_t)d.test_errs;
+        case R_DEM_ENV_ON_SUM: return (uint32_t)d.env_on_sum; case R_DEM_ENV_ON_CNT: return (uint32_t)d.env_on_cnt;
+        case R_DEM_ENV_PEAK: return (uint32_t)d.env_peak;
+        default: return 0;
+    }
+}
+static uint64_t now_us(void *) {
+    return (uint64_t)std::chrono::duration_cast<std::chrono::microseconds>(
+        std::chrono::steady_clock::now().time_since_epoch()).count();
+}
+static void bridge_counters(void *u, uint32_t out[5]) {
+    Board *b = (Board *)u;
+    out[0] = b->tx_frames; out[1] = b->tx_dropped; out[2] = b->rx_frames;
+    out[3] = b->rx_dropped; out[4] = b->rx_crc_errors;
+}
+
+static int tcp_listen(const char *ip, uint16_t port) {
+    int s = (int)socket(AF_INET, SOCK_STREAM, 0);
+    int one = 1;
+    setsockopt(s, SOL_SOCKET, SO_REUSEADDR, (const char *)&one, sizeof one);
+    sockaddr_in a{}; a.sin_family = AF_INET; a.sin_port = htons(port);
+    inet_pton(AF_INET, ip, &a.sin_addr);
+    if (bind(s, (sockaddr *)&a, sizeof a) < 0 || listen(s, 8) < 0) {
+        fprintf(stderr, "cannot listen on %s:%u\n", ip, port); exit(1);
+    }
+    return s;
+}
+
+static void send_all(int s, const char *p, size_t n) {
+    while (n) { int k = (int)send(s, p, (int)n, 0); if (k <= 0) return; p += k; n -= (size_t)k; }
+}
+
+// One HTTP/1.0 request: same routes as the firmware (control.c ctl_http).
+static void http_serve(Board *b, int cs) {
+    std::string req; char tmp[2048];
+    while (req.find("\r\n\r\n") == std::string::npos && req.size() < 8192) {
+        int k = (int)recv(cs, tmp, sizeof tmp, 0); if (k <= 0) break; req.append(tmp, (size_t)k);
+    }
+    char method[8] = {0}, path[512] = {0};
+    sscanf(req.c_str(), "%7s %511s", method, path);
+    std::vector<char> body(65536);
+    ctl_out_t o{body.data(), 0, body.size()};
+    const char *ctype = "text/plain"; int stream = 0;
+    int code = strcmp(method, "GET") ? 405 : ctl_http(&b->ctl, path, &o, &ctype, &stream);
+    char hdr[256];
+    if (stream) {
+        snprintf(hdr, sizeof hdr, "HTTP/1.0 200 OK\r\nContent-Type: %s\r\nContent-Disposition: attachment; filename=\"rx_power_board%d.csv\"\r\nConnection: close\r\n\r\n", ctype, b->ctl.be.board_id);
+        send_all(cs, hdr, strlen(hdr));
+        uint32_t pos = 0; size_t n;
+        while ((n = ctl_log_csv_chunk(&b->ctl, &pos, body.data(), body.size())) > 0) send_all(cs, body.data(), n);
+    } else {
+        snprintf(hdr, sizeof hdr, "HTTP/1.0 %d %s\r\nContent-Type: %s\r\nContent-Length: %zu\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n",
+                 code, code == 200 ? "OK" : code == 404 ? "Not Found" : "Bad Request", ctype, o.len);
+        send_all(cs, hdr, strlen(hdr)); send_all(cs, o.buf, o.len);
+    }
+    CLOSESOCK(cs);
+}
+
+// Control thread of one board: UDP commands (port+3), HTTP, power-log sampling.
+static void control_thread(Board *b) {
+    std::vector<char> buf(2048), out(65536);
+    while (!g_stop) {
+        fd_set rd; FD_ZERO(&rd);
+        int mx = b->ctl_sock;
+        FD_SET(b->ctl_sock, &rd);
+        if (b->http_sock >= 0) { FD_SET(b->http_sock, &rd); if (b->http_sock > mx) mx = b->http_sock; }
+        timeval tv{0, 500};                       // 0.5 ms: power log up to ~1-2 kHz
+        int r = select(mx + 1, &rd, nullptr, nullptr, &tv);
+        ctl_poll(&b->ctl);
+        if (r <= 0) continue;
+        if (FD_ISSET(b->ctl_sock, &rd)) {
+            sockaddr_in from{}; socklen_t fl = sizeof from;
+            int n = (int)recvfrom(b->ctl_sock, buf.data(), (int)buf.size() - 1, 0, (sockaddr *)&from, &fl);
+            if (n > 0) {
+                buf[(size_t)n] = 0;
+                ctl_out_t o{out.data(), 0, out.size()};
+                ctl_exec(&b->ctl, buf.data(), &o);
+                sendto(b->ctl_sock, o.buf, (int)o.len, 0, (sockaddr *)&from, fl);
+            }
+        }
+        if (b->http_sock >= 0 && FD_ISSET(b->http_sock, &rd)) {
+            int cs = (int)accept(b->http_sock, nullptr, nullptr);
+            if (cs >= 0) http_serve(b, cs);
+        }
+    }
+}
+
 int main(int argc, char **argv) {
     std::string chan = "cable", bind_ip = "127.0.0.1";
     double snr = -1, seconds = 0;
     int port_a = 9000, port_b = 9010, deliver_a = 9001, deliver_b = 9011;
+    int http_a = 8080, http_b = 8081;
     FadeOpts fo;
     for (int i = 1; i < argc; i++) {
         std::string a = argv[i];
@@ -316,6 +440,8 @@ int main(int argc, char **argv) {
         else if (a == "--deliver-a") deliver_a = atoi(next().c_str());
         else if (a == "--deliver-b") deliver_b = atoi(next().c_str());
         else if (a == "--seconds") seconds = atof(next().c_str());
+        else if (a == "--http-a") http_a = atoi(next().c_str());
+        else if (a == "--http-b") http_b = atoi(next().c_str());
         else if (a == "--nvar") fo.nvar = atof(next().c_str());
         else if (a == "--tau") fo.tau = atof(next().c_str());
         else if (a == "--lognmean") fo.mean = atof(next().c_str());
@@ -324,6 +450,8 @@ int main(int argc, char **argv) {
     }
 #ifdef _WIN32
     WSADATA w; WSAStartup(MAKEWORD(2, 2), &w);
+#else
+    signal(SIGPIPE, SIG_IGN);   // a browser closing a download early must not kill the sim
 #endif
     Board A, B;
     A.name = 'A'; B.name = 'B';
@@ -339,6 +467,17 @@ int main(int argc, char **argv) {
         b->dest_known = true;
     }
 
+    // control panels: board A id 0, board B id 1; UDP commands on port+3, HTTP pages
+    int bid = 0;
+    for (Board *b : {&A, &B}) {
+        ctl_backend_t be{reg_write, reg_read, now_us, bridge_counters, nullptr, nullptr, b, bid++, "simulator"};
+        ctl_init(&b->ctl, &be, b->log_store.data());
+    }
+    A.ctl_sock = udp_socket(bind_ip.c_str(), (uint16_t)(port_a + 3));
+    B.ctl_sock = udp_socket(bind_ip.c_str(), (uint16_t)(port_b + 3));
+    if (http_a > 0) A.http_sock = tcp_listen(bind_ip.c_str(), (uint16_t)http_a);
+    if (http_b > 0) B.http_sock = tcp_listen(bind_ip.c_str(), (uint16_t)http_b);
+
     ChannelCfg cab = channel_by_name(chan, snr, false, fo), cba = channel_by_name(chan, snr, true, fo);
     Direction dab("A->B", &A, &B, cab, 11, ab::manchester_mod_0, ab::manchester_demod_0);
     Direction dba("B->A", &B, &A, cba, 23, ba::manchester_mod_0, ba::manchester_demod_0);
@@ -350,8 +489,11 @@ int main(int argc, char **argv) {
            bind_ip.c_str(), port_a, port_a + 2, bind_ip.c_str(), deliver_a);
     printf("  board B: UDP in %s:%d, register :%d, delivers to <last sender, default %s>:%d\n",
            bind_ip.c_str(), port_b, port_b + 2, bind_ip.c_str(), deliver_b);
+    printf("  control: board A UDP :%d, http://%s:%d   board B UDP :%d, http://%s:%d\n",
+           port_a + 3, bind_ip.c_str(), http_a, port_b + 3, bind_ip.c_str(), http_b);
     fflush(stdout);
 
+    std::thread ca([&] { control_thread(&A); }), cb([&] { control_thread(&B); });
     std::thread t1([&] { dab.run_tx(); }), t2([&] { dba.run_tx(); });
     std::thread r1([&] { dab.run_rx(); }), r2([&] { dba.run_rx(); });
     std::thread net([&] {
@@ -402,6 +544,6 @@ int main(int argc, char **argv) {
         fflush(stdout);
         if (seconds > 0 && wall >= seconds) g_stop = true;
     }
-    t1.join(); t2.join(); r1.join(); r2.join(); net.join();
+    t1.join(); t2.join(); r1.join(); r2.join(); net.join(); ca.join(); cb.join();
     return 0;
 }

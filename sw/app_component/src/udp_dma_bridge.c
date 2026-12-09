@@ -6,6 +6,7 @@
 #include "lwip/sys.h"
 #include "xil_printf.h"
 #include "xil_cache.h"
+#include "xil_mmu.h"
 
 #include "lwip/stats.h"
 
@@ -28,8 +29,25 @@
 #define INTC_DEVICE_ID   XPAR_XSCUGIC_0_BASEADDR
 
 static XAxiDma AxiDma;
-static u8 TxBdSpace[NUM_TX_BDS * sizeof(XAxiDma_Bd)] __attribute__((aligned(XAXIDMA_BD_MINIMUM_ALIGNMENT)));
-static u8 RxBdSpace[NUM_RX_BDS * sizeof(XAxiDma_Bd)] __attribute__((aligned(XAXIDMA_BD_MINIMUM_ALIGNMENT)));
+/* Descriptor memory must be UNCACHED on the Cortex-A53: the AXI DMA driver's
+ * XAXIDMA_CACHE_FLUSH/INVALIDATE are empty under __aarch64__ (xaxidma_bd.h),
+ * so descriptors in cached RAM are never written back and the DMA reads stale
+ * DDR (seen on hardware 2026-12-09 as S2MM DMAIntErr / SGIntErr and both
+ * channels halted).  The A53 MMU maps DDR in 2 MB blocks, so the descriptors get
+ * a 2 MB-aligned block of their own that is switched to normal non-cacheable. */
+#define BD_REGION_SIZE 0x200000u
+static u8 BdRegion[BD_REGION_SIZE] __attribute__((aligned(BD_REGION_SIZE)));
+#define TxBdSpace (BdRegion)
+#define RxBdSpace (BdRegion + 0x100000u)
+_Static_assert(NUM_TX_BDS * sizeof(XAxiDma_Bd) <= 0x100000u, "TX descriptors exceed half the BD region");
+_Static_assert(NUM_RX_BDS * sizeof(XAxiDma_Bd) <= 0x100000u, "RX descriptors exceed half the BD region");
+
+static void bd_region_uncached(void)
+{
+    Xil_DCacheFlushRange((UINTPTR)BdRegion, BD_REGION_SIZE);   /* no dirty lines left behind */
+    Xil_SetTlbAttributes((UINTPTR)BdRegion, NORM_NONCACHE);
+    xil_printf("[dma] descriptors at 0x%08x (2 MB, uncached)\r\n", (unsigned)(UINTPTR)BdRegion);
+}
 
 /* TX frames are copied out of the lwIP pbuf into one of these buffers (one
  * per TX descriptor, same index), with the CRC appended. This frees the pbuf
@@ -108,6 +126,7 @@ static int init_axi_dma_mm2s(void) {
         return -1;
     }
 
+    bd_region_uncached();
     Status = XAxiDma_CfgInitialize(&AxiDma, Config);
     if (Status != XST_SUCCESS) {
         xil_printf("DMA Initialization failed.\r\n");

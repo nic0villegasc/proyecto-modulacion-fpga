@@ -65,6 +65,7 @@ static Stats run_scenario(const ChannelCfg &cfg, bool quick, uint32_t seed) {
     hls::stream<byte_stream_t>   s_out("s_out");
 
     Channel ch(cfg, seed);
+    ModCtrl mc; DemodCtrl dc;               // registers at their power-on defaults
     std::mt19937 rng(seed * 7 + 3);
     auto traffic = make_traffic(quick, seed);
 
@@ -100,7 +101,7 @@ static Stats run_scenario(const ChannelCfg &cfg, bool quick, uint32_t seed) {
         if (next_pkt == traffic.size() && t > last_push + tail) break;
 
         // ---- one TX clock ----
-        manchester_mod_0(s_in, s_dac);
+        mod_step(manchester_mod_0, mc, s_in, s_dac);
         int16_t tx = (int16_t)s_dac.read().data;
 
         // ---- channel -> RX clocks ----
@@ -108,7 +109,7 @@ static Stats run_scenario(const ChannelCfg &cfg, bool quick, uint32_t seed) {
             sample_stream_t s;
             s.data = y; s.keep = -1; s.strb = -1; s.last = 0;
             s_adc.write(s);
-            manchester_demod_0(s_adc, s_out);
+            demod_step(manchester_demod_0, dc, s_adc, s_out);
             while (!s_out.empty()) {
                 byte_stream_t o = s_out.read();
                 cur.push_back((uint8_t)o.data);
@@ -150,14 +151,108 @@ static Stats run_scenario(const ChannelCfg &cfg, bool quick, uint32_t seed) {
     const long flush = quick ? 0 :
         (long)(LEN_BYTES + SYNC_LEN + PREAMBLE_LEN + MAX_PAYLOAD) * 8 * 2 * OSR + 5000;
     for (long k = 0; k < flush; k++) {
-        manchester_mod_0(s_in, s_dac);
+        mod_step(manchester_mod_0, mc, s_in, s_dac);
         s_dac.read();
         sample_stream_t s; s.data = 0; s.keep = -1; s.strb = -1; s.last = 0;
         s_adc.write(s);
-        manchester_demod_0(s_adc, s_out);
+        demod_step(manchester_demod_0, dc, s_adc, s_out);
         while (!s_out.empty()) s_out.read();
     }
     return st;
+}
+
+// ---------------------------------------------------------------------------
+// "regs": runtime registers, built-in bit-error test, counters and telemetry.
+// Runs the cores in test mode (no DMA data) for `clocks` TX clocks.
+struct RegRun { DemodCtrl d; ModCtrl m; uint32_t env_sum = 0, env_cnt = 0; };
+static RegRun run_test_mode(ChannelCfg cfg, int osr, int amp, int clocks, uint32_t seed,
+                            int rx_whiten = MODEM_WHITEN_DEFAULT) {
+    hls::stream<byte_stream_t>   s_in, s_out;
+    hls::stream<sample_stream_t> s_dac, s_adc;
+    Channel ch(cfg, seed);
+    RegRun r;
+    r.m.test_mode = 1; r.m.osr = osr; r.m.tx_amp = amp; r.m.test_len = 256; r.m.test_gap = 3000;
+    r.d.test_mode = 1; r.d.osr = osr; r.d.whiten = rx_whiten;
+    for (int t = 0; t < clocks; t++) {
+        mod_step(manchester_mod_0, r.m, s_in, s_dac);
+        int16_t tx = (int16_t)s_dac.read().data;
+        for (int16_t y : ch.push(tx)) {
+            sample_stream_t sm; sm.data = y; sm.keep = -1; sm.strb = -1; sm.last = 0;
+            s_adc.write(sm);
+            demod_step(manchester_demod_0, r.d, s_adc, s_out);
+            while (!s_out.empty()) s_out.read();     // test mode must not output
+        }
+    }
+    // Telemetry of the last full window while the test frames were running
+    r.env_sum = r.d.env_on_sum; r.env_cnt = r.d.env_on_cnt;
+    // Idle out THROUGH the channel (the frame on air must finish), so both
+    // cores are back to FILLING/HUNT for the next run.
+    r.m.test_mode = 0;
+    for (int t = 0; t < 400000; t++) {
+        mod_step(manchester_mod_0, r.m, s_in, s_dac);
+        int16_t tx = (int16_t)s_dac.read().data;
+        for (int16_t y : ch.push(tx)) {
+            sample_stream_t sm; sm.data = y; sm.keep = -1; sm.strb = -1; sm.last = 0;
+            s_adc.write(sm); demod_step(manchester_demod_0, r.d, s_adc, s_out);
+            while (!s_out.empty()) s_out.read();
+        }
+    }
+    return r;
+}
+
+static int regs_tests() {
+    int fails = 0;
+    auto check = [&](bool ok, const char *what) {
+        printf("  [%s] %s\n", ok ? "PASS" : "FAIL", what); if (!ok) fails++; };
+    ChannelCfg c = SCENARIOS[1];                      // two boards, +50 ppm, 30 dB
+    static uint32_t base_tf = 0, base_bits = 0, base_err = 0, base_lost = 0;
+    auto delta = [&](const RegRun &r, uint32_t &tf, uint32_t &bits, uint32_t &err, uint32_t &lost) {
+        tf = (uint32_t)r.d.test_frames - base_tf; bits = (uint32_t)r.d.test_bits - base_bits;
+        err = (uint32_t)r.d.test_errs - base_err; lost = (uint32_t)r.d.test_lost - base_lost;
+        base_tf = r.d.test_frames; base_bits = r.d.test_bits; base_err = r.d.test_errs; base_lost = r.d.test_lost; };
+    uint32_t tf, bits, err, lost;
+
+    // 1. clean channel, default rate: test frames, no errors
+    RegRun r = run_test_mode(c, 16, 16384, 3000000, 5);
+    delta(r, tf, bits, err, lost);
+    printf("  osr 16, 30 dB: tx %u frames, rx checked %u, lost %u, bits %u, errors %u\n",
+           (unsigned)r.m.tx_frames, tf, lost, bits, err);
+    check(tf > 20 && err == 0 && lost == 0, "bit-error test on a clean channel: 0 errors, 0 lost");
+    check(bits == tf * (256 - MODEM_TEST_HDR) * 8, "bits counted = frames x PRBS bytes x 8");
+    double m16 = r.env_cnt ? (double)r.env_sum / (double)r.env_cnt : 0;
+
+    // 2. double rate (osr 8)
+    r = run_test_mode(c, 8, 16384, 3000000, 6);
+    delta(r, tf, bits, err, lost);
+    printf("  osr 8 (9.6 Mbit/s), 30 dB: checked %u, lost %u, errors %u / %u bits\n", tf, lost, err, bits);
+    check(tf > 40 && err == 0 && lost == 0, "9.6 Mbit/s on a clean channel: 0 errors");
+
+    // 3. noisy channel: the test must measure errors
+    ChannelCfg n = c; n.snr_db = 11;
+    r = run_test_mode(n, 16, 16384, 3000000, 7);
+    delta(r, tf, bits, err, lost);
+    printf("  osr 16, 11 dB: checked %u, lost %u, errors %u / %u bits (BER %.1e)\n",
+           tf, lost, err, bits, bits ? (double)err / bits : 0.0);
+    check(err > 0 && bits > 0, "noisy channel: bit errors are counted");
+
+    // 4. received-power telemetry follows the TX amplitude
+    r = run_test_mode(c, 16, 8192, 1000000, 8);
+    delta(r, tf, bits, err, lost);
+    double m8 = r.env_cnt ? (double)r.env_sum / (double)r.env_cnt : 0;
+    printf("  telemetry: mean 'on' envelope %.0f at amp 16384, %.0f at amp 8192 (ratio %.2f)\n",
+           m16, m8, m8 > 0 ? m16 / m8 : 0.0);
+    check(m8 > 0 && m16 / m8 > 1.8 && m16 / m8 < 2.2, "telemetry halves when the TX amplitude halves");
+
+    // 5. whitening mismatch is detected as bit errors
+    r = run_test_mode(c, 16, 16384, 1000000, 9, 0x00);
+    delta(r, tf, bits, err, lost);
+    check(bits > 0 && err > bits / 4, "whitening mismatch shows up as ~50 % bit errors");
+
+    printf("  counters: sync %u, frames %u, header rejects %u, violations %u\n",
+           (unsigned)r.d.sync_hits, (unsigned)r.d.frames_out, (unsigned)r.d.hdr_rejects,
+           (unsigned)r.d.viol_count);
+    printf(fails ? "RESULT: FAIL (%d)\n" : "RESULT: PASS\n", fails);
+    return fails ? 1 : 0;
 }
 
 int main(int argc, char **argv) {
@@ -169,6 +264,7 @@ int main(int argc, char **argv) {
     int only = -1;
     bool sweep = false;
     for (int i = 1; i < argc; i++) {
+        if (!strcmp(argv[i], "regs")) return regs_tests();
         if (!strcmp(argv[i], "sweep")) sweep = true;
         else if (!strcmp(argv[i], "quick")) quick = true;
         else if (!strcmp(argv[i], "full")) quick = false;

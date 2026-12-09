@@ -4,6 +4,7 @@
 #include "ap_int.h"
 #include "ap_axi_sdata.h"
 #include "hls_stream.h"
+#include "../app_component/src/modem_defaults.h"   // runtime-setting defaults (plain C)
 
 // ============================================================================
 //  Shared contract for the Manchester modulator / demodulator (Vitis HLS)
@@ -40,10 +41,10 @@ typedef ap_axis<16, 0, 0, 0> sample_stream_t;
 // In OOK mode each half-bit holds OSR/4 carrier cycles, so OSR must be a
 // multiple of 4.
 #ifndef OSR
-#define OSR             16
+#define OSR             MODEM_OSR_DEFAULT   // compile-time default; runtime: osr register
 #endif
 
-#define AMPLITUDE       16384        // +/- digital DAC amplitude (-6 dBFS)
+#define AMPLITUDE       MODEM_TX_AMP_DEFAULT // default +/- DAC amplitude (-6 dBFS); runtime: tx_amp
 #define IDLE_LEVEL      0            // between-frame level (carrier off / 0 V)
 #define MANCH_HIGH      ( AMPLITUDE)
 #define MANCH_LOW       (-AMPLITUDE)
@@ -64,7 +65,7 @@ typedef ap_axis<16, 0, 0, 0> sample_stream_t;
 // one DMA buffer, so the RX rejects it and the TX truncates it.
 #define MAX_PAYLOAD     1460
 
-#define DECOUPLING_MASK 0xCA         // payload is XOR'd with this to avoid long
+#define DECOUPLING_MASK MODEM_WHITEN_DEFAULT         // payload is XOR'd with this to avoid long
                                      // constant runs; 0x00 disables it (both
                                      // sides must match)
 
@@ -72,9 +73,85 @@ typedef ap_axis<16, 0, 0, 0> sample_stream_t;
 // half-bit "on" (HIGH / carrier on) = !(bit ^ half)
 
 // ---------- Top-level functions (one call = one clock = one sample) ----------
+// The scalar arguments are AXI-Lite control registers (bundle "ctrl"): the
+// processor reads/writes them at runtime (firmware control.c). Inputs are
+// settings, pointer arguments are counters/telemetry the core updates.
+typedef ap_uint<32> cnt32_t;
+
 void manchester_mod_0(hls::stream<byte_stream_t>&   S_AXIS,
-                      hls::stream<sample_stream_t>& M_AXIS);
+                      hls::stream<sample_stream_t>& M_AXIS,
+                      ap_uint<6>  osr,        // samples per half-bit (MODEM_OSR_MIN..MAX)
+                      ap_uint<15> tx_amp,     // carrier amplitude, DAC counts
+                      ap_uint<8>  whiten,     // payload XOR mask
+                      ap_uint<1>  test_mode,  // 1 = send PRBS test frames, ignore DMA data
+                      ap_uint<16> test_len,   // test frame payload bytes
+                      ap_uint<32> test_gap,   // idle clocks between test frames
+                      cnt32_t    *tx_frames); // frames sent (data or test)
+
 void manchester_demod_0(hls::stream<sample_stream_t>& S_AXIS,
-                        hls::stream<byte_stream_t>&   M_AXIS);
+                        hls::stream<byte_stream_t>&   M_AXIS,
+                        ap_uint<6>  osr,
+                        ap_uint<16> squelch,     // min envelope threshold
+                        ap_uint<4>  peak_shift,  // peak-hold decay 2^-n per sample
+                        ap_uint<3>  lf_hunt,     // timing loop gain while hunting
+                        ap_uint<3>  lf_frame,    // ... inside a frame
+                        ap_uint<3>  mid_run,     // hang-up guard (0 = off)
+                        ap_uint<3>  sync_tol,    // max sync Hamming distance
+                        ap_uint<8>  whiten,
+                        ap_uint<1>  test_mode,   // 1 = check PRBS test frames, no DMA output
+                        ap_uint<5>  env_shift,   // telemetry window 2^n samples
+                        cnt32_t *sync_hits,      // frame starts found
+                        cnt32_t *frames_out,     // frames completed (TLAST sent / test checked)
+                        cnt32_t *hdr_rejects,    // header violation or bad length
+                        cnt32_t *viol_count,     // Manchester violations inside payloads
+                        cnt32_t *test_frames,    // test frames checked
+                        cnt32_t *test_lost,      // test frames missing (sequence gaps)
+                        cnt32_t *test_bits,      // payload bits compared (PRBS part)
+                        cnt32_t *test_errs,      // of which wrong
+                        cnt32_t *env_on_sum,     // telemetry: sum of envelope over "on" samples
+                        cnt32_t *env_on_cnt,     //   ... and their number, last full window
+                        cnt32_t *env_peak);      // current peak-hold value
+
+#ifndef __SYNTHESIS__
+// ---------- testbench helpers (C simulation only) ----------
+// Register values with their power-on defaults, and one-clock step functions,
+// so testbenches and the link simulator do not repeat the long argument lists.
+struct ModCtrl {
+    ap_uint<6> osr = MODEM_OSR_DEFAULT; ap_uint<15> tx_amp = MODEM_TX_AMP_DEFAULT;
+    ap_uint<8> whiten = MODEM_WHITEN_DEFAULT; ap_uint<1> test_mode = 0;
+    ap_uint<16> test_len = MODEM_TEST_LEN_DEFAULT; ap_uint<32> test_gap = MODEM_TEST_GAP_DEFAULT;
+    cnt32_t tx_frames = 0;
+};
+struct DemodCtrl {
+    ap_uint<6> osr = MODEM_OSR_DEFAULT; ap_uint<16> squelch = MODEM_SQUELCH_DEFAULT;
+    ap_uint<4> peak_shift = MODEM_PEAK_SHIFT_DEFAULT;
+    ap_uint<3> lf_hunt = MODEM_LF_HUNT_DEFAULT, lf_frame = MODEM_LF_FRAME_DEFAULT;
+    ap_uint<3> mid_run = MODEM_MID_RUN_DEFAULT, sync_tol = MODEM_SYNC_TOL_DEFAULT;
+    ap_uint<8> whiten = MODEM_WHITEN_DEFAULT; ap_uint<1> test_mode = 0;
+    ap_uint<5> env_shift = MODEM_ENV_SHIFT_DEFAULT;
+    cnt32_t sync_hits = 0, frames_out = 0, hdr_rejects = 0, viol_count = 0,
+            test_frames = 0, test_lost = 0, test_bits = 0, test_errs = 0,
+            env_on_sum = 0, env_on_cnt = 0, env_peak = 0;
+};
+typedef void (*mod_fn_t)(hls::stream<byte_stream_t>&, hls::stream<sample_stream_t>&,
+                         ap_uint<6>, ap_uint<15>, ap_uint<8>, ap_uint<1>, ap_uint<16>,
+                         ap_uint<32>, cnt32_t *);
+typedef void (*demod_fn_t)(hls::stream<sample_stream_t>&, hls::stream<byte_stream_t>&,
+                           ap_uint<6>, ap_uint<16>, ap_uint<4>, ap_uint<3>, ap_uint<3>,
+                           ap_uint<3>, ap_uint<3>, ap_uint<8>, ap_uint<1>, ap_uint<5>,
+                           cnt32_t *, cnt32_t *, cnt32_t *, cnt32_t *, cnt32_t *, cnt32_t *,
+                           cnt32_t *, cnt32_t *, cnt32_t *, cnt32_t *, cnt32_t *);
+static inline void mod_step(mod_fn_t f, ModCtrl &c, hls::stream<byte_stream_t> &in,
+                            hls::stream<sample_stream_t> &out) {
+    f(in, out, c.osr, c.tx_amp, c.whiten, c.test_mode, c.test_len, c.test_gap, &c.tx_frames);
+}
+static inline void demod_step(demod_fn_t f, DemodCtrl &c, hls::stream<sample_stream_t> &in,
+                              hls::stream<byte_stream_t> &out) {
+    f(in, out, c.osr, c.squelch, c.peak_shift, c.lf_hunt, c.lf_frame, c.mid_run, c.sync_tol,
+      c.whiten, c.test_mode, c.env_shift, &c.sync_hits, &c.frames_out, &c.hdr_rejects,
+      &c.viol_count, &c.test_frames, &c.test_lost, &c.test_bits, &c.test_errs,
+      &c.env_on_sum, &c.env_on_cnt, &c.env_peak);
+}
+#endif
 
 #endif // MANCHESTER_HLS_H

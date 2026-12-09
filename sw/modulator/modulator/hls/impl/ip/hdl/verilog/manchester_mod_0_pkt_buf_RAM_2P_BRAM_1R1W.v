@@ -13,7 +13,7 @@
 
 parameter DataWidth = 8;
 parameter AddressWidth = 11;
-parameter AddressRange = 2048;
+parameter AddressRange = 1460;
 
 input [AddressWidth-1:0] address0;
 input ce0;
@@ -27,6 +27,9 @@ input clk;
 
 (* ram_style = "block" *) reg [DataWidth-1:0] ram[0:AddressRange-1];
 
+initial begin
+    $readmemh("./manchester_mod_0_pkt_buf_RAM_2P_BRAM_1R1W.dat", ram);
+end
 
 always @(posedge clk)
 begin

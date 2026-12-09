@@ -6,8 +6,8 @@
 # 
 # ==============================================================
 source -notrace "C:/AMDDesignTools/2026.1/Vitis/common/scripts/ipxhls.tcl"
-set ip_out_dir "C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/impl/ip"
-set data_file "C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/hls_data.json"
+set ip_out_dir "C:/Users/navillegas/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/impl/ip"
+set data_file "C:/Users/navillegas/Documents/GitHub/proyecto-modulacion-fpga/sw/demodulator/demodulator/hls/hls_data.json"
 set src_dir [file dir $data_file]
 set ip_types {vitis sysgen}
 set ippack_opts_dict {}

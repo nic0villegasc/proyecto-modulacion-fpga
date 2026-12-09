@@ -13,7 +13,7 @@ entity manchester_mod_0_pkt_buf_RAM_2P_BRAM_1R1W is
         MEM_TYPE        : string    := "block";
         DataWidth       : integer   := 8;
         AddressWidth    : integer   := 11;
-        AddressRange    : integer   := 2048
+        AddressRange    : integer   := 1460
     );
     port (
         address0    : in std_logic_vector(AddressWidth-1 downto 0);
@@ -33,7 +33,8 @@ attribute DowngradeIPIdentifiedWarnings : string;
 attribute DowngradeIPIdentifiedWarnings of rtl: architecture is "yes";
 type mem_array is array (0 to AddressRange-1) of std_logic_vector (DataWidth-1 downto 0);
 -- Init
-signal ram : mem_array;
+signal ram : mem_array := (
+    others=>(others=>'0'));
 
 attribute syn_ramstyle : string;
 attribute syn_ramstyle of ram : signal is "block_ram";

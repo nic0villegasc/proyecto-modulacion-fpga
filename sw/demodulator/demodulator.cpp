@@ -26,13 +26,19 @@
 
 // ---- demod-only tuning ----
 #define DC_SHIFT    6     // BASEBAND: DC tracker time constant (larger = slower)
-#define PEAK_SHIFT  10    // OOK: peak-hold decay per sample = peak/2^PEAK_SHIFT
-#define SQUELCH     200   // OOK: minimum envelope threshold (ADC counts, ~15x
-                          //      the ADC noise floor; keeps idle noise quiet)
 #define PRE_ARM     16    // consecutive preamble alternations before sync is armed
-#define SYNC_TOL    2     // max Hamming distance for a sync match (0..few)
-#define LF_HUNT     2     // DPLL loop filter: agreeing edges per 1-sample step
-#define LF_FRAME    4     //   while hunting (fast pull-in) / inside a frame (low jitter)
+// Runtime settings (AXI-Lite registers, defaults in modem_defaults.h):
+//   osr        samples per half-bit
+//   squelch    OOK minimum envelope threshold (ADC counts, ~15x the ADC noise
+//              floor; keeps idle noise quiet)
+//   peak_shift OOK peak-hold decay per sample = peak / 2^peak_shift
+//   lf_hunt / lf_frame  DPLL loop filter: agreeing edges per 1-sample step
+//              while hunting (fast pull-in) / inside a frame (low jitter)
+//   mid_run    mid-half-bit edges in a row that mean a DPLL hang-up (0 = off)
+//   sync_tol   max Hamming distance for a sync match (0..few)
+//   whiten     payload XOR mask (must match the modulator)
+//   test_mode  check PRBS test frames instead of passing frames to the DMA
+//   env_shift  received-power telemetry window, 2^env_shift samples (<= 15)
 
 enum rx_state_t { HUNT, RX_LEN, RX_PAYLOAD };
 
@@ -51,9 +57,44 @@ static ap_uint<32> make_sync_pattern() {
 }
 
 void manchester_demod_0(hls::stream<sample_stream_t>& S_AXIS,
-                        hls::stream<byte_stream_t>&   M_AXIS) {
+                        hls::stream<byte_stream_t>&   M_AXIS,
+                        ap_uint<6>  osr,
+                        ap_uint<16> squelch,
+                        ap_uint<4>  peak_shift,
+                        ap_uint<3>  lf_hunt,
+                        ap_uint<3>  lf_frame,
+                        ap_uint<3>  mid_run,
+                        ap_uint<3>  sync_tol,
+                        ap_uint<8>  whiten,
+                        ap_uint<1>  test_mode,
+                        ap_uint<5>  env_shift,
+                        cnt32_t *sync_hits,  cnt32_t *frames_out, cnt32_t *hdr_rejects,
+                        cnt32_t *viol_count, cnt32_t *test_frames, cnt32_t *test_lost,
+                        cnt32_t *test_bits,  cnt32_t *test_errs,
+                        cnt32_t *env_on_sum, cnt32_t *env_on_cnt, cnt32_t *env_peak) {
 #pragma HLS INTERFACE axis port=S_AXIS
 #pragma HLS INTERFACE axis port=M_AXIS
+#pragma HLS INTERFACE s_axilite port=osr         bundle=ctrl
+#pragma HLS INTERFACE s_axilite port=squelch     bundle=ctrl
+#pragma HLS INTERFACE s_axilite port=peak_shift  bundle=ctrl
+#pragma HLS INTERFACE s_axilite port=lf_hunt     bundle=ctrl
+#pragma HLS INTERFACE s_axilite port=lf_frame    bundle=ctrl
+#pragma HLS INTERFACE s_axilite port=mid_run     bundle=ctrl
+#pragma HLS INTERFACE s_axilite port=sync_tol    bundle=ctrl
+#pragma HLS INTERFACE s_axilite port=whiten      bundle=ctrl
+#pragma HLS INTERFACE s_axilite port=test_mode   bundle=ctrl
+#pragma HLS INTERFACE s_axilite port=env_shift   bundle=ctrl
+#pragma HLS INTERFACE s_axilite port=sync_hits   bundle=ctrl
+#pragma HLS INTERFACE s_axilite port=frames_out  bundle=ctrl
+#pragma HLS INTERFACE s_axilite port=hdr_rejects bundle=ctrl
+#pragma HLS INTERFACE s_axilite port=viol_count  bundle=ctrl
+#pragma HLS INTERFACE s_axilite port=test_frames bundle=ctrl
+#pragma HLS INTERFACE s_axilite port=test_lost   bundle=ctrl
+#pragma HLS INTERFACE s_axilite port=test_bits   bundle=ctrl
+#pragma HLS INTERFACE s_axilite port=test_errs   bundle=ctrl
+#pragma HLS INTERFACE s_axilite port=env_on_sum  bundle=ctrl
+#pragma HLS INTERFACE s_axilite port=env_on_cnt  bundle=ctrl
+#pragma HLS INTERFACE s_axilite port=env_peak    bundle=ctrl
 #pragma HLS INTERFACE ap_ctrl_none port=return
 #pragma HLS PIPELINE II=1
 
@@ -71,6 +112,19 @@ void manchester_demod_0(hls::stream<sample_stream_t>& S_AXIS,
     static ap_uint<6>  cnt        = 0;    // half-bit DPLL counter (0..OSR-1)
     static ap_uint<6>  acc        = 0;    // count of HIGH samples in current half-bit
     static ap_int<4>   lf         = 0;    // DPLL loop-filter integrator
+    static ap_uint<3>  mid_cnt    = 0;    // consecutive mid-half-bit edges (hang-up)
+
+    // ---- counters and telemetry (read through AXI-Lite) ----
+    static cnt32_t n_sync = 0, n_frames = 0, n_hdr = 0, n_viol = 0;
+    static cnt32_t n_tframes = 0, n_tlost = 0, n_tbits = 0, n_terrs = 0;
+    static bool        t_check   = false; // frame being received is checked as a test frame
+    static ap_uint<32> t_seq     = 0;     // sequence number being assembled
+    static ap_uint<32> t_last    = 0;     // last good sequence number
+    static bool        t_have    = false; // t_last valid
+    static ap_uint<15> t_prbs    = MODEM_PRBS_SEED;
+    static ap_uint<32> on_sum = 0, on_cnt = 0, win = 0;
+    static cnt32_t     lat_sum = 0, lat_cnt = 0;
+    const  ap_uint<6>  half_osr = osr >> 1;
 
     static rx_state_t  state      = HUNT;
     static ap_uint<32> hb_shift   = 0;    // last 32 half-bits (for sync correlation)
@@ -112,9 +166,9 @@ void manchester_demod_0(hls::stream<sample_stream_t>& S_AXIS,
     // (+2) act on the distance computed last clock
     if (ham_valid) {
         ham_valid = false;
-        bool match     = (ham_r <= SYNC_TOL);
+        bool match     = (ham_r <= sync_tol);
 #if LINE_MODE == LINE_MODE_BASEBAND
-        bool match_inv = (ham_r >= 32 - SYNC_TOL);  // inverted cable
+        bool match_inv = (ham_r >= 32 - sync_tol);  // inverted cable
 #else
         bool match_inv = false;                      // envelope has no polarity
 #endif
@@ -128,6 +182,10 @@ void manchester_demod_0(hls::stream<sample_stream_t>& S_AXIS,
             frame_len   = 0;
             armed       = false;
             pre_run     = 0;
+            t_check     = (test_mode == 1);
+            t_seq       = 0;
+            t_prbs      = MODEM_PRBS_SEED;
+            n_sync++;
         }
     }
     // (+1) Hamming distance of the registered shift register
@@ -170,7 +228,9 @@ void manchester_demod_0(hls::stream<sample_stream_t>& S_AXIS,
 
                 if (viol && state == RX_LEN) {
                     state = HUNT;                // header corrupt -> resync
+                    n_hdr++;
                 } else {
+                    if (viol) n_viol++;
                     ap_uint<8> b = (rx_bits << 1) | (ap_uint<8>)bit;   // MSB first
                     rx_bits = b;
                     rx_bit_cnt++;
@@ -186,20 +246,57 @@ void manchester_demod_0(hls::stream<sample_stream_t>& S_AXIS,
                                 frame_len = len;
                                 if (len == 0 || len > MAX_PAYLOAD) {
                                     state = HUNT;        // implausible length
+                                    n_hdr++;
                                 } else {
                                     state = RX_PAYLOAD;
                                     payload_cnt = 0;
                                 }
                             }
                         } else { // RX_PAYLOAD
-                            byte_stream_t o;
-                            o.data = b ^ DECOUPLING_MASK;
-                            o.keep = -1;
-                            o.strb = -1;
-                            o.last = (payload_cnt == frame_len - 1) ? 1 : 0;
-                            M_AXIS.write(o);
+                            ap_uint<8> d = b ^ whiten;
+                            bool last_byte = (payload_cnt == frame_len - 1);
+                            if (!t_check) {
+                                byte_stream_t o;
+                                o.data = d;
+                                o.keep = -1;
+                                o.strb = -1;
+                                o.last = last_byte ? 1 : 0;
+                                M_AXIS.write(o);
+                            } else if (payload_cnt < MODEM_TEST_HDR) {
+                                // sequence number; account for missing frames once complete
+                                ap_uint<32> sq = (t_seq << 8) | (ap_uint<32>)d;
+                                t_seq = sq;
+                                if (payload_cnt == MODEM_TEST_HDR - 1) {
+                                    ap_uint<32> gap = sq - t_last - 1;
+                                    if (t_have && gap < 1000) n_tlost += gap;  // ignore corrupt seq
+                                    t_last = sq;
+                                    t_have = true;
+                                }
+                            } else {
+                                // PRBS part: compare with the local generator
+                                ap_uint<15> st = t_prbs; ap_uint<8> pb = 0;
+                                for (int k = 0; k < 8; k++) {
+#pragma HLS UNROLL
+                                    ap_uint<1> nb = st[14] ^ st[13];
+                                    st = (st << 1) | nb;
+                                    pb = (pb << 1) | nb;
+                                }
+                                t_prbs = st;
+                                ap_uint<8> x = d ^ pb;
+                                ap_uint<4> e = 0;
+                                for (int k = 0; k < 8; k++) {
+#pragma HLS UNROLL
+                                    e += x[k];
+                                }
+                                n_terrs += e;
+                                n_tbits += 8;
+                            }
                             payload_cnt++;
-                            if (payload_cnt == frame_len) state = HUNT; // frame done
+                            if (payload_cnt == frame_len) {       // frame done
+                                state = HUNT;
+                                n_frames++;
+                                if (t_check) n_tframes++;
+                            }
                         }
                     }
                 }
@@ -218,22 +315,43 @@ void manchester_demod_0(hls::stream<sample_stream_t>& S_AXIS,
     // behind (edge late in our half-bit, i.e. it belongs to the next one).
     // The vote is integrated and the counter moves one sample only when
     // enough edges agree, so isolated noise edges do not jerk the timing.
+    // Hang-up guard: the vote has a second balance point with the edges in the
+    // MIDDLE of our half-bit. There, rising and falling edges that land one
+    // sample apart (e.g. cnt 7 and 8) vote in opposite directions and cancel,
+    // so on a clean, noise-free signal the counter can stay half a half-bit
+    // off and the payload slips a few bytes after sync. Noise used to hide it.
+    // While hunting (preamble), mid_run edges in a row in the middle zone snap
+    // the counter straight to the last one. A real hang-up puts every edge
+    // there; noise puts only scattered ones, so it does not trigger a snap.
+    // Inside a frame the vote alone runs.
+    const bool mid_edge = (cnt >= half_osr - 2) && (cnt <= half_osr + 1);
     ap_uint<7> nxt = cnt + 1;                     // default advance
-    if (edge && cnt != 0) {
-        ap_int<4> lim = s3_hunting ? (ap_int<4>)LF_HUNT : (ap_int<4>)LF_FRAME;
-        ap_int<4> lf_n = lf + ((cnt < (OSR >> 1)) ? 1 : -1);
+    bool snap = false;
+    if (edge) {
+        if (s3_hunting && mid_edge) { if (mid_cnt < 7) mid_cnt++; }
+        else                        { mid_cnt = 0; }
+        snap = (mid_run != 0) && (mid_cnt >= mid_run);
+    }
+    if (snap) {
+        nxt = osr + 1;                            // close this half-bit now; the
+        lf  = 0;                                  // edge sample becomes cnt 0
+        mid_cnt = 0;
+    } else if (edge && cnt != 0) {
+        ap_int<4> lim = s3_hunting ? (ap_int<4>)lf_hunt : (ap_int<4>)lf_frame;
+        if (lim < 1) lim = 1;
+        ap_int<4> lf_n = lf + ((cnt < half_osr) ? 1 : -1);
         if (lf_n >= lim)       { nxt = cnt;     lf_n = 0; }   // ahead -> retard
         else if (lf_n <= -lim) { nxt = cnt + 2; lf_n = 0; }   // behind -> advance
         lf = lf_n;
     }
     bool boundary = false;
-    if (nxt >= OSR) { nxt -= OSR; boundary = true; }
+    if (nxt >= osr) { nxt -= osr; boundary = true; }
     cnt = nxt;
 
     ap_uint<1> hb_val = 0;
     s2_boundary = boundary;                       // -> stage 3 (next clock)
     if (boundary) {
-        hb_val = (acc_now > (OSR >> 1)) ? 1 : 0;  // majority HIGH over the half-bit
+        hb_val = (acc_now > half_osr) ? 1 : 0;    // majority HIGH over the half-bit
         acc = 0;
     } else {
         acc = acc_now;
@@ -261,19 +379,39 @@ void manchester_demod_0(hls::stream<sample_stream_t>& S_AXIS,
     env_d3 = env_d2; env_d2 = env_d1; env_d1 = env_raw;
     ap_uint<17> env = env_sum >> 2;
 
-    // Decay by peak/2^PEAK_SHIFT but at least 1 count, otherwise the decay
-    // stalls at 2^PEAK_SHIFT-1 and a past strong burst keeps the threshold
+    // Decay by peak/2^peak_shift but at least 1 count, otherwise the decay
+    // stalls at 2^peak_shift-1 and a past strong burst keeps the threshold
     // (~511) above any weaker signal forever.
-    ap_uint<17> dec = peak >> PEAK_SHIFT;
+    ap_uint<17> dec = peak >> peak_shift;
     if (dec == 0 && peak != 0) dec = 1;
     if (env > peak) peak = env;
     else            peak = peak - dec;
     ap_uint<17> thr = peak >> 1;
-    if (thr < SQUELCH) thr = SQUELCH;
+    if (thr < squelch) thr = squelch;
     ap_uint<1> slice = (env > thr) ? 1 : 0;
+
+    // Received-power telemetry: mean envelope over the "carrier on" samples
+    // of the last full window (sum and count, the processor divides).
+    // For a laser link this follows the received optical power h(t).
+    {
+        ap_uint<5> sh = (env_shift > 15) ? (ap_uint<5>)15 : env_shift;
+        if (slice) { on_sum += env; on_cnt++; }
+        win++;
+        if (win >> sh) {                         // window of 2^sh samples done
+            lat_sum = on_sum; lat_cnt = on_cnt;
+            on_sum = 0; on_cnt = 0; win = 0;
+        }
+    }
+    *env_peak = peak;
 #else
+    *env_peak = 0;
     dc = dc + ((sample - dc) >> DC_SHIFT);       // slow DC track (~0 when AC-coupled)
     ap_uint<1> slice = (sample > dc) ? 1 : 0;
 #endif
     s1_level = slice;                             // -> stage 2 (next clock)
+
+    *sync_hits = n_sync;   *frames_out = n_frames; *hdr_rejects = n_hdr;
+    *viol_count = n_viol;  *test_frames = n_tframes; *test_lost = n_tlost;
+    *test_bits = n_tbits;  *test_errs = n_terrs;
+    *env_on_sum = lat_sum; *env_on_cnt = lat_cnt;
 }

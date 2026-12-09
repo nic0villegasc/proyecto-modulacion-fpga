@@ -13,6 +13,15 @@ Commands (run in this order the first time):
               its UART is captured meanwhile and the boot lines are checked
     uart      show both UART consoles, tagged [A]/[B], saved to sw/test/logs/
     link      link_test across the PCs: A->B, B->A, then both directions at once
+    panel     send control-panel commands to both boards, e.g.
+              panel status     panel set:osr:8     panel defaults   (':' = space)
+    lab       the whole cable session in one go: check, control panel, packet
+              test (1500 each way, both at once), bit-error sweep, received
+              power. Everything lands in sw/test/logs/lab_<time>/ (summary.json
+              is what the deck reads: deck/lab_results.py)
+    ber       bit-error sweep with the boards' built-in PRBS test: for each bit
+              rate (--osr-list) and amplitude (--amp-list) run --seconds, both
+              directions at once; table + CSV in sw/test/logs/
 
 Standard library only on the Mac (no pyserial needed); the Windows PC needs
 Python with pyserial for the UART (`py -m pip install pyserial`).
@@ -22,7 +31,9 @@ Rehearse without boards against the simulator (both "PCs" are this machine):
     python two_site.py --sim link --count 60
 """
 import argparse
+import csv
 import datetime
+import json
 import os
 import plistlib
 import re
@@ -43,16 +54,17 @@ WIN_XSDB = r"C:\AMDDesignTools\2026.1\Vitis\bin\xsdb.bat"
 BOOT_MARKERS = [("[board] DIP", "board id read from the DIP switches"),
                 ("[mdio] PHY", "Ethernet PHY answers on MDIO"),
                 ("Board IP", "lwIP up with its static IP"),
-                ("Bridge Initialized", "UDP <-> DMA bridge running")]
+                ("Bridge Initialized", "UDP <-> DMA bridge running"),
+                ("[control] web page", "control panel up (web page, UDP 9003, console)")]
 
 
 # ------------------------------------------------------------------ sites
 class Site:
     """One PC and the board cabled to it."""
 
-    def __init__(self, name, board_ip, pc_ip, tx_port=9000, pc_port=9001, reg_port=9002):
+    def __init__(self, name, board_ip, pc_ip, tx_port=9000, pc_port=9001, reg_port=9002, ctl_port=9003):
         self.name, self.board_ip, self.pc_ip = name, board_ip, pc_ip
-        self.tx_port, self.pc_port, self.reg_port = tx_port, pc_port, reg_port
+        self.tx_port, self.pc_port, self.reg_port, self.ctl_port = tx_port, pc_port, reg_port, ctl_port
 
     def python(self, script, args):
         raise NotImplementedError
@@ -95,8 +107,8 @@ class WinSite(Site):
 
 def make_sites(args):
     if args.sim:
-        a = LocalSite("A", "127.0.0.1", "127.0.0.1", 9000, 9001, 9002)
-        b = LocalSite("B", "127.0.0.1", "127.0.0.1", 9010, 9011, 9012)
+        a = LocalSite("A", "127.0.0.1", "127.0.0.1", 9000, 9001, 9002, 9003)
+        b = LocalSite("B", "127.0.0.1", "127.0.0.1", 9010, 9011, 9012, 9013)
     else:
         a = LocalSite("A", args.board_a, args.mac_ip)
         b = WinSite("B", args.board_b, args.win_ip, host=args.win, repo=args.win_repo, py=args.win_py)
@@ -429,10 +441,231 @@ def cmd_link(args, a, b):
     return 0 if ok else 1
 
 
+# ------------------------------------------------------------------ control panel
+def panel(site, commands):
+    """Run sw/test/panel.py at the site; returns {command: reply or None}."""
+    p = site.python("sw/test/panel.py", [site.board_ip, "--port", str(site.ctl_port)]
+                    + [c.replace(" ", ":") for c in commands])
+    out, cur, buf = {}, None, []
+    for line in p.stdout:
+        line = line.rstrip("\r\n")
+        if line.startswith("BEGIN "):
+            cur, buf = line[6:], []
+        elif line == "END" and cur is not None:
+            text = "\n".join(buf)
+            out[cur] = None if text.startswith("NO REPLY") else text
+            cur = None
+        elif cur is not None:
+            buf.append(line)
+    p.wait()
+    return out
+
+
+def both(a, b, commands):
+    """Same commands on both boards at once (board B is a few seconds away over ssh)."""
+    res = {}
+    ts = [threading.Thread(target=lambda s=s: res.__setitem__(s.name, panel(s, commands))) for s in (a, b)]
+    for t in ts:
+        t.start()
+    for t in ts:
+        t.join()
+    return res[a.name], res[b.name]
+
+
+def cmd_panel(args, a, b):
+    cmds = args.cmd or ["status"]
+    ra, rb = both(a, b, [c.replace(":", " ") for c in cmds])
+    ok = True
+    for site, r in ((a, ra), (b, rb)):
+        for c in cmds:
+            c = c.replace(":", " ")
+            text = r.get(c)
+            print(f"===== board {site.name} ({site.board_ip}): {c}")
+            print(text if text is not None else "  NO REPLY (board off / wrong IP / firmware without the control panel)")
+            ok = ok and text is not None
+    return 0 if ok else 1
+
+
+def ber_one(a, b, osr, amp, seconds):
+    """One sweep point; returns rows for A->B (read at B) and B->A (read at A)."""
+    # receivers stay in test mode the whole sweep: a data frame reaching a receiver
+    # with test_rx off goes to the DMA, which blocks the demodulator if that path stalls
+    # two phases: both receivers in test mode (and confirmed) before any transmitter starts
+    pre = ["set test_rx 1"]
+    ra0, rb0 = both(a, b, pre)
+    for site, r in ((a, ra0), (b, rb0)):
+        if r.get(pre[0]) is None:
+            raise RuntimeError(f"board {site.name} does not answer")
+    setup = [f"set osr {osr}", f"set tx_amp {amp}", "set test_tx 1", "reset"]
+    ra, rb = both(a, b, setup)
+    for site, r in ((a, ra), (b, rb)):
+        bad = [c for c in setup if r.get(c) is None or r[c].startswith("error")]
+        if bad:
+            raise RuntimeError(f"board {site.name}: {bad[0]!r} -> {r.get(bad[0])!r}")
+    time.sleep(seconds)
+    for _ in range(3):                      # a lost UDP reply must not end the session
+        ja, jb = both(a, b, ["json"])
+        if ja.get("json") and jb.get("json"):
+            break
+    rows = []
+    for tx, rx, j_tx, j_rx in ((a, b, ja, jb), (b, a, jb, ja)):
+        st_rx = json.loads(j_rx["json"])
+        st_tx = json.loads(j_tx["json"])
+        c = st_rx["counters"]
+        bits, errs = c["test_bits"], c["test_errors"]
+        rows.append({"direction": f"{tx.name}->{rx.name}", "osr": osr, "bit_rate_mbps": 153.6 / (2 * osr),
+                     "tx_amp": amp, "seconds": seconds, "frames_sent": st_tx["counters"]["tx_frames"],
+                     "frames_checked": c["test_frames"],
+                     # sent - checked: robust; the core's gap count (test_lost) is inflated when
+                     # bit errors hit a frame's sequence number, so it is kept only for reference
+                     "frames_lost": max(0, st_tx["counters"]["tx_frames"] - c["test_frames"]),
+                     "frames_lost_seq": c["test_lost"],
+                     "bits": bits, "bit_errors": errs,
+                     "ber": (errs / bits) if bits else None,
+                     "ber_upper95": (3.0 / bits) if bits and errs == 0 else None,
+                     "rx_power": st_rx["rx_power"], "hdr_rejects": c["hdr_rejects"]})
+    return rows
+
+
+def run_sweep(args, a, b):
+    osrs = [int(x) for x in args.osr_list.split(",")]
+    amps = [int(x) for x in args.amp_list.split(",")]
+    rows = []
+    try:
+        for osr in osrs:
+            for amp in amps:
+                print(f"\n===== {153.6 / (2 * osr):.2f} Mbit/s (osr {osr}), tx_amp {amp}: {args.seconds:.0f} s", flush=True)
+                for r in ber_one(a, b, osr, amp, args.seconds):
+                    rows.append(r)
+                    ber = ("%.1e" % r["ber"]) if r["ber"] else ("0 (< %.0e)" % r["ber_upper95"] if r["bits"] else "no data")
+                    print(f"  {r['direction']}: sent {r['frames_sent']}, checked {r['frames_checked']}, "
+                          f"lost {r['frames_lost']}, bits {r['bits']}, errors {r['bit_errors']}, BER {ber}, "
+                          f"rx power {r['rx_power']}", flush=True)
+    finally:
+        print("\nstopping test transmitters, then defaults on both boards")
+        both(a, b, ["set test_tx 0"])
+        time.sleep(1.0)
+        both(a, b, ["defaults"])
+    return rows
+
+
+def write_csv(path, rows):
+    if rows:
+        with open(path, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+            w.writeheader()
+            w.writerows(rows)
+        print("saved", path)
+
+
+class Tee:
+    """Copy stdout to a file as well."""
+    def __init__(self, path):
+        self.f, self.out = open(path, "w"), sys.stdout
+
+    def write(self, t):
+        self.out.write(t)
+        self.f.write(t)
+
+    def flush(self):
+        self.out.flush()
+        self.f.flush()
+
+
+def cmd_lab(args, a, b):
+    stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+    out = os.path.join(HERE, "logs", f"lab_{stamp}{'_sim' if args.sim else ''}")
+    os.makedirs(out, exist_ok=True)
+    sys.stdout = Tee(os.path.join(out, "session.log"))
+    summary = {"time": stamp, "sim": args.sim, "board_a": a.board_ip, "board_b": b.board_ip, "steps": {}}
+
+    def save():
+        with open(os.path.join(out, "summary.json"), "w") as f:
+            json.dump(summary, f, indent=2)
+
+    print(f"===== lab session {stamp}: results in {out}")
+    # 1. both boards answer, with the control-panel firmware
+    print("\n===== 1. control panel on both boards")
+    ra, rb = both(a, b, ["defaults", "json"])
+    alive = {}
+    for site, r in ((a, ra), (b, rb)):
+        j = r.get("json")
+        alive[site.name] = j is not None
+        print(f"  board {site.name} {site.board_ip}: " + ("answers" if j else "NO REPLY on UDP 9003"))
+        if j:
+            summary.setdefault("boards", {})[site.name] = json.loads(j)
+    summary["steps"]["panel"] = all(alive.values())
+    save()
+    if not all(alive.values()):
+        print("STOP: a board does not answer on UDP 9003. Is it powered, booted with the new image, "
+              "cabled to its PC, and is the PC on 192.168.1.x? Try: two_site.py check")
+        return 1
+
+    # 2. network packets through the bridge (the real data path), board counters
+    time.sleep(0.5)                       # test frames still in the air must not count as data
+    print(f"\n===== 2. packets: {args.count} each way, both directions at once")
+    both(a, b, ["reset"])
+    results = run_link([(a, b, 0), (b, a, 1)], args)
+    time.sleep(1.0)
+    ja, jb = both(a, b, ["json"])
+    ca, cb = json.loads(ja["json"])["counters"], json.loads(jb["json"])["counters"]
+    link = {}
+    for name, tx, rx in (("A->B", ca, cb), ("B->A", cb, ca)):
+        sent = tx["udp_in"] - tx["udp_in_drop"]
+        got = rx["udp_out"]
+        link[name] = {"sent": sent, "received": got, "tx_dropped": tx["udp_in_drop"],
+                      "crc_errors": rx["crc_errors"], "hdr_rejects": rx["hdr_rejects"],
+                      "lost_pct": 100.0 * (1 - got / sent) if sent else None}
+        print(f"  {name}: sent {sent} (dropped at PC side {tx['udp_in_drop']}), received {got}, "
+              f"lost {link[name]['lost_pct']:.2f} %, crc errors {rx['crc_errors']}" if sent else f"  {name}: nothing sent")
+    for direction, ok, text in results:
+        print(f"  link_test {direction}: {'PASS' if ok else 'FAIL'}  {text}")
+    summary["link"] = link
+    summary["steps"]["link"] = all(ok for _d, ok, _t in results)
+    save()
+
+    # 3. bit-error sweep: bit rate x amplitude
+    print("\n===== 3. bit-error sweep")
+    rows = run_sweep(args, a, b)
+    write_csv(os.path.join(out, "ber.csv"), rows)
+    summary["ber"] = rows
+    summary["steps"]["ber"] = bool(rows) and all(r["bits"] > 0 for r in rows)
+    save()
+
+    # 4. received power at the default setting, plus final status of both boards
+    print("\n===== 4. received power at the default settings (5 s of test frames) and final status")
+    both(a, b, ["defaults", "test start"])
+    time.sleep(5)
+    ra, rb = both(a, b, ["status", "json"])
+    both(a, b, ["test stop", "defaults"])
+    summary["power_default"] = {s.name: json.loads(r["json"])["rx_power"] for s, r in ((a, ra), (b, rb)) if r.get("json")}
+    print("  received power (ADC counts, mean 'carrier on' envelope):", summary["power_default"])
+    for site, r in ((a, ra), (b, rb)):
+        with open(os.path.join(out, f"status_{site.name}.txt"), "w") as f:
+            f.write(r.get("status") or "no reply")
+        print(f"--- board {site.name}\n{r.get('status')}")
+    ok = all(summary["steps"].values())
+    summary["result"] = "PASS" if ok else "FAIL"
+    save()
+    print(f"\nRESULT: {summary['result']}   steps: {summary['steps']}")
+    print(f"results: {out}")
+    return 0 if ok else 1
+
+
+def cmd_ber(args, a, b):
+    os.makedirs(os.path.join(HERE, "logs"), exist_ok=True)
+    rows = run_sweep(args, a, b)
+    write_csv(os.path.join(HERE, "logs", datetime.datetime.now().strftime("ber_%Y%m%d_%H%M%S.csv")), rows)
+    ok = bool(rows) and all(r["bits"] > 0 for r in rows)
+    print("RESULT:", "PASS (every point carried test data)" if ok else "FAIL (some point carried no test data)")
+    return 0 if ok else 1
+
+
 # ------------------------------------------------------------------ main
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["check", "sdcard", "program", "uart", "link"])
+    ap.add_argument("command", choices=["check", "sdcard", "program", "uart", "link", "panel", "ber", "lab"])
+    ap.add_argument("cmd", nargs="*", help="panel: commands for both boards (':' = space)")
     ap.add_argument("--sim", action="store_true", help="both sites on this machine, boards = virtual_link")
     ap.add_argument("--win", default=WIN_HOST, help="ssh host of the Windows PC")
     ap.add_argument("--win-repo", default=WIN_REPO)
@@ -453,14 +686,24 @@ def main():
     ap.add_argument("--sizes", help="link: comma list (default: random 13..1456)")
     ap.add_argument("--margin", type=float, help="link: pacing = airtime * margin (default 1.5; 60 with --sim)")
     ap.add_argument("--only", help="link: 'A->B', 'B->A' or 'both at once'")
+    ap.add_argument("--osr-list", default="16,12,8", help="ber: osr values (16 = 4.8, 12 = 6.4, 8 = 9.6 Mbit/s)")
+    ap.add_argument("--amp-list", default="16384", help="ber: tx_amp values, e.g. 16384,8192,4096,2048")
+    ap.add_argument("--ber-seconds", dest="ber_seconds", type=float, default=30, help="ber: seconds per point")
     args = ap.parse_args()
+    if args.command == "lab":
+        if args.count == 500:
+            args.count = 1500
+        if args.amp_list == "16384":
+            args.amp_list = "16384,8192,4096,2048"
+    if args.command in ("ber", "lab"):
+        args.seconds = args.ber_seconds
     if args.margin is None:
         args.margin = 60.0 if args.sim else 1.5
     a, b = make_sites(args)
     print(f"site A: {a.describe()}, board {a.board_ip}:{a.tx_port}   "
           f"site B: {b.describe()}, board {b.board_ip}:{b.tx_port}")
     sys.exit({"check": cmd_check, "sdcard": cmd_sdcard, "program": cmd_program,
-              "uart": cmd_uart, "link": cmd_link}[args.command](args, a, b))
+              "uart": cmd_uart, "link": cmd_link, "panel": cmd_panel, "ber": cmd_ber, "lab": cmd_lab}[args.command](args, a, b))
 
 
 if __name__ == "__main__":

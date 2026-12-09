@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RFSoC laser link</title>
+<style>
+:root{--acc:#E8590C;--ink:#1F2328;--grey:#6E7781;--line:#D0D7DE;--pale:#F6F8FA;--red:#CF222E;--green:#1A7F37}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff}
+header{display:flex;align-items:baseline;gap:16px;padding:18px 28px;border-bottom:1px solid var(--line)}
+header h1{font-size:20px;margin:0}header .sub{color:var(--grey)}#conn{margin-left:auto;font-size:13px;color:var(--grey)}
+main{padding:20px 28px;max-width:1200px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:24px}
+.card{background:var(--pale);border-radius:10px;padding:16px 18px}
+.card h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin:0 0 8px}
+.big{font-size:34px;font-weight:700;color:var(--acc);line-height:1.1}.big small{font-size:15px;color:var(--grey);font-weight:400}
+.kv{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin-top:8px;font-size:14px}.kv span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
+button{font:inherit;font-size:13px;padding:5px 12px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer;margin:8px 6px 0 0}
+button.on{border-color:var(--acc);color:var(--acc);font-weight:600}
+canvas{width:100%;height:70px;display:block;margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:6px;border-bottom:1px solid var(--pale);vertical-align:middle}td.help{color:var(--grey)}td.rng{color:var(--grey);font-size:12px;white-space:nowrap}
+input{width:110px;font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:5px;font-variant-numeric:tabular-nums}input.changed{border-color:var(--acc)}input.err{border-color:var(--red)}
+.grp td{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);padding-top:16px;border:0}
+#msg{color:var(--red);font-size:13px;min-height:18px}
+</style></head><body>
+<header><h1>RFSoC laser link</h1><span class="sub" id="who">connecting…</span><span id="conn"></span></header>
+<main>
+<div class="cards">
+ <div class="card"><h2>Link</h2><div class="big" id="rate">–<small> Mbit/s</small></div>
+  <div class="kv"><span>frames sent</span><span id="c_tx_frames">–</span><span>frames received</span><span id="c_frames_out">–</span>
+  <span>corrupt headers</span><span id="c_hdr_rejects">–</span><span>CRC errors (network data)</span><span id="c_crc_errors">–</span></div>
+  <button onclick="cmd('reset')">Zero counters</button></div>
+ <div class="card"><h2>Bit-error test</h2><div class="big" id="ber">–</div>
+  <div class="kv"><span>bits compared</span><span id="c_test_bits">–</span><span>bit errors</span><span id="c_test_errors">–</span>
+  <span>test frames checked</span><span id="c_test_frames">–</span><span>test frames lost</span><span id="c_test_lost">–</span></div>
+  <button id="tbtn" onclick="toggleTest()">Start test</button></div>
+ <div class="card"><h2>Received power</h2><div class="big" id="pwr">–<small> ADC counts</small></div>
+  <canvas id="spark" width="600" height="140"></canvas>
+  <div class="kv"><span>log</span><span id="loginfo">–</span></div>
+  <button id="lbtn" onclick="toggleLog()">Start log</button><button onclick="location.href='/api/log.csv'">Download CSV</button></div>
+</div>
+<div id="msg"></div>
+<table><thead><tr><th>Setting</th><th>Value</th><th>Range (default)</th><th>What it does</th></tr></thead><tbody id="tbl"></tbody></table>
+<p style="color:var(--grey);font-size:13px">Changes take effect at once on this board only: set bit rate (osr) and whiten the same on both boards.
+Same commands on the serial console (type <b>help</b>) and over UDP port 9003. JSON: <a href="/api/status">/api/status</a>.</p>
+</main>
+<script>
+let meta=null,st=null,hist=[];
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString('en-US');
+async function cmd(c){const r=await fetch('/api/cmd?c='+encodeURIComponent(c));$('msg').textContent='';return r.text()}
+async function setv(name,inp){
+ const r=await fetch('/api/set?'+name+'='+encodeURIComponent(inp.value));const j=await r.json();
+ if(j.error){inp.classList.add('err');$('msg').textContent=j.error}else{inp.classList.remove('err','changed');$('msg').textContent='';show(j)}}
+function toggleTest(){cmd(st&&st.settings.test_tx?'test stop':'test start')}
+function toggleLog(){cmd(st&&st.log.running?'log stop':'log start')}
+function build(){
+ let h='',g='';
+ for(const s of meta.settings){
+  if(s.group!==g){g=s.group;h+=`<tr class="grp"><td colspan="4">${g}</td></tr>`}
+  h+=`<tr><td><b>${s.name}</b></td><td><input id="s_${s.name}" onchange="setv('${s.name}',this)" oninput="this.classList.add('changed')"></td>`+
+     `<td class="rng">${s.min} … ${s.max} (${s.def})</td><td class="help">${s.help}</td></tr>`}
+ $('tbl').innerHTML=h}
+function spark(){
+ const c=$('spark'),x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);
+ if(hist.length<2)return;const mx=Math.max(...hist,1);
+ x.strokeStyle='#E8590C';x.lineWidth=3;x.beginPath();
+ hist.forEach((v,i)=>{const px=i*W/(120-1),py=H-4-(v/mx)*(H-8);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()}
+function show(j){
+ st=j;$('who').textContent=`board ${j.board} · ${j.platform}`;
+ $('rate').innerHTML=(j.bit_rate_kbps/1000).toFixed(2)+'<small> Mbit/s</small>';
+ for(const k in j.counters){const e=$('c_'+k);if(e)e.textContent=fmt(j.counters[k])}
+ const b=j.counters.test_bits,e=j.counters.test_errors;
+ $('ber').innerHTML=b>0?(e>0?(e/b).toExponential(1):'0')+`<small> BER${e==0?' (< '+(3/b).toExponential(0)+' at 95 %)':''}</small>`:'–<small> not running</small>';
+ $('tbtn').textContent=j.settings.test_tx?'Stop test':'Start test';$('tbtn').classList.toggle('on',!!j.settings.test_tx);
+ $('pwr').innerHTML=fmt(j.rx_power)+'<small> ADC counts</small>';
+ $('loginfo').textContent=(j.log.running?'running, ':'')+fmt(j.log.n)+' samples at '+j.log.hz+' Hz';
+ $('lbtn').textContent=j.log.running?'Stop log':'Start log';$('lbtn').classList.toggle('on',!!j.log.running);
+ for(const k in j.settings){const i=$('s_'+k);if(i&&document.activeElement!==i&&!i.classList.contains('changed'))i.value=j.settings[k]}}
+async function tick(){
+ try{const r=await fetch('/api/status');const j=await r.json();show(j);hist.push(j.rx_power);if(hist.length>120)hist.shift();spark();
+  $('conn').textContent='live · '+new Date().toLocaleTimeString()}catch(e){$('conn').textContent='no connection'}}
+(async()=>{meta=await (await fetch('/api/meta')).json();build();tick();setInterval(tick,1000)})();
+</script></body></html>

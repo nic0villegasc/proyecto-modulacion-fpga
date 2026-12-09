@@ -35,6 +35,7 @@
 #include "rfdc_bringup.h"     /* converter + clock bring-up */
 #include "udp_dma_bridge.h"   /* DMA rings + UDP bridge      */
 #include "board_io.h"         /* DIP-switch board id + LEDs  */
+#include "control_hw.h"       /* research control panel: web page, UDP 9003, console */
 #include "xgpiops.h"
 #include "lwip/ip4_addr.h"
 
@@ -159,6 +160,10 @@ int main(void)
         while (1);
     }
 
+    /* 3b) Control panel: modem settings, counters, bit-error test, power log.
+     *     http://<board IP>/ , UDP 9003, or type "help" on this console. */
+    control_hw_init();
+
     /* 4) Service loop */
     u32 last_tx = 0, last_rx = 0, slow_ticks = 0;
     while (1) {
@@ -174,6 +179,7 @@ int main(void)
 
         xemacif_input(netif);           /* pump RX frames into lwIP        */
         process_dma_s2mm_queue();       /* forward demod packets out UDP   */
+        control_hw_poll();              /* power log + serial console      */
 
         if (pbuf_starvation_flag) {
             xil_printf("\r\n[CRITICAL] pbuf_alloc failed in RX Interrupt!\r\n");

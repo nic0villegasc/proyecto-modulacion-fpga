@@ -1,34 +1,36 @@
-INFO: [Common 17-3922] A valid Vivado Design Suite ENTERPRISE license has been detected. Your current license is active and will expire on 15-sep-2026.
+INFO: [Common 17-3922] A valid Vivado Design Suite ENTERPRISE license has been detected. Your current license is active and will expire on 06-feb-2027.
 #-----------------------------------------------------------
 # Vivado v2026.1 (64-bit)
 # SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
 # IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
 # SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
-# Start of session at: Fri Jul 17 19:18:16 2026
-# Process ID         : 35008
-# Current directory  : C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/modulator/modulator/hls/impl/ip
+# Start of session at: Wed Dec  9 15:20:29 2026
+# Process ID         : 25172
+# Current directory  : C:/Users/navillegas/Documents/GitHub/proyecto-modulacion-fpga/sw/modulator/modulator/hls/impl/ip
 # Command line       : vivado.exe -notrace -mode batch -source run_ippack.tcl
-# Log file           : C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/modulator/modulator/hls/impl/ip/vivado.log
-# Journal file       : C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/modulator/modulator/hls/impl/ip\vivado.jou
-# Running On         : NicoLaptop
+# Log file           : C:/Users/navillegas/Documents/GitHub/proyecto-modulacion-fpga/sw/modulator/modulator/hls/impl/ip/vivado.log
+# Journal file       : C:/Users/navillegas/Documents/GitHub/proyecto-modulacion-fpga/sw/modulator/modulator/hls/impl/ip\vivado.jou
+# Running On         : DESKTOP-40HM8HS
 # Platform           : Windows 11
-# Operating System   : 26100
-# Processor Detail   : Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz
-# CPU Frequency      : 2496 MHz
-# CPU Physical cores : 4
-# CPU Logical cores  : 8
-# Host memory        : 17041 MB
-# Swap memory        : 12296 MB
-# Total Virtual      : 29338 MB
-# Available Virtual  : 8234 MB
+# Operating System   : 26300
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i7-12700KF
+# CPU Frequency      : 3610 MHz
+# CPU Physical cores : 12
+# CPU Logical cores  : 20
+# Host memory        : 68523 MB
+# Swap memory        : 4294 MB
+# Total Virtual      : 72818 MB
+# Available Virtual  : 51323 MB
 #-----------------------------------------------------------
 source run_ippack.tcl -notrace
-INFO: calling package_hls_ip ip_types=vitis sysgen json_file=C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/modulator/modulator/hls/hls_data.json outdir=C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/modulator/modulator/hls/impl/ip srcdir=C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/modulator/modulator/hls ippack_options_dict= ippack_options_dict=
-INFO: Copied 1 ipmisc file(s) to C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/modulator/modulator/hls/impl/ip/misc
-INFO: Copied 6 verilog file(s) to C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/modulator/modulator/hls/impl/ip/hdl/verilog
-INFO: Copied 4 vhdl file(s) to C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/modulator/modulator/hls/impl/ip/hdl/vhdl
-ipx::create_core: Time (s): cpu = 00:00:12 ; elapsed = 00:00:09 . Memory (MB): peak = 585.859 ; gain = 269.102
-INFO: Import ports from HDL: C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/modulator/modulator/hls/impl/ip/hdl/vhdl/manchester_mod_0.vhd (manchester_mod_0)
+INFO: calling package_hls_ip ip_types=vitis sysgen json_file=C:/Users/navillegas/Documents/GitHub/proyecto-modulacion-fpga/sw/modulator/modulator/hls/hls_data.json outdir=C:/Users/navillegas/Documents/GitHub/proyecto-modulacion-fpga/sw/modulator/modulator/hls/impl/ip srcdir=C:/Users/navillegas/Documents/GitHub/proyecto-modulacion-fpga/sw/modulator/modulator/hls ippack_options_dict= ippack_options_dict=
+INFO: Copied 1 ipmisc file(s) to C:/Users/navillegas/Documents/GitHub/proyecto-modulacion-fpga/sw/modulator/modulator/hls/impl/ip/misc
+INFO: Copied 9 verilog file(s) to C:/Users/navillegas/Documents/GitHub/proyecto-modulacion-fpga/sw/modulator/modulator/hls/impl/ip/hdl/verilog
+INFO: Copied 6 vhdl file(s) to C:/Users/navillegas/Documents/GitHub/proyecto-modulacion-fpga/sw/modulator/modulator/hls/impl/ip/hdl/vhdl
+INFO: Copied 10 swdriver file(s) to C:/Users/navillegas/Documents/GitHub/proyecto-modulacion-fpga/sw/modulator/modulator/hls/impl/ip/drivers
+ipx::create_core: Time (s): cpu = 00:00:13 ; elapsed = 00:00:08 . Memory (MB): peak = 595.633 ; gain = 269.422
+INFO: Import ports from HDL: C:/Users/navillegas/Documents/GitHub/proyecto-modulacion-fpga/sw/modulator/modulator/hls/impl/ip/hdl/vhdl/manchester_mod_0.vhd (manchester_mod_0)
+INFO: Add axi4lite interface s_axi_ctrl
 INFO: Add clock interface ap_clk
 INFO: Add reset interface ap_rst_n
 INFO: Add axi4stream interface S_AXIS
@@ -39,6 +41,6 @@ INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/AMDDesignTools/2026.1/Vi
 INFO: Calling post_process_vitis to specialize IP
 INFO: Calling post_process_sysgen to specialize IP
 Generating sysgen info xml from json file
-INFO: Created IP C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/modulator/modulator/hls/impl/ip/component.xml
-INFO: Created IP archive C:/Users/nicol/Documents/GitHub/proyecto-modulacion-fpga/sw/modulator/modulator/hls/impl/ip/xilinx_com_hls_manchester_mod_0_1_0.zip
-INFO: [Common 17-206] Exiting Vivado at Fri Jul 17 19:18:30 2026...
+INFO: Created IP C:/Users/navillegas/Documents/GitHub/proyecto-modulacion-fpga/sw/modulator/modulator/hls/impl/ip/component.xml
+INFO: Created IP archive C:/Users/navillegas/Documents/GitHub/proyecto-modulacion-fpga/sw/modulator/modulator/hls/impl/ip/xilinx_com_hls_manchester_mod_0_1_0.zip
+INFO: [Common 17-206] Exiting Vivado at Wed Dec  9 15:20:43 2026...
