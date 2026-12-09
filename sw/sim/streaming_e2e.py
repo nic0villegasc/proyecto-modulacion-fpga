@@ -208,7 +208,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--app", required=True, help="streaming-laser checkout")
     ap.add_argument("--link", help="virtual_link binary to start (omit if already running)")
-    ap.add_argument("--channel", default="cable", help="ideal | cable | weak | noisy")
+    ap.add_argument("--channel", default="cable", help="ideal | cable | weak | noisy | laser")
+    ap.add_argument("--link-args", default="", help="extra virtual_link options, e.g. \"--nvar 0.5 --tau 0.01\"")
     ap.add_argument("--snr", type=float, help="override channel SNR (dB)")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--res", default="480p", choices=["480p", "720p", "1080p"])
@@ -234,6 +235,7 @@ def main():
         cmd = [args.link, "--channel", args.channel, "--bind", args.host]
         if args.snr is not None:
             cmd += ["--snr", str(args.snr)]
+        cmd += ["--dilation", str(args.dilation)] + args.link_args.split()
         link = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         threading.Thread(target=lambda: [link_log.append(l.rstrip()) for l in link.stdout],
                          daemon=True).start()

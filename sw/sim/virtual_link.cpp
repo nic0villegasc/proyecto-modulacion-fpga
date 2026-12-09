@@ -21,7 +21,11 @@
 //
 //  Build:  g++ -O2 -std=c++17 -pthread -I../hls_common -I<Vitis>/include \
 //              virtual_link.cpp -o virtual_link        (add -lws2_32 on Windows)
-//  Run:    ./virtual_link [--channel ideal|cable|weak|noisy] [--snr dB]
+//  Run:    ./virtual_link [--channel ideal|cable|weak|noisy|laser] [--snr dB]
+//          laser: free-space optical link, lognormal turbulence
+//                 [--nvar 0.5] [--tau 0.01] [--lognmean 1.0]
+//          --dilation D: wall seconds per link second of the senders, so
+//                 idle wall time also moves the turbulence on
 //                         [--port-a 9000] [--port-b 9010] [--bind 127.0.0.1]
 //                         [--deliver-a 9001] [--deliver-b 9011] [--seconds N]
 // ============================================================================
@@ -152,6 +156,8 @@ static int udp_socket(const char *bind_ip, uint16_t port) {
     return s;
 }
 
+static double g_dilation = 0;   // --dilation
+
 // ------------------------------------------------- one direction of the air
 // Two threads per direction: TX side (DMA feed + modulator + channel) and RX
 // side (demodulator + firmware RX), joined by a lock-free sample ring, so the
@@ -212,7 +218,11 @@ struct Direction {
                 busy_until = (busy_until > t ? busy_until : t) + air + tail;
             }
             if (t >= busy_until && s_in.empty()) {     // nothing on air: skip idle time
+                auto w0 = std::chrono::steady_clock::now();
                 std::this_thread::sleep_for(std::chrono::microseconds(200));
+                if (g_dilation > 0)
+                    ch.idle(std::chrono::duration<double>(std::chrono::steady_clock::now() - w0).count()
+                            / g_dilation * Channel::FS);
                 continue;
             }
             auto b0 = std::chrono::steady_clock::now();
@@ -265,7 +275,10 @@ struct Direction {
 };
 
 // ---------------------------------------------------------------- channels
-static ChannelCfg channel_by_name(const std::string &n, double snr_override, bool reverse) {
+struct FadeOpts { double nvar = 0.5, tau = 0.01, mean = 1.0; };
+
+static ChannelCfg channel_by_name(const std::string &n, double snr_override, bool reverse,
+                                  const FadeOpts &fo = FadeOpts()) {
     // name, hpf_hz, stages, ppm, gain, snr_db, invert, delay, expect_ok
     ChannelCfg c{"ideal wire", 0, 0, 0, 1.0, 300, false, 0.0, true};
     if (n == "cable")      c = {"two boards, short SMA cables (10 MHz baluns, +50 ppm, 30 dB)",
@@ -274,6 +287,13 @@ static ChannelCfg channel_by_name(const std::string &n, double snr_override, boo
                                 25e6, 2, -200, 0.05, 20, true, 3.71, true};
     else if (n == "noisy") c = {"10 MHz baluns, +100 ppm, 15 dB SNR",
                                 10e6, 2, 100, 0.30, 15, false, 1.5, true};
+    else if (n == "laser") {
+        // Laser + photodiode/TIA into the ADC: AC-coupled path like the
+        // cable, 25 dB electrical SNR at mean received power, turbulence.
+        c = {"free-space laser, lognormal turbulence, 25 dB SNR at mean power",
+             10e6, 2, 50, 0.30, 25, false, 7.3, true};
+        c.fade_nvar = fo.nvar; c.fade_tau = fo.tau; c.fade_mean = fo.mean;
+    }
     else if (n != "ideal") { fprintf(stderr, "unknown channel %s\n", n.c_str()); exit(2); }
     if (snr_override > 0) c.snr_db = snr_override;
     if (reverse) { c.ppm = -c.ppm; c.delay += 2.4; }   // the other board's clock
@@ -284,6 +304,7 @@ int main(int argc, char **argv) {
     std::string chan = "cable", bind_ip = "127.0.0.1";
     double snr = -1, seconds = 0;
     int port_a = 9000, port_b = 9010, deliver_a = 9001, deliver_b = 9011;
+    FadeOpts fo;
     for (int i = 1; i < argc; i++) {
         std::string a = argv[i];
         auto next = [&]() { if (i + 1 >= argc) { fprintf(stderr, "%s needs a value\n", a.c_str()); exit(2); } return std::string(argv[++i]); };
@@ -295,6 +316,10 @@ int main(int argc, char **argv) {
         else if (a == "--deliver-a") deliver_a = atoi(next().c_str());
         else if (a == "--deliver-b") deliver_b = atoi(next().c_str());
         else if (a == "--seconds") seconds = atof(next().c_str());
+        else if (a == "--nvar") fo.nvar = atof(next().c_str());
+        else if (a == "--tau") fo.tau = atof(next().c_str());
+        else if (a == "--lognmean") fo.mean = atof(next().c_str());
+        else if (a == "--dilation") g_dilation = atof(next().c_str());
         else { fprintf(stderr, "unknown option %s (see the header of virtual_link.cpp)\n", a.c_str()); return 2; }
     }
 #ifdef _WIN32
@@ -314,10 +339,13 @@ int main(int argc, char **argv) {
         b->dest_known = true;
     }
 
-    ChannelCfg cab = channel_by_name(chan, snr, false), cba = channel_by_name(chan, snr, true);
+    ChannelCfg cab = channel_by_name(chan, snr, false, fo), cba = channel_by_name(chan, snr, true, fo);
     Direction dab("A->B", &A, &B, cab, 11, ab::manchester_mod_0, ab::manchester_demod_0);
     Direction dba("B->A", &B, &A, cba, 23, ba::manchester_mod_0, ba::manchester_demod_0);
     printf("virtual_link: channel '%s' (SNR %.0f dB)\n", cab.name, cab.snr_db);
+    if (cab.fade_nvar > 0)
+        printf("  turbulence: lognormal, mean %.2f, nvar %.2f, tau %.1f ms%s\n", cab.fade_mean,
+               cab.fade_nvar, cab.fade_tau * 1e3, g_dilation > 0 ? "" : " (frozen while idle: no --dilation)");
     printf("  board A: UDP in %s:%d, register :%d, delivers to <last sender, default %s>:%d\n",
            bind_ip.c_str(), port_a, port_a + 2, bind_ip.c_str(), deliver_a);
     printf("  board B: UDP in %s:%d, register :%d, delivers to <last sender, default %s>:%d\n",

@@ -13,6 +13,7 @@
 // ============================================================================
 #include <cmath>
 #include <cstdint>
+#include <memory>
 #include <random>
 #include <vector>
 
@@ -29,6 +30,42 @@ struct ChannelCfg {
     bool   invert;     // cable/balun swaps polarity
     double delay;      // extra delay in TX samples (fractional)
     bool   expect_ok;  // scenario must decode with zero errors
+    // Free-space optical link: atmospheric turbulence scales the received
+    // optical power by h(t), lognormal with mean fade_mean and normalized
+    // variance fade_nvar = var(h)/mean(h)^2 (scintillation index), time
+    // correlation fade_tau seconds (~10 ms typical, set by the cross wind).
+    // The photocurrent, and so the subcarrier amplitude, follows h; the
+    // receiver noise does not, so the electrical SNR goes with h^2.
+    double fade_nvar = 0.0;    // 0 = no turbulence; 0.5 = intermediate
+    double fade_tau  = 0.01;
+    double fade_mean = 1.0;
+};
+
+// Lognormal fading with exponential time correlation:
+//   h = exp(mu + s*X),  s^2 = ln(1 + nvar),  mu = ln(mean) - s^2/2,
+//   X = unit Gaussian AR(1), corr(X(t), X(t+d)) = exp(-d/tau).
+// Gives E[h] = mean and var(h)/E[h]^2 = nvar exactly.
+class LognormalFading {
+public:
+    LognormalFading(double mean, double nvar, double tau, double fs, uint32_t seed)
+        : rng(seed), gauss(0.0, 1.0), tau_s(tau * fs) {
+        s = std::sqrt(std::log(1.0 + nvar));
+        mu = std::log(mean) - 0.5 * s * s;
+        x = gauss(rng);                       // start in the stationary state
+        h = std::exp(mu + s * x);
+    }
+    // Advance by n samples (any n: exact AR(1) step).
+    double advance(double n) {
+        double r = std::exp(-n / tau_s);
+        x = r * x + std::sqrt(1.0 - r * r) * gauss(rng);
+        h = std::exp(mu + s * x);
+        return h;
+    }
+    double value() const { return h; }
+private:
+    std::mt19937 rng;
+    std::normal_distribution<double> gauss;
+    double tau_s, s, mu, x, h;
 };
 
 class Channel {
@@ -59,6 +96,8 @@ public:
         double amp = 16384.0 * cfg.gain;
         sigma = (cfg.snr_db >= 200) ? 0.0 : amp / std::pow(10.0, cfg.snr_db / 20.0);
         ring.assign(RING, 0.0);
+        if (cfg.fade_nvar > 0)
+            fading.reset(new LognormalFading(cfg.fade_mean, cfg.fade_nvar, cfg.fade_tau, FS, seed * 7919u + 17u));
         // Blackman-windowed sinc, tabulated per fractional phase
         wtab.resize((size_t)(PHASES + 1) * TAPS);
         for (int ph = 0; ph <= PHASES; ph++) {
@@ -76,6 +115,10 @@ public:
     // Push one TX sample; returns the RX samples (0, 1 or 2) now available.
     Out push(int16_t tx) {
         double x = (double)tx * cfg.gain * (cfg.invert ? -1.0 : 1.0);
+        if (fading) {                     // turbulence: update every 64 samples (0.4 us)
+            if ((n_in & 63) == 0) fade_now = fading->advance(64);
+            x *= fade_now;
+        }
         if (cfg.hpf_hz > 0) {
             for (size_t s = 0; s < hx.size(); s++) {   // y = a*(y' + x - x')
                 double y = a_hpf * (hy[s] + x - hx[s]);
@@ -98,6 +141,11 @@ public:
         return out;
     }
 
+    // The link was idle (no samples simulated) for n TX samples: let the
+    // turbulence move on anyway.
+    void idle(double n) { if (fading && n > 0) fade_now = fading->advance(n); }
+    double fade() const { return fading ? fade_now : 1.0; }
+
 private:
     double interp(double t) {
         long base = (n_in > RING) ? n_in - RING : 0;   // oldest TX index kept
@@ -118,6 +166,8 @@ private:
     std::normal_distribution<double> gauss;
     double a_hpf, step, t_next, sigma;
     std::vector<double> hx, hy, wtab, ring;
+    std::unique_ptr<LognormalFading> fading;
+    double fade_now = 1.0;
     long n_in = 0;
 };
 
