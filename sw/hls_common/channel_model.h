@@ -13,6 +13,8 @@
 // ============================================================================
 #include <cmath>
 #include <cstdint>
+#include <cstdio>
+#include <cstdlib>
 #include <memory>
 #include <random>
 #include <vector>
@@ -39,6 +41,12 @@ struct ChannelCfg {
     double fade_nvar = 0.0;    // 0 = no turbulence; 0.5 = intermediate
     double fade_tau  = 0.01;
     double fade_mean = 1.0;
+    // Optional: play back a precomputed h(t) instead (float32, one sample
+    // every fade_dt seconds), e.g. from Jaime's logn_corr_samples.  Starts at
+    // fraction fade_offset of the file so the two directions differ; wraps.
+    const char *fade_file = nullptr;
+    double fade_dt = 10e-6;
+    double fade_offset = 0.0;
 };
 
 // Lognormal fading with exponential time correlation:
@@ -66,6 +74,28 @@ private:
     std::mt19937 rng;
     std::normal_distribution<double> gauss;
     double tau_s, s, mu, x, h;
+};
+
+// h(t) read from a file of float32 samples spaced dt, linearly interpolated.
+class FileFading {
+public:
+    FileFading(const char *path, double dt, double offset, double fs) : step(1.0 / (fs * dt)) {
+        FILE *f = fopen(path, "rb");
+        if (!f) { fprintf(stderr, "cannot open fade file %s\n", path); exit(2); }
+        fseek(f, 0, SEEK_END); long n = ftell(f) / 4; fseek(f, 0, SEEK_SET);
+        h.resize(n); if (fread(h.data(), 4, n, f) != (size_t)n) { fprintf(stderr, "short read %s\n", path); exit(2); }
+        fclose(f);
+        pos = offset * n;
+    }
+    double advance(double n) {            // n = RX samples elapsed
+        pos += n * step;
+        while (pos >= h.size() - 1) pos -= h.size() - 1;
+        size_t i = (size_t)pos; double fr = pos - i;
+        cur = h[i] + fr * (h[i + 1] - h[i]);
+        return cur;
+    }
+private:
+    std::vector<float> h; double step, pos = 0, cur = 1;
 };
 
 class Channel {
@@ -96,7 +126,9 @@ public:
         double amp = 16384.0 * cfg.gain;
         sigma = (cfg.snr_db >= 200) ? 0.0 : amp / std::pow(10.0, cfg.snr_db / 20.0);
         ring.assign(RING, 0.0);
-        if (cfg.fade_nvar > 0)
+        if (cfg.fade_file)
+            ffading.reset(new FileFading(cfg.fade_file, cfg.fade_dt, cfg.fade_offset, FS));
+        else if (cfg.fade_nvar > 0)
             fading.reset(new LognormalFading(cfg.fade_mean, cfg.fade_nvar, cfg.fade_tau, FS, seed * 7919u + 17u));
         // Blackman-windowed sinc, tabulated per fractional phase
         wtab.resize((size_t)(PHASES + 1) * TAPS);
@@ -115,7 +147,10 @@ public:
     // Push one TX sample; returns the RX samples (0, 1 or 2) now available.
     Out push(int16_t tx) {
         double x = (double)tx * cfg.gain * (cfg.invert ? -1.0 : 1.0);
-        if (fading) {                     // turbulence: update every 64 samples (0.4 us)
+        if (ffading) {
+            if ((n_in & 63) == 0) fade_now = ffading->advance(64);
+            x *= fade_now;
+        } else if (fading) {              // turbulence: update every 64 samples (0.4 us)
             if ((n_in & 63) == 0) fade_now = fading->advance(64);
             x *= fade_now;
         }
@@ -167,6 +202,7 @@ private:
     double a_hpf, step, t_next, sigma;
     std::vector<double> hx, hy, wtab, ring;
     std::unique_ptr<LognormalFading> fading;
+    std::unique_ptr<FileFading> ffading;
     double fade_now = 1.0;
     long n_in = 0;
 };

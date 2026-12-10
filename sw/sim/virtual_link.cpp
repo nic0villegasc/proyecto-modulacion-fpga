@@ -24,6 +24,7 @@
 //  Run:    ./virtual_link [--channel ideal|cable|weak|noisy|laser] [--snr dB]
 //          laser: free-space optical link, lognormal turbulence
 //                 [--nvar 0.5] [--tau 0.01] [--lognmean 1.0]
+//                 [--fade-file h.f32 --fade-dt 1e-5]  (play back Jaime's logn_corr_samples)
 //          --dilation D: wall seconds per link second of the senders, so
 //                 idle wall time also moves the turbulence on
 //                         [--port-a 9000] [--port-b 9010] [--bind 127.0.0.1]
@@ -289,7 +290,7 @@ struct Direction {
 };
 
 // ---------------------------------------------------------------- channels
-struct FadeOpts { double nvar = 0.5, tau = 0.01, mean = 1.0; };
+struct FadeOpts { double nvar = 0.5, tau = 0.01, mean = 1.0, dt = 10e-6; std::string file; };
 
 static ChannelCfg channel_by_name(const std::string &n, double snr_override, bool reverse,
                                   const FadeOpts &fo = FadeOpts()) {
@@ -307,6 +308,7 @@ static ChannelCfg channel_by_name(const std::string &n, double snr_override, boo
         c = {"free-space laser, lognormal turbulence, 25 dB SNR at mean power",
              10e6, 2, 50, 0.30, 25, false, 7.3, true};
         c.fade_nvar = fo.nvar; c.fade_tau = fo.tau; c.fade_mean = fo.mean;
+        if (!fo.file.empty()) { c.fade_file = fo.file.c_str(); c.fade_dt = fo.dt; c.fade_offset = reverse ? 0.5 : 0.0; }
     }
     else if (n != "ideal") { fprintf(stderr, "unknown channel %s\n", n.c_str()); exit(2); }
     if (snr_override > 0) c.snr_db = snr_override;
@@ -445,6 +447,8 @@ int main(int argc, char **argv) {
         else if (a == "--nvar") fo.nvar = atof(next().c_str());
         else if (a == "--tau") fo.tau = atof(next().c_str());
         else if (a == "--lognmean") fo.mean = atof(next().c_str());
+        else if (a == "--fade-file") fo.file = next();      // float32 h(t), e.g. logn_corr_samples.py
+        else if (a == "--fade-dt") fo.dt = atof(next().c_str());
         else if (a == "--dilation") g_dilation = atof(next().c_str());
         else { fprintf(stderr, "unknown option %s (see the header of virtual_link.cpp)\n", a.c_str()); return 2; }
     }
@@ -482,7 +486,10 @@ int main(int argc, char **argv) {
     Direction dab("A->B", &A, &B, cab, 11, ab::manchester_mod_0, ab::manchester_demod_0);
     Direction dba("B->A", &B, &A, cba, 23, ba::manchester_mod_0, ba::manchester_demod_0);
     printf("virtual_link: channel '%s' (SNR %.0f dB)\n", cab.name, cab.snr_db);
-    if (cab.fade_nvar > 0)
+    if (cab.fade_file)
+        printf("  turbulence: h(t) from %s (dt %.0f us)%s\n", cab.fade_file, cab.fade_dt * 1e6,
+               g_dilation > 0 ? "" : " (frozen while idle: no --dilation)");
+    else if (cab.fade_nvar > 0)
         printf("  turbulence: lognormal, mean %.2f, nvar %.2f, tau %.1f ms%s\n", cab.fade_mean,
                cab.fade_nvar, cab.fade_tau * 1e3, g_dilation > 0 ? "" : " (frozen while idle: no --dilation)");
     printf("  board A: UDP in %s:%d, register :%d, delivers to <last sender, default %s>:%d\n",

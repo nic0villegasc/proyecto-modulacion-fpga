@@ -40,11 +40,14 @@ import numpy as np
 def install_qt_stub():
     """Minimal PySide6.QtCore (QObject, Signal) so the receiver worker runs
     without Qt installed."""
-    try:
-        import PySide6.QtCore  # noqa: F401
-        return False
-    except ImportError:
-        pass
+    # The receiver worker emits Qt signals; without a Qt event loop they never
+    # arrive, so the stub is the default. E2E_REAL_QT=1 uses real PySide6.
+    if os.environ.get("E2E_REAL_QT") == "1":
+        try:
+            import PySide6.QtCore  # noqa: F401
+            return False
+        except ImportError:
+            pass
 
     class _Bound:
         def __init__(self):
